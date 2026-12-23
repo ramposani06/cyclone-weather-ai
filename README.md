@@ -1,4 +1,4 @@
-# Cyclone Weather AI (Version 1.1)
+# Cyclone Weather AI (Version 1.2)
 
 Predicts, 24 hours ahead, for North Atlantic storms:
 
@@ -10,18 +10,20 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
-| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 |
-|---|---|---|---|---|
-| Track error (lower is better) | 258.0 km | 205.6 km | 175.9 km | **175.9 km** |
-| Wind error (lower is better) | 11.92 kt | 9.35 kt | 8.88 kt | **8.20 kt** |
-| Rapid cases caught (of 140) | - | 58 | 85 | **89** |
-| False alarms | - | 167 | 233 | **210** |
+| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 | Version 1.2 |
+|---|---|---|---|---|---|
+| Track error, km (lower is better) | 258.0 | 205.6 | 175.9 | 175.9 | **170.4** |
+| Wind error, kt (lower is better) | 11.92 | 9.35 | 8.88 | 8.20 | **8.15** |
+| Rapid cases caught (of 140) | - | 58 | 85 | 89 | **92** |
+| False alarms | - | 167 | 233 | 210 | **205** |
 
-Version 1 uses the weather values. Version 1.1 adds a land factor: distance to land now and along the model's own 24-hour forecast path. It does not change the track model.
+- **Version 1:** ERA5 weather values around the storm.
+- **Version 1.1:** adds a land factor (distance to land now and along the model's own forecast path).
+- **Version 1.2:** adds storm history (pressure, earlier wind, speed), more weather values for track, and blends of models.
 
 Baselines: track = the storm keeps moving the same way; wind = no change.
-Version 1.1 rapid intensification alerts: recall 64%, precision 30%.
-The land factor was chosen on 2013-2018 (there, false alarms fell from 89 to 68 and wind error from 8.15 to 7.69 kt), before it was run on 2019-2025.
+Version 1.2 rapid intensification alerts: recall 66%, precision 31%.
+The changes were chosen on past storms before 2019. The 2019-2025 years have now been looked at several times, so treat these results as a little optimistic. A test on the 2026 season is planned.
 
 ## Data
 
@@ -31,7 +33,7 @@ The land factor was chosen on 2013-2018 (there, false alarms fell from 89 to 68 
 
 ## Method
 
-- Settings were chosen by training on 1980-2012 and checking on 2013-2018. Final models were trained on 1980-2018 and tested on 2019-2025.
+- Version 1 settings were chosen by training on 1980-2012 and checking on 2013-2018. Version 1.2 choices were tested on 2001-2018, each 3-year block with a model trained only on earlier years. Final models were trained on 1980-2018 and tested on 2019-2025.
 - Models: gradient boosting (scikit-learn). The track model without weather is linear.
 - Weather gains were checked by resampling whole storms (bootstrap).
 - For track, steering winds matter most, then 500 hPa height.
@@ -60,20 +62,6 @@ Run `train.py` first to build the newest model; without it, `predict.py` uses th
 The first run downloads the storm records from NOAA.
 In `chat.py`, ask for example: `how did Lee do on 2023-09-07?`
 The answer is written by plain code. A local language model (Llama 3.2 3B) was tried, but it got facts wrong.
-
-## Version 1.2 (being tested)
-
-Adds storm history (pressure, earlier wind, speed), more weather values for track, and blends of models.
-Past-storm tests on 2001-2018 (290 storms, each block tested with a model trained only on earlier years):
-
-| Measure | Before | Version 1.2 |
-|---|---|---|
-| Track error (Version 1 before) | 171.3 km | 165.4 km |
-| Wind error (Version 1.1 before) | 8.42 kt | about 8.3 kt |
-| False alarms when catching 150 of 319 rapid cases (1.1 before) | 448 | 375 |
-
-Many options were tried on these years, so the gains may be a little optimistic. The rapid intensification gain is not fully proven.
-Results on 2019-2025 are not added yet. `train.py` now builds Version 1.2.
 
 ## Files
 
