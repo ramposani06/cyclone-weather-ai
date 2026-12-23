@@ -1,4 +1,6 @@
-# Everything extra from ERA5, 1980-2025, in one run. Safe to stop and run again.
+# Extra ERA5 factors. Safe to stop and run again: only missing times are downloaded.
+# Usage:  %run get_extra.py                  (all: 1980-2025, 4 times a day)
+#         %run get_extra.py 2004 2018 0,12   (test sample)
 import subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "-q", "install", "zarr", "gcsfs", "xarray", "tcpyPI"])
 import os, time, numpy as np, pandas as pd, xarray as xr
@@ -9,7 +11,10 @@ OUT = "/content/drive/MyDrive/weather_ai/extra"; os.makedirs(OUT, exist_ok=True)
 
 storms = pd.read_csv("https://raw.githubusercontent.com/ramposani06/cyclone-weather-ai/main/storms_NA_clean.csv.gz",
                      usecols=["SID","ISO_TIME","LAT","LON"], parse_dates=["ISO_TIME"])
-storms = storms[storms.ISO_TIME.dt.year.between(1980, 2025) & storms.ISO_TIME.dt.hour.isin([0,6,12,18])
+args = sys.argv[1:]
+FIRST, LAST = (int(args[0]), int(args[1])) if len(args) >= 2 else (1980, 2025)
+HOURS = [int(h) for h in args[2].split(",")] if len(args) >= 3 else [0, 6, 12, 18]
+storms = storms[storms.ISO_TIME.dt.year.between(FIRST, LAST) & storms.ISO_TIME.dt.hour.isin(HOURS)
                 & (storms.ISO_TIME.dt.minute == 0)].reset_index(drop=True)
 
 PLEV = [1000,975,950,925,900,850,800,700,600,500,400,300,250,200,150,100,70,50]
@@ -95,13 +100,23 @@ def one_step(t, g):
             err = e; time.sleep(3*(attempt+1))
     print("  failed:", t, str(err)[:120]); return None
 
+def saved(y):
+    f = f"{OUT}/extra_{y}.csv.gz"
+    return pd.read_csv(f, parse_dates=["ISO_TIME"]) if os.path.exists(f) else None
+
 years = sorted(storms.ISO_TIME.dt.year.unique())
-todo = [y for y in years if not os.path.exists(f"{OUT}/extra_{y}.csv.gz")]
-total = storms[storms.ISO_TIME.dt.year.isin(todo)].ISO_TIME.nunique()
+plan = {}
+for y in years:
+    g, old = storms[storms.ISO_TIME.dt.year == y], saved(y)
+    if old is not None:
+        g = g[~g.ISO_TIME.isin(old.ISO_TIME)]
+    if len(g):
+        plan[y] = list(g.groupby("ISO_TIME"))
+total = sum(len(v) for v in plan.values())
 done, T0 = 0, time.time()
-print(f"{len(years)-len(todo)} years already saved, {len(todo)} to do ({total} time steps)", flush=True)
-for y in todo:
-    groups = list(storms[storms.ISO_TIME.dt.year == y].groupby("ISO_TIME"))
+print(f"Years {FIRST}-{LAST}, hours {HOURS}: {total} time steps to download", flush=True)
+failed = 0
+for y, groups in plan.items():
     parts = []
     with ThreadPoolExecutor(6) as ex:
         for i, f in enumerate(as_completed([ex.submit(one_step, t, g) for t, g in groups]), 1):
@@ -109,20 +124,26 @@ for y in todo:
             if i % 20 == 0 or i == len(groups):
                 used = (time.time()-T0)/60
                 print(f"{y}: {i}/{len(groups)} | total {done}/{total} | {used:.0f} min used, about {used/done*(total-done):.0f} min left", flush=True)
-    if any(p is None for p in parts):
-        print(f"{y}: NOT saved (some steps failed). Run the cell again to retry."); continue
-    df = pd.concat(parts).sort_values(["SID","ISO_TIME"]).reset_index(drop=True)
+    failed += sum(p is None for p in parts)
+    good = [p for p in parts if p is not None]
+    if not good:
+        continue
+    df = pd.concat(good).reset_index(drop=True)
     need = [f"{a}{l}" for a in "TR" for l in PLEV] + ["sst_disc","msl"]
     df = add_pi(df.reindex(columns=list(dict.fromkeys(list(df.columns)+need))))
-    df.round(4).to_csv(f"{OUT}/extra_{y}.csv.gz", index=False)
+    old = saved(y)
+    if old is not None:
+        df = pd.concat([old, df])
+    df.sort_values(["SID","ISO_TIME"]).round(4).to_csv(f"{OUT}/extra_{y}.csv.gz", index=False)
     print(f"{y}: saved", flush=True)
 
-missing = [y for y in years if not os.path.exists(f"{OUT}/extra_{y}.csv.gz")]
-if missing:
-    print("Years still missing:", missing, "- run the cell again")
+if failed:
+    print(failed, "time steps failed. Run again to get them.")
 else:
-    allf = pd.concat([pd.read_csv(f"{OUT}/extra_{y}.csv.gz") for y in years])
-    allf.to_csv("/content/extra_ALL.csv.gz", index=False); allf.to_csv(f"{OUT}/extra_ALL.csv.gz", index=False)
-    print("ALL DONE:", len(allf), "rows,", allf.shape[1], "columns")
+    allf = pd.concat([saved(y) for y in years])
+    allf = allf[allf.ISO_TIME.dt.hour.isin(HOURS)]
+    name = f"extra_{FIRST}_{LAST}.csv.gz"
+    allf.to_csv("/content/"+name, index=False); allf.to_csv(f"{OUT}/{name}", index=False)
+    print("ALL DONE:", len(allf), "rows,", allf.shape[1], "columns ->", name)
     print(allf.reindex(columns=["div200_disc","vort850_disc","pi_kt","sst_disc"]).describe().loc[["count","mean","min","max"]].round(2))
-    files.download("/content/extra_ALL.csv.gz")
+    files.download("/content/"+name)
