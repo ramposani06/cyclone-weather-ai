@@ -1,4 +1,4 @@
-# Cyclone Weather AI (Version 1)
+# Cyclone Weather AI (Version 1.1)
 
 Predicts, 24 hours ahead, for North Atlantic storms:
 
@@ -10,15 +10,18 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
-| Measure | Simple baseline | Without weather | With weather |
-|---|---|---|---|
-| Track error (lower is better) | 258.0 km | 205.6 km | **175.9 km** |
-| Wind error (lower is better) | 11.92 kt | 9.35 kt | **8.88 kt** |
-| Rapid cases caught (of 140) | - | 58 | **85** |
-| False alarms | - | 167 | 233 |
+| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 |
+|---|---|---|---|---|
+| Track error (lower is better) | 258.0 km | 205.6 km | 175.9 km | **175.9 km** |
+| Wind error (lower is better) | 11.92 kt | 9.35 kt | 8.88 kt | **8.20 kt** |
+| Rapid cases caught (of 140) | - | 58 | 85 | **89** |
+| False alarms | - | 167 | 233 | **210** |
+
+Version 1 uses the weather values. Version 1.1 adds a land factor: distance to land now and along the model's own 24-hour forecast path. It does not change the track model.
 
 Baselines: track = the storm keeps moving the same way; wind = no change.
-Rapid intensification alerts: recall 61%, precision 27%.
+Version 1.1 rapid intensification alerts: recall 64%, precision 30%.
+The land factor was chosen on 2013-2018 (there, false alarms fell from 89 to 68 and wind error from 8.15 to 7.69 kt), before it was run on 2019-2025.
 
 ## Data
 
@@ -35,14 +38,14 @@ Rapid intensification alerts: recall 61%, precision 27%.
 
 ## Weaknesses
 
-- Strength forecasts are too cautious. On validation, when wind really rose by about 36 kt, the model predicted about 10 kt on average.
-- About 3 in 4 rapid intensification alerts are false.
+- Strength forecasts are too cautious. On validation (Version 1), when wind really rose by about 36 kt, the model predicted about 10 kt on average.
+- About 7 in 10 rapid intensification alerts are false.
 - Track error grows further north: 109 km below 20N, 293 km above 40N (validation).
 - The test years had been looked at during development, so this is not a fully blind test.
 - ERA5 is made after the event, so live accuracy would likely be worse.
 - Not yet compared with official NHC forecasts on the same cases.
 
-Example: for Hurricane Lee (7 Sep 2023) the model raised a correct rapid intensification alert, but forecast 94 kt when the wind reached 135 kt.
+Example: for Hurricane Lee (7 Sep 2023) Version 1 raised a correct rapid intensification alert, but forecast 94 kt when the wind reached 135 kt.
 
 ## Run it (Windows PowerShell, Python 3.13)
 
@@ -53,16 +56,10 @@ py -3.13 -m venv env
 .\env\Scripts\python.exe chat.py
 ```
 
+Run `train.py` first to build the Version 1.1 model; without it, `predict.py` uses the saved Version 1 model.
 The first run downloads the storm records from NOAA.
 In `chat.py`, ask for example: `how did Lee do on 2023-09-07?`
 The answer is written by plain code. A local language model (Llama 3.2 3B) was tried, but it got facts wrong.
-
-## Version 1.1 (being tested)
-
-Adds a land factor: distance to land now and along the model's own 24-hour forecast path.
-On the 2013-2018 tuning years, rapid intensification false alarms fell from 89 to 68 (caught 45 to 47 of 99),
-and strength error fell from 8.15 to 7.69 kt. Results on 2019-2025 are not added yet.
-The results table above is Version 1. `train.py` now builds Version 1.1.
 
 ## Files
 
