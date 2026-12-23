@@ -7,7 +7,7 @@ name = sys.argv[1].upper() if len(sys.argv) > 1 else "DORIAN"
 when = pd.Timestamp(sys.argv[2] if len(sys.argv) > 2 else "2019-09-01 00:00")
 
 log("loading models and weather")
-for model_file in ("cyclone_models_v1_2.joblib", "cyclone_models_v1_1.joblib", "cyclone_models_v1.joblib"):
+for model_file in ("cyclone_models_v1_3.joblib", "cyclone_models_v1_2.joblib", "cyclone_models_v1_1.joblib", "cyclone_models_v1.joblib"):
     path = os.path.join(HOME, model_file)   # newest model you have
     if os.path.exists(path):
         break
@@ -61,6 +61,11 @@ for key, row, col in (("wind_l18", m18, "USA_WIND"), ("wind_l24", m24, "USA_WIND
     f[key] = row[col] if row is not None else np.nan
 X = add_history(pd.DataFrame([f]).astype(float))
 
+extra = os.path.join(HOME, "wind_factors.csv.gz")
+if os.path.exists(extra):   # Version 1.3 factors
+    z = pd.read_csv(extra, parse_dates=["ISO_TIME"])
+    z = z[(z.SID == sid) & (z.ISO_TIME == when)].drop(columns=["SID","ISO_TIME"]).reset_index(drop=True)
+    X = pd.concat([X, z.reindex([0])], axis=1)
 log(f"predicting with {os.path.basename(path)}")
 east, north = [m.predict(X[box["track_cols"]])[0] for m in box["track"]]
 if "land" in box:   # is the forecast path heading to land?

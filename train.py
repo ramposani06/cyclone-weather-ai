@@ -1,4 +1,4 @@
-"""Train and test the three models, Version 1.2 (history, pressure and model blends; chosen on 2001-2018)."""
+"""Train and test the three models, Version 1.3 (adds mid-level shear, rising air, low-level vorticity; chosen on 2001-2018)."""
 import os, time, numpy as np, pandas as pd, joblib, sklearn
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor as Reg, HistGradientBoostingClassifier as Clf
@@ -53,6 +53,9 @@ d["wind_change"] = d.USA_WIND - d.wind_m12
 d["wind_change6"] = d.USA_WIND - d.wind_m6
 d["dw"] = d.wind_p24 - d.USA_WIND
 d = add_history(d)
+wind = pd.read_csv(os.path.join(HERE, "wind_factors.csv.gz"), parse_dates=["ISO_TIME"])   # made by get_wind.py
+NEW = [c for c in wind.columns if c not in ("SID", "ISO_TIME")]
+d = d.merge(wind, on=["SID","ISO_TIME"], how="left")
 doy = d.ISO_TIME.dt.dayofyear
 d["sin_day"], d["cos_day"] = np.sin(2*np.pi*doy/365), np.cos(2*np.pi*doy/365)
 d["sst_missing"] = d.sst_c.isna().astype(int)
@@ -87,9 +90,13 @@ def blend_track(t):   # 75% boosting with more factors + 25% linear
     line = make_pipeline(SimpleImputer(), StandardScaler(), Ridge(alpha=10)).fit(full[TRACK2], full[t])
     return Blend([boost, line], [0.75, 0.25])
 track2 = [blend_track(t) for t in ("te","tn")]
+km12 = km([m.predict(test[TRACK2]) for m in track2])
+TRACK3 = TRACK2 + NEW
+TRACK2, TRACK12 = TRACK3, TRACK2
+track3 = [blend_track(t) for t in ("te","tn")]
 res = [f"TRACK ({len(test)} cases)  persistence {km((2*test.e12.values, 2*test.n12.values)):.1f} km | "
        f"no weather {km(lin):.1f} | Version 1 {km([m.predict(test[TRACK]) for m in track]):.1f} | "
-       f"Version 1.2 {km([m.predict(test[TRACK2]) for m in track2]):.1f}"]
+       f"Version 1.2 {km12:.1f} | Version 1.3 {km([m.predict(test[TRACK3]) for m in track3]):.1f}"]
 
 log("3/5 land factor (uses the track model's own forecasts)")
 def add_land(fit, other):
@@ -111,12 +118,12 @@ tr12, va, sfull, stest = map(wind_rows, (tr12, va, sfull, stest))
 
 log("4/5 strength and rapid intensification")
 mae = {}
-for name, cols in (("none", SB), ("v11", STRENGTH + land.NAMES), ("v12", STRENGTH + land.NAMES + PRESSURE)):
+for name, cols in (("none", SB), ("v11", STRENGTH + land.NAMES), ("v12", STRENGTH + land.NAMES + PRESSURE), ("v13", STRENGTH + land.NAMES + PRESSURE + NEW)):
     m = wind_model().fit(sfull[cols], sfull.dw)
     mae[name] = np.abs(m.predict(stest[cols]) - stest.dw.values).mean()
 strength, strength_cols = m, cols
 res.append(f"STRENGTH  no change {stest.dw.abs().mean():.2f} kt | no weather {mae['none']:.2f} | "
-           f"Version 1.1 {mae['v11']:.2f} | Version 1.2 {mae['v12']:.2f}")
+           f"Version 1.1 {mae['v11']:.2f} | Version 1.2 {mae['v12']:.2f} | Version 1.3 {mae['v13']:.2f}")
 
 def forest():
     return make_pipeline(SimpleImputer(), ExtraTreesClassifier(n_estimators=400, min_samples_leaf=10,
@@ -140,9 +147,9 @@ for version, cols in (("1.1", RI + land.NAMES), ("1.2", RI + land.NAMES + PRESSU
                f"false alarms {(f&~y).sum()} | AP {average_precision_score(y, p):.3f}")
 
 log("5/5 saving")
-joblib.dump({"track": track2, "track_cols": TRACK2, "track_land": track, "track_land_cols": TRACK,
+joblib.dump({"track": track3, "track_cols": TRACK3, "track_land": track, "track_land_cols": TRACK,
              "strength": strength, "strength_cols": strength_cols, "ri": ri, "ri_cols": ri_cols,
              "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
-            os.path.join(HERE, "cyclone_models_v1_2.joblib"), compress=3)
+            os.path.join(HERE, "cyclone_models_v1_3.joblib"), compress=3)
 print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res))
 log("done")

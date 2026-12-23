@@ -82,6 +82,8 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `get_weather.py` | Builds the weather values around each storm (many hours) |
 | `train.py` | Trains and tests the three models |
 | `land.py` | The Version 1.1 land factor |
+| `wind_factors.csv.gz` | Mid-level shear, rising air and vorticity (Version 1.3) |
+| `get_wind.py` | Downloads those factors |
 | `extras.py` | Version 1.2 history factors and model blends |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
