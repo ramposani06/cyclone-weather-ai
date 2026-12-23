@@ -59,7 +59,7 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 
 ## Files
 
-*The model and data files (the last three rows) are being added.*
+*`storms_NA_clean.csv.gz` is not in the repo yet. Only `get_weather.py` needs it.*
 
 | File | What it does |
 |---|---|
