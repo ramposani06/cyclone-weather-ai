@@ -1,4 +1,4 @@
-# Cyclone Weather AI (Version 1.2)
+# Cyclone Weather AI (Version 1.3)
 
 Predicts, 24 hours ahead, for North Atlantic storms:
 
@@ -10,24 +10,27 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
-| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 | Version 1.2 |
-|---|---|---|---|---|---|
-| Track error, km (lower is better) | 258.0 | 205.6 | 175.9 | 175.9 | **170.4** |
-| Wind error, kt (lower is better) | 11.92 | 9.35 | 8.88 | 8.20 | **8.15** |
-| Rapid cases caught (of 140) | - | 58 | 85 | 89 | **92** |
-| False alarms | - | 167 | 233 | 210 | **205** |
+| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 | Version 1.2 | Version 1.3 |
+|---|---|---|---|---|---|---|
+| Track error, km (lower is better) | 258.0 | 205.6 | 175.9 | 175.9 | 170.4 | **168.6** |
+| Wind error, kt (lower is better) | 11.92 | 9.35 | 8.88 | 8.20 | 8.15 | **7.93** |
+| Rapid cases caught (of 140) | - | 58 | 85 | 89 | **92** | same as 1.2 |
+| False alarms | - | 167 | 233 | 210 | **205** | same as 1.2 |
 
 - **Version 1:** ERA5 weather values around the storm.
 - **Version 1.1:** adds a land factor (distance to land now and along the model's own forecast path).
 - **Version 1.2:** adds storm history (pressure, earlier wind, speed), more weather values for track, and blends of models.
+- **Version 1.3:** adds mid-level wind shear, rising air and low-level spin (vorticity) for track and wind strength. Rapid intensification is unchanged because these did not clearly help it.
 
 Baselines: track = the storm keeps moving the same way; wind = no change.
-Version 1.2 rapid intensification alerts: recall 66%, precision 31%.
+Rapid intensification alerts: recall 66%, precision 31%.
 The changes were chosen on past storms before 2019. The 2019-2025 years have now been looked at several times, so treat these results as a little optimistic. A test on the 2026 season is planned.
 
 ## How sure are these gains?
 
 Checked by resampling whole storms (2,000 times) on 2019-2025. "Clear" means the 95% range stays above zero. This check was a separate run (newer scikit-learn, local storm file), so its values differ slightly from the table.
+
+Version 1.3 compared with Version 1.2: track gain is clear (0.3 to 3.6 km) and wind strength gain is clear (0.14 to 0.39 kt).
 
 | Version 1.2 compared with | Track | Wind strength | Rapid intensification |
 |---|---|---|---|
@@ -45,7 +48,7 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 ## Method
 
-- Version 1 settings were chosen by training on 1980-2012 and checking on 2013-2018. Version 1.2 choices were tested on 2001-2018, each 3-year block with a model trained only on earlier years. Final models were trained on 1980-2018 and tested on 2019-2025.
+- Version 1 settings were chosen by training on 1980-2012 and checking on 2013-2018. Version 1.2 and 1.3 choices were tested on 2001-2018, each 3-year block with a model trained only on earlier years. Final models were trained on 1980-2018 and tested on 2019-2025.
 - Models: gradient boosting (scikit-learn). The track model without weather is linear.
 - Weather gains were checked by resampling whole storms (bootstrap).
 - For track, steering winds matter most, then 500 hPa height.
@@ -84,10 +87,11 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `land.py` | The Version 1.1 land factor |
 | `wind_factors.csv.gz` | Mid-level shear, rising air and vorticity (Version 1.3) |
 | `get_wind.py` | Downloads those factors |
-| `extras.py` | Version 1.2 history factors and model blends |
+| `extras.py` | History history factors and model blends |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
-| `cyclone_models_v1_2.joblib` | The newest trained models (load only model files you trust) |
+| `cyclone_models_v1_3.joblib` | The newest trained models (load only model files you trust) |
+| `cyclone_models_v1_2.joblib` | The Version 1.2 models |
 | `cyclone_models_v1.joblib` | The older Version 1 models |
 | `arco_features_ALL.csv.gz` | The prepared weather values |
 | `storms_NA_clean.csv.gz` | Cleaned storm list, input for `get_weather.py` |
