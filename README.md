@@ -25,6 +25,18 @@ Baselines: track = the storm keeps moving the same way; wind = no change.
 Version 1.2 rapid intensification alerts: recall 66%, precision 31%.
 The changes were chosen on past storms before 2019. The 2019-2025 years have now been looked at several times, so treat these results as a little optimistic. A test on the 2026 season is planned.
 
+## How sure are these gains?
+
+Checked by resampling whole storms (2,000 times) on 2019-2025. "Clear" means the 95% range stays above zero. This check was a separate run (newer scikit-learn, local storm file), so its values differ slightly from the table.
+
+| Version 1.2 compared with | Track | Wind strength | Rapid intensification |
+|---|---|---|---|
+| Model without weather | clear | clear | clear |
+| Version 1 | clear (2.8 to 7.8 km) | clear (0.29 to 1.27 kt) | not proven |
+| Version 1.1 | same track model as Version 1 | no real change | not proven |
+
+At the same 205 false alarms, rapid cases caught were: without weather 64, Version 1 82, Version 1.1 92, Version 1.2 93.
+
 ## Data
 
 - Storm records: [IBTrACS](https://www.ncei.noaa.gov/products/international-best-track-archive) (NOAA)
