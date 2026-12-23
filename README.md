@@ -58,7 +58,7 @@ py -3.13 -m venv env
 .\env\Scripts\python.exe chat.py
 ```
 
-Run `train.py` first to build the newest model; without it, `predict.py` uses the saved Version 1 model.
+`predict.py` uses the newest model file it finds.
 The first run downloads the storm records from NOAA.
 In `chat.py`, ask for example: `how did Lee do on 2023-09-07?`
 The answer is written by plain code. A local language model (Llama 3.2 3B) was tried, but it got facts wrong.
@@ -73,7 +73,8 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `extras.py` | Version 1.2 history factors and model blends |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
-| `cyclone_models_v1.joblib` | The trained models (load only model files you trust) |
+| `cyclone_models_v1_2.joblib` | The newest trained models (load only model files you trust) |
+| `cyclone_models_v1.joblib` | The older Version 1 models |
 | `arco_features_ALL.csv.gz` | The prepared weather values |
 | `storms_NA_clean.csv.gz` | Cleaned storm list, input for `get_weather.py` |
 
