@@ -1,14 +1,15 @@
 """Weather factors for another ocean, to test the Atlantic model there.
 Colab:  %run get_region.py NI 2019 2025      (NI = North Indian, EP = East Pacific, WP = West Pacific)
 Safe to stop and run again: finished years are skipped. Northern Hemisphere storm points only."""
-import os, sys, time, subprocess, zipfile, urllib.request
+import os, sys, time, types, subprocess, zipfile, urllib.request
 subprocess.run([sys.executable, "-m", "pip", "-q", "install", "zarr", "gcsfs", "xarray"])
 import numpy as np, pandas as pd, xarray as xr
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO = "https://raw.githubusercontent.com/ramposani06/cyclone-weather-ai/main/"
-urllib.request.urlretrieve(REPO + "get_weather.py", "get_weather.py")
-import get_weather as gw          # same formulas as the Atlantic data
+code = urllib.request.urlopen(REPO + "get_weather.py").read().decode()
+gw = types.ModuleType("gw")       # same formulas as the Atlantic data
+exec(code[:code.index('if "ipykernel" in sys.modules')], gw.__dict__)   # leave out its auto-start
 src = urllib.request.urlopen(REPO + "get_wind.py").read().decode()
 W = {"np": np}                    # take only the wind formulas, not its download part
 exec(src[src.index("PLEV = ["):src.index('COLS = [f"')], W)
