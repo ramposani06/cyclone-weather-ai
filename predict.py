@@ -1,4 +1,5 @@
 import sys, os, time, numpy as np, pandas as pd, joblib
+from extras import add_history
 T0 = time.time()
 def log(m): print(f"[{time.time()-T0:4.0f}s] {m}", flush=True)
 HOME = os.path.dirname(os.path.abspath(__file__))
@@ -6,21 +7,22 @@ name = sys.argv[1].upper() if len(sys.argv) > 1 else "DORIAN"
 when = pd.Timestamp(sys.argv[2] if len(sys.argv) > 2 else "2019-09-01 00:00")
 
 log("loading models and weather")
-path = os.path.join(HOME, "cyclone_models_v1_1.joblib")   # made by train.py
-if not os.path.exists(path):
-    path = os.path.join(HOME, "cyclone_models_v1.joblib")
+for model_file in ("cyclone_models_v1_2.joblib", "cyclone_models_v1_1.joblib", "cyclone_models_v1.joblib"):
+    path = os.path.join(HOME, model_file)   # newest model you have
+    if os.path.exists(path):
+        break
 box = joblib.load(path)
 wx = pd.read_csv(os.path.join(HOME, "arco_features_ALL.csv.gz"), parse_dates=["ISO_TIME"])
 
 cache = os.path.join(HOME, "tracks.csv")
-if not os.path.exists(cache):
+if not os.path.exists(cache) or "USA_PRES" not in pd.read_csv(cache, nrows=0).columns:
     log("downloading storm tracks from NOAA (first time only, may take a few minutes)")
     url = ("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/"
            "v04r01/access/csv/ibtracs.NA.list.v04r01.csv")
-    pd.read_csv(url, skiprows=[1], usecols=["SID","NAME","ISO_TIME","LAT","LON","USA_WIND"],
+    pd.read_csv(url, skiprows=[1], usecols=["SID","NAME","ISO_TIME","LAT","LON","USA_WIND","USA_PRES"],
                 low_memory=False).to_csv(cache, index=False)
 tr = pd.read_csv(cache, parse_dates=["ISO_TIME"], low_memory=False)
-for c in ["LAT","LON","USA_WIND"]:
+for c in ["LAT","LON","USA_WIND","USA_PRES"]:
     tr[c] = pd.to_numeric(tr[c], errors="coerce")
 
 hit = tr[(tr.NAME == name) & (tr.ISO_TIME == when)]
@@ -32,6 +34,7 @@ def at(h):
     t = when + pd.Timedelta(hours=h)
     return storm.loc[t] if t in storm.index else None
 now, m6, m12, p24 = at(0), at(-6), at(-12), at(24)
+m18, m24 = at(-18), at(-24)
 if m12 is None:
     sys.exit("Need 12 hours of history. Pick a later time.")
 w = wx[(wx.SID == sid) & (wx.ISO_TIME == when)]
@@ -52,13 +55,19 @@ f["sin_day"] = np.sin(2*np.pi*when.dayofyear/365)
 f["cos_day"] = np.cos(2*np.pi*when.dayofyear/365)
 f["sst_missing"] = int(pd.isna(f["sst_c"]))
 f["room"] = (28.2 + 55.8*np.exp(0.1813*(f["sst_c_mean200"] - 30)))*1.944 - now.USA_WIND
-X = pd.DataFrame([f]).astype(float)
+f["USA_PRES"] = now.USA_PRES
+for key, row, col in (("wind_l18", m18, "USA_WIND"), ("wind_l24", m24, "USA_WIND"),
+                      ("pres_l12", m12, "USA_PRES"), ("pres_l24", m24, "USA_PRES")):
+    f[key] = row[col] if row is not None else np.nan
+X = add_history(pd.DataFrame([f]).astype(float))
 
 log(f"predicting with {os.path.basename(path)}")
 east, north = [m.predict(X[box["track_cols"]])[0] for m in box["track"]]
-if "land" in box:   # Version 1.1: is the forecast path heading to land?
+if "land" in box:   # is the forecast path heading to land?
     import land
-    X = pd.concat([X, land.features(box["land"], [now.LAT], [now.LON], [east], [north])], axis=1)
+    le, ln = ([m.predict(X[box["track_land_cols"]])[0] for m in box["track_land"]]
+              if "track_land" in box else (east, north))
+    X = pd.concat([X, land.features(box["land"], [now.LAT], [now.LON], [le], [ln])], axis=1)
 lat = now.LAT + north/111.2
 lon = now.LON + east/(111.2*np.cos(np.radians((now.LAT + lat)/2)))
 wind = now.USA_WIND + box["strength"].predict(X[box["strength_cols"]])[0]

@@ -1,4 +1,4 @@
-"""Train and test the three models, Version 1.1 (adds the land factor; chosen on 2013-2018)."""
+"""Train and test the three models, Version 1.2 (history, pressure and model blends; chosen on 2001-2018)."""
 import os, time, numpy as np, pandas as pd, joblib, sklearn
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor as Reg, HistGradientBoostingClassifier as Clf
@@ -6,7 +6,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import GroupKFold
+from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.impute import SimpleImputer
 import land
+from extras import Blend, add_history, HISTORY, PRESSURE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T0 = time.time()
@@ -17,13 +20,14 @@ wx = pd.read_csv(os.path.join(HERE, "arco_features_ALL.csv.gz"), parse_dates=["I
 WX = [c for c in wx.columns if c not in ("SID", "ISO_TIME")]
 URL = ("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/"
        "v04r01/access/csv/ibtracs.NA.list.v04r01.csv")
-tr = pd.read_csv(URL, skiprows=[1], usecols=["SID","ISO_TIME","LAT","LON","USA_WIND","DIST2LAND"], low_memory=False)
+tr = pd.read_csv(URL, skiprows=[1], usecols=["SID","ISO_TIME","LAT","LON","USA_WIND","USA_PRES","DIST2LAND"], low_memory=False)
 tr["ISO_TIME"] = pd.to_datetime(tr["ISO_TIME"])
-for c in ["LAT","LON","USA_WIND"]:
+for c in ["LAT","LON","USA_WIND","USA_PRES"]:
     tr[c] = pd.to_numeric(tr[c], errors="coerce")
 tr = tr.drop_duplicates(["SID","ISO_TIME"])
 knn = land.lookup(tr)
-tr = tr.drop(columns="DIST2LAND")
+pressure = tr[["SID","ISO_TIME","USA_PRES"]]
+tr = tr.drop(columns=["DIST2LAND","USA_PRES"])
 
 d = wx.merge(tr, on=["SID","ISO_TIME"])
 for h, n in [(-12, "m12"), (-6, "m6"), (24, "p24")]:
@@ -31,6 +35,11 @@ for h, n in [(-12, "m12"), (-6, "m6"), (24, "p24")]:
     s["ISO_TIME"] -= pd.Timedelta(hours=h)
     d = d.merge(s.rename(columns={"LAT": f"lat_{n}", "LON": f"lon_{n}", "USA_WIND": f"wind_{n}"}),
                 on=["SID","ISO_TIME"], how="left")
+d = d.merge(pressure, on=["SID","ISO_TIME"], how="left")
+for h in (12, 18, 24):   # earlier wind and pressure
+    s = tr[["SID","ISO_TIME","USA_WIND"]].merge(pressure, on=["SID","ISO_TIME"])
+    s["ISO_TIME"] += pd.Timedelta(hours=h)
+    d = d.merge(s.rename(columns={"USA_WIND": f"wind_l{h}", "USA_PRES": f"pres_l{h}"}), on=["SID","ISO_TIME"], how="left")
 d = d.dropna(subset=["LAT","LON","lat_m12","lon_m12","lat_p24","lon_p24"]).reset_index(drop=True)
 
 def move(la1, lo1, la2, lo2):   # km east, km north
@@ -43,6 +52,7 @@ d["te"], d["tn"] = move(d.LAT, d.LON, d.lat_p24, d.lon_p24)
 d["wind_change"] = d.USA_WIND - d.wind_m12
 d["wind_change6"] = d.USA_WIND - d.wind_m6
 d["dw"] = d.wind_p24 - d.USA_WIND
+d = add_history(d)
 doy = d.ISO_TIME.dt.dayofyear
 d["sin_day"], d["cos_day"] = np.sin(2*np.pi*doy/365), np.cos(2*np.pi*doy/365)
 d["sst_missing"] = d.sst_c.isna().astype(int)
@@ -54,6 +64,7 @@ TRACK = BASE + steer + [c for c in WX if c.startswith("z500")]
 SB = BASE + ["wind_change6"]
 STRENGTH = SB + WX + ["sst_missing"]
 RI = STRENGTH + ["room"]
+TRACK2 = TRACK + [c for c in WX if c not in TRACK] + HISTORY
 
 def split(x):
     y = x.ISO_TIME.dt.year
@@ -71,8 +82,14 @@ def km(p): return np.hypot(p[0]-test.te.values, p[1]-test.tn.values).mean()
 med = full[BASE].median()
 lin = [make_pipeline(StandardScaler(), Ridge(alpha=0.1)).fit(full[BASE].fillna(med), full[t])
        .predict(test[BASE].fillna(med)) for t in ("te","tn")]
+def blend_track(t):   # 75% boosting with more factors + 25% linear
+    boost = Reg(max_leaf_nodes=31, learning_rate=0.02, max_iter=1500, min_samples_leaf=60, **kw).fit(full[TRACK2], full[t])
+    line = make_pipeline(SimpleImputer(), StandardScaler(), Ridge(alpha=10)).fit(full[TRACK2], full[t])
+    return Blend([boost, line], [0.75, 0.25])
+track2 = [blend_track(t) for t in ("te","tn")]
 res = [f"TRACK ({len(test)} cases)  persistence {km((2*test.e12.values, 2*test.n12.values)):.1f} km | "
-       f"no weather {km(lin):.1f} | with weather {km([m.predict(test[TRACK]) for m in track]):.1f}"]
+       f"no weather {km(lin):.1f} | Version 1 {km([m.predict(test[TRACK]) for m in track]):.1f} | "
+       f"Version 1.2 {km([m.predict(test[TRACK2]) for m in track2]):.1f}"]
 
 log("3/5 land factor (uses the track model's own forecasts)")
 def add_land(fit, other):
@@ -94,29 +111,38 @@ tr12, va, sfull, stest = map(wind_rows, (tr12, va, sfull, stest))
 
 log("4/5 strength and rapid intensification")
 mae = {}
-for name, cols in (("none", SB), ("v1", STRENGTH), ("v11", STRENGTH + land.NAMES)):
+for name, cols in (("none", SB), ("v11", STRENGTH + land.NAMES), ("v12", STRENGTH + land.NAMES + PRESSURE)):
     m = wind_model().fit(sfull[cols], sfull.dw)
     mae[name] = np.abs(m.predict(stest[cols]) - stest.dw.values).mean()
-strength, strength_cols = m, STRENGTH + land.NAMES
+strength, strength_cols = m, cols
 res.append(f"STRENGTH  no change {stest.dw.abs().mean():.2f} kt | no weather {mae['none']:.2f} | "
-           f"Version 1 {mae['v1']:.2f} | Version 1.1 {mae['v11']:.2f}")
+           f"Version 1.1 {mae['v11']:.2f} | Version 1.2 {mae['v12']:.2f}")
+
+def forest():
+    return make_pipeline(SimpleImputer(), ExtraTreesClassifier(n_estimators=400, min_samples_leaf=10,
+                                                               max_features=0.4, n_jobs=-1, random_state=0))
+def fit_ri(x, cols, version):
+    y = x.dw >= 30
+    boost = ri_model().fit(x[cols], y)
+    return boost if version == "1.1" else Blend([boost, forest().fit(x[cols], y)], [0.5, 0.5])
 
 yva, y = (va.dw >= 30).values, (stest.dw >= 30).values
-for name, cols in (("Version 1  ", RI), ("Version 1.1", RI + land.NAMES)):
-    pv = ri_model().fit(tr12[cols], tr12.dw >= 30).predict_proba(va[cols])[:,1]
+for version, cols in (("1.1", RI + land.NAMES), ("1.2", RI + land.NAMES + PRESSURE)):
+    pv = fit_ri(tr12, cols, version).predict_proba(va[cols])[:,1]
     def csi(t):
         f = pv >= t
         return (f & yva).sum() / max((f | yva).sum(), 1)
-    alert = float(max(np.arange(0.03, 0.61, 0.01), key=csi))   # chosen on validation only
-    ri = ri_model().fit(sfull[cols], sfull.dw >= 30)
+    alert = float(max(np.arange(0.03, 0.61, 0.01), key=csi))   # chosen on 2013-2018 only
+    ri, ri_cols = fit_ri(sfull, cols, version), cols
     p = ri.predict_proba(stest[cols])[:,1]
     f = p >= alert
-    res.append(f"RAPID {name}  alert at {alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | "
+    res.append(f"RAPID Version {version}  alert at {alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | "
                f"false alarms {(f&~y).sum()} | AP {average_precision_score(y, p):.3f}")
 
 log("5/5 saving")
-joblib.dump({"track": track, "track_cols": TRACK, "strength": strength, "strength_cols": strength_cols,
-             "ri": ri, "ri_cols": RI + land.NAMES, "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
-            os.path.join(HERE, "cyclone_models_v1_1.joblib"))
+joblib.dump({"track": track2, "track_cols": TRACK2, "track_land": track, "track_land_cols": TRACK,
+             "strength": strength, "strength_cols": strength_cols, "ri": ri, "ri_cols": ri_cols,
+             "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
+            os.path.join(HERE, "cyclone_models_v1_2.joblib"), compress=3)
 print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res))
 log("done")

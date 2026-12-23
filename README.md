@@ -56,10 +56,24 @@ py -3.13 -m venv env
 .\env\Scripts\python.exe chat.py
 ```
 
-Run `train.py` first to build the Version 1.1 model; without it, `predict.py` uses the saved Version 1 model.
+Run `train.py` first to build the newest model; without it, `predict.py` uses the saved Version 1 model.
 The first run downloads the storm records from NOAA.
 In `chat.py`, ask for example: `how did Lee do on 2023-09-07?`
 The answer is written by plain code. A local language model (Llama 3.2 3B) was tried, but it got facts wrong.
+
+## Version 1.2 (being tested)
+
+Adds storm history (pressure, earlier wind, speed), more weather values for track, and blends of models.
+Past-storm tests on 2001-2018 (290 storms, each block tested with a model trained only on earlier years):
+
+| Measure | Before | Version 1.2 |
+|---|---|---|
+| Track error (Version 1 before) | 171.3 km | 165.4 km |
+| Wind error (Version 1.1 before) | 8.42 kt | about 8.3 kt |
+| False alarms when catching 150 of 319 rapid cases (1.1 before) | 448 | 375 |
+
+Many options were tried on these years, so the gains may be a little optimistic. The rapid intensification gain is not fully proven.
+Results on 2019-2025 are not added yet. `train.py` now builds Version 1.2.
 
 ## Files
 
@@ -68,6 +82,7 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `get_weather.py` | Builds the weather values around each storm (many hours) |
 | `train.py` | Trains and tests the three models |
 | `land.py` | The Version 1.1 land factor |
+| `extras.py` | Version 1.2 history factors and model blends |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
 | `cyclone_models_v1.joblib` | The trained models (load only model files you trust) |
