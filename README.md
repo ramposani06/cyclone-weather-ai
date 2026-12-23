@@ -57,12 +57,20 @@ The first run downloads the storm records from NOAA.
 In `chat.py`, ask for example: `how did Lee do on 2023-09-07?`
 The answer is written by plain code. A local language model (Llama 3.2 3B) was tried, but it got facts wrong.
 
+## Version 1.1 (being tested)
+
+Adds a land factor: distance to land now and along the model's own 24-hour forecast path.
+On the 2013-2018 tuning years, rapid intensification false alarms fell from 89 to 68 (caught 45 to 47 of 99),
+and strength error fell from 8.15 to 7.69 kt. Results on 2019-2025 are not added yet.
+The results table above is Version 1. `train.py` now builds Version 1.1.
+
 ## Files
 
 | File | What it does |
 |---|---|
 | `get_weather.py` | Builds the weather values around each storm (many hours) |
 | `train.py` | Trains and tests the three models |
+| `land.py` | The Version 1.1 land factor |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
 | `cyclone_models_v1.joblib` | The trained models (load only model files you trust) |

@@ -1,10 +1,12 @@
-"""Train and test the three Version 1 models (settings were chosen on 2013-2018)."""
+"""Train and test the three models, Version 1.1 (adds the land factor; chosen on 2013-2018)."""
 import os, time, numpy as np, pandas as pd, joblib, sklearn
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor as Reg, HistGradientBoostingClassifier as Clf
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import average_precision_score
+from sklearn.model_selection import GroupKFold
+import land
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T0 = time.time()
@@ -15,11 +17,13 @@ wx = pd.read_csv(os.path.join(HERE, "arco_features_ALL.csv.gz"), parse_dates=["I
 WX = [c for c in wx.columns if c not in ("SID", "ISO_TIME")]
 URL = ("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/"
        "v04r01/access/csv/ibtracs.NA.list.v04r01.csv")
-tr = pd.read_csv(URL, skiprows=[1], usecols=["SID","ISO_TIME","LAT","LON","USA_WIND"], low_memory=False)
+tr = pd.read_csv(URL, skiprows=[1], usecols=["SID","ISO_TIME","LAT","LON","USA_WIND","DIST2LAND"], low_memory=False)
 tr["ISO_TIME"] = pd.to_datetime(tr["ISO_TIME"])
 for c in ["LAT","LON","USA_WIND"]:
     tr[c] = pd.to_numeric(tr[c], errors="coerce")
 tr = tr.drop_duplicates(["SID","ISO_TIME"])
+knn = land.lookup(tr)
+tr = tr.drop(columns="DIST2LAND")
 
 d = wx.merge(tr, on=["SID","ISO_TIME"])
 for h, n in [(-12, "m12"), (-6, "m6"), (24, "p24")]:
@@ -70,32 +74,49 @@ lin = [make_pipeline(StandardScaler(), Ridge(alpha=0.1)).fit(full[BASE].fillna(m
 res = [f"TRACK ({len(test)} cases)  persistence {km((2*test.e12.values, 2*test.n12.values)):.1f} km | "
        f"no weather {km(lin):.1f} | with weather {km([m.predict(test[TRACK]) for m in track]):.1f}"]
 
-log("3/5 strength")
-s = d.dropna(subset=["USA_WIND","wind_p24"])
-tr12, va, sfull, stest = split(s)
-mae = {}
-for cols in (SB, STRENGTH):
-    m = wind_model().fit(sfull[cols], sfull.dw)
-    mae[len(cols)] = np.abs(m.predict(stest[cols]) - stest.dw.values).mean()
-strength = m
-res.append(f"STRENGTH  no change {stest.dw.abs().mean():.2f} kt | no weather {mae[len(SB)]:.2f} | with weather {mae[len(STRENGTH)]:.2f}")
+log("3/5 land factor (uses the track model's own forecasts)")
+def add_land(fit, other):
+    """Forecast paths for training rows come from models that did not see that storm."""
+    east, north = pd.Series(0.0, index=fit.index), pd.Series(0.0, index=fit.index)
+    oe, on = np.zeros(len(other)), np.zeros(len(other))
+    for target, mine, theirs in (("te", east, oe), ("tn", north, on)):
+        for a, b in GroupKFold(5).split(fit, groups=fit.SID):
+            mine.iloc[b] = track_model().fit(fit[TRACK].iloc[a], fit[target].iloc[a]).predict(fit[TRACK].iloc[b])
+        theirs[:] = track_model().fit(fit[TRACK], fit[target]).predict(other[TRACK])
+    join = lambda x, e, n: pd.concat([x.reset_index(drop=True),
+                                      land.features(knn, x.LAT, x.LON, e, n)], axis=1)
+    return join(fit, east, north), join(other, oe, on)
 
-log("4/5 rapid intensification")
-yva = (va.dw >= 30).values
-pv = ri_model().fit(tr12[RI], tr12.dw >= 30).predict_proba(va[RI])[:,1]
-def csi(t):
-    f = pv >= t
-    return (f & yva).sum() / max((f | yva).sum(), 1)
-alert = float(max(np.arange(0.03, 0.61, 0.01), key=csi))   # chosen on validation only
-ri = ri_model().fit(sfull[RI], sfull.dw >= 30)
-p = ri.predict_proba(stest[RI])[:,1]
-y, f = (stest.dw >= 30).values, p >= alert
-res.append(f"RAPID  alert at {alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | false alarms {(f&~y).sum()} | "
-           f"AP {average_precision_score(y, p):.3f}")
+tr12, va = add_land(*split(d)[:2])
+sfull, stest = add_land(full, test)
+def wind_rows(x): return x.dropna(subset=["USA_WIND","wind_p24"])
+tr12, va, sfull, stest = map(wind_rows, (tr12, va, sfull, stest))
+
+log("4/5 strength and rapid intensification")
+mae = {}
+for name, cols in (("none", SB), ("v1", STRENGTH), ("v11", STRENGTH + land.NAMES)):
+    m = wind_model().fit(sfull[cols], sfull.dw)
+    mae[name] = np.abs(m.predict(stest[cols]) - stest.dw.values).mean()
+strength, strength_cols = m, STRENGTH + land.NAMES
+res.append(f"STRENGTH  no change {stest.dw.abs().mean():.2f} kt | no weather {mae['none']:.2f} | "
+           f"Version 1 {mae['v1']:.2f} | Version 1.1 {mae['v11']:.2f}")
+
+yva, y = (va.dw >= 30).values, (stest.dw >= 30).values
+for name, cols in (("Version 1  ", RI), ("Version 1.1", RI + land.NAMES)):
+    pv = ri_model().fit(tr12[cols], tr12.dw >= 30).predict_proba(va[cols])[:,1]
+    def csi(t):
+        f = pv >= t
+        return (f & yva).sum() / max((f | yva).sum(), 1)
+    alert = float(max(np.arange(0.03, 0.61, 0.01), key=csi))   # chosen on validation only
+    ri = ri_model().fit(sfull[cols], sfull.dw >= 30)
+    p = ri.predict_proba(stest[cols])[:,1]
+    f = p >= alert
+    res.append(f"RAPID {name}  alert at {alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | "
+               f"false alarms {(f&~y).sum()} | AP {average_precision_score(y, p):.3f}")
 
 log("5/5 saving")
-joblib.dump({"track": track, "track_cols": TRACK, "strength": strength, "strength_cols": STRENGTH,
-             "ri": ri, "ri_cols": RI, "ri_alert": alert, "sklearn": sklearn.__version__},
-            os.path.join(HERE, "cyclone_models_v1_retrained.joblib"))
-print("\nTEST 2019-2025\n" + "\n".join(res))
+joblib.dump({"track": track, "track_cols": TRACK, "strength": strength, "strength_cols": strength_cols,
+             "ri": ri, "ri_cols": RI + land.NAMES, "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
+            os.path.join(HERE, "cyclone_models_v1_1.joblib"))
+print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res))
 log("done")

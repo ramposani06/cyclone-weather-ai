@@ -6,7 +6,10 @@ name = sys.argv[1].upper() if len(sys.argv) > 1 else "DORIAN"
 when = pd.Timestamp(sys.argv[2] if len(sys.argv) > 2 else "2019-09-01 00:00")
 
 log("loading models and weather")
-box = joblib.load(os.path.join(HOME, "cyclone_models_v1.joblib"))
+path = os.path.join(HOME, "cyclone_models_v1_1.joblib")   # made by train.py
+if not os.path.exists(path):
+    path = os.path.join(HOME, "cyclone_models_v1.joblib")
+box = joblib.load(path)
 wx = pd.read_csv(os.path.join(HOME, "arco_features_ALL.csv.gz"), parse_dates=["ISO_TIME"])
 
 cache = os.path.join(HOME, "tracks.csv")
@@ -51,8 +54,11 @@ f["sst_missing"] = int(pd.isna(f["sst_c"]))
 f["room"] = (28.2 + 55.8*np.exp(0.1813*(f["sst_c_mean200"] - 30)))*1.944 - now.USA_WIND
 X = pd.DataFrame([f]).astype(float)
 
-log("predicting")
+log(f"predicting with {os.path.basename(path)}")
 east, north = [m.predict(X[box["track_cols"]])[0] for m in box["track"]]
+if "land" in box:   # Version 1.1: is the forecast path heading to land?
+    import land
+    X = pd.concat([X, land.features(box["land"], [now.LAT], [now.LON], [east], [north])], axis=1)
 lat = now.LAT + north/111.2
 lon = now.LON + east/(111.2*np.cos(np.radians((now.LAT + lat)/2)))
 wind = now.USA_WIND + box["strength"].predict(X[box["strength_cols"]])[0]
