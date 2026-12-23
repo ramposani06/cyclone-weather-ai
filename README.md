@@ -6,7 +6,7 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 2. **Strength:** how its wind speed will change
 3. **Rapid intensification:** the chance that wind rises by 30 knots or more
 
-**This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms yet. North Atlantic only for now; more regions are planned.
+**This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms yet. Built on the North Atlantic; a first North Indian Ocean version is below. See [CHANGELOG.md](CHANGELOG.md) for every update in order.
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
@@ -39,6 +39,20 @@ Version 1.3 compared with Version 1.2: track gain is clear (0.3 to 3.6 km) and w
 | Version 1.1 | same track model as Version 1 | no real change | not proven |
 
 At the same 205 false alarms, rapid cases caught were: without weather 64, Version 1 82, Version 1.1 92, Version 1.2 93.
+
+## North Indian Ocean (2019-2025, 968 cases, 47 storms)
+
+| 24-hour forecast | Simple guess | Atlantic data only | Indian data only | Atlantic + Indian |
+|---|---|---|---|---|
+| Track error, km | 155.6 | 183.8 | 120.9 | **118.1** |
+| Wind error, kt | 15.21 | 11.04 | 9.25 | **9.09** |
+| Rapid cases caught (of 74) | - | 26 | 31 | 29 |
+| False alarms | - | 41 | 34 | 26 |
+
+- Simple guess: the storm keeps moving the same way and the wind stays the same.
+- The setup was chosen on 2013-2018, then tested on 2019-2025 (which had been scored once before, with Atlantic-only models).
+- Training with local data matters most. The extra gain from adding Atlantic data is not proven.
+- Run: `.\env\Scripts\python.exe train_ni.py` (prints the table; does not save a model).
 
 ## Data
 
@@ -87,6 +101,10 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `land.py` | The Version 1.1 land factor |
 | `wind_factors.csv.gz` | Mid-level shear, rising air and vorticity (Version 1.3) |
 | `get_wind.py` | Downloads those factors |
+| `train_ni.py` | North Indian Ocean training and test |
+| `get_region.py` | Downloads weather factors for another ocean |
+| `ni_features.csv.gz`, `ni_tracks.csv.gz` | North Indian Ocean data |
+| `CHANGELOG.md` | Project notes, every update in order |
 | `extras.py` | History history factors and model blends |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |
