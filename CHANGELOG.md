@@ -1,41 +1,74 @@
-# Project notes: how this project changed
+# Project notes: how this project grew
 
-Oldest first. New updates are added at the bottom. Atlantic scores are on 2019-2025 (3,120 cases).
-Track = km error, wind = knot error (lower is better). "Rapid" = rapid intensification cases caught of 140, with false alarms.
+Read from top to bottom. Each step says **why** we did it, **what** we added and **what happened**.
+New updates go at the bottom.
 
-## Dec 22, 2026: Version 1
-- First models with ERA5 weather around each storm.
-- Track 175.9 km, wind 8.88 kt, rapid 85 caught / 233 false.
-- Without weather: track 205.6 km, wind 9.35 kt, rapid 58 caught / 167 false.
-- A local language model was tried for the chat script, but it stated wrong facts. Replaced by plain code.
+## How to read the scores
 
-## Dec 22: Version 1.1 (land)
-- Added distance to land, now and along the model's own forecast path.
-- Track 175.9 km (same model), wind 8.20 kt, rapid 89 / 210.
+- All scores are for a forecast 24 hours ahead. **Track** is the position error in km. **Wind** is the wind speed error in knots. Lower is better.
+- **Rapid** means rapid intensification: wind rises 30 knots or more. "92 caught / 205 false" means 92 real cases found and 205 wrong alarms.
+- We choose settings on older years, then test on 2019-2025. Those test years have been looked at several times, so the scores are a little optimistic.
 
-## Dec 22: Version 1.2 (storm history)
-- Added pressure, earlier wind, speed, and blends of models.
-- Track 170.4 km, wind 8.15 kt, rapid 92 / 205.
-- Checked by resampling storms: the rapid-intensification gain over Version 1.1 is not proven.
+## Summary (North Atlantic, 3,120 cases; 140 rapid cases)
 
-## Dec 22: ideas tested that did not clearly help
-Tested on 2001-2018: longer history, shear/dry-air mixes, storm type, 12-hour weather change,
-water ahead of the storm, storm size.
+| Step | What was added | Track | Wind | Rapid caught / false |
+|---|---|---|---|---|
+| No weather data | storm position and movement only | 205.6 | 9.35 | 58 / 167 |
+| Version 1 | weather around the storm | 175.9 | 8.88 | 85 / 233 |
+| Version 1.1 | distance to land | 175.9 | 8.20 | 89 / 210 |
+| Version 1.2 | storm history, model blends | 170.4 | 8.15 | 92 / 205 |
+| Version 1.3 | three more wind factors | 168.6 | 7.93 | same as 1.2 |
 
-## Dec 22-23: screening more weather factors
-- On a 2004-2018 sample, mid-level shear looked like it cut many false alarms.
-- **Correction:** on all years 2001-2018 that rapid-intensification gain did not hold.
-  Track (vorticity) and wind strength (shear and rising air) still improved.
+## Step 1: Version 1, add weather (Dec 22, 2026)
+- **Why:** a storm's own movement does not tell what the air and sea around it will do.
+- **Added:** ERA5 values for 1980-2025: steering winds, wind shear, humidity, sea temperature, pressure.
+- **Result:** better track and wind than without weather, and more rapid cases caught, but also more false alarms.
+- A local language model was tried for answering questions. It stated wrong facts, so plain code replaced it.
 
-## Dec 23: Version 1.3 (mid-level shear, rising air, vorticity)
-- Track 168.6 km, wind 7.93 kt. Rapid unchanged from 1.2.
+## Step 2: Version 1.1, add land (Dec 22)
+- **Why:** we looked at the false alarms. About 1 in 4 were for storms within 200 km of land.
+- **Added:** distance to land now and along the model's own forecast path (`land.py`).
+- **Result:** wind error and false alarms went down.
 
-## Dec 23: first test on another ocean (North Indian)
-- Atlantic Version 1.3 models, no retraining, 47 storms of 2019-2025.
-- Wind 11.04 kt (simple guess 15.21): transfers well.
-- Track 183.8 km (simple guess 155.6): **worse than the guess**.
+## Step 3: Version 1.2, add storm history (Dec 22)
+- **Why:** the model knew little about how the storm had been changing.
+- **Added:** air pressure, earlier wind, speed changes, and a mix of two kinds of model (`extras.py`).
+- **Result:** better track. Small gain in wind. The rapid gain over 1.1 is **not proven**.
 
-## Dec 23: trained with North Indian data
-- Atlantic + Indian data: track 118.1 km, wind 9.09 kt, rapid 29 of 74 caught / 26 false.
-- Indian data alone: 120.9 km, 9.25 kt, 31 / 34. So local data was the main fix;
-  the extra help from Atlantic data is small and not proven.
+## Step 4: ideas that did not clearly help (Dec 22)
+- Tested on 2001-2018: longer history, shear and dry-air mixes, storm type, 12-hour weather change,
+  water ahead of the storm, storm size. None were added.
+
+## Step 5: Version 1.3, add more wind factors (Dec 22-23)
+- **Why:** to find which other weather factors matter. We first tried many on a sample (2004-2018).
+- **Added:** mid-level wind shear, rising air and low-level spin (`get_wind.py`, `wind_factors.csv.gz`).
+- **Result:** track and wind improved, and resampling whole storms shows both gains are real.
+- **Correction:** in the sample, mid-level shear seemed to remove many false alarms. On all years it did not.
+
+## Step 6: try another ocean (Dec 23)
+- **Why:** does an Atlantic model work on storms it has never seen?
+- **Added:** North Indian Ocean data (`get_region.py`), 47 storms from 2019-2025. No retraining.
+
+| | Simple guess | Atlantic model |
+|---|---|---|
+| Track, km | 155.6 | 183.8 |
+| Wind, kt | 15.21 | 11.04 |
+
+- **Result:** wind forecasts carried over well. Track was **worse than guessing** that the storm keeps moving the same way.
+
+## Step 7: learn from Indian Ocean storms (Dec 23)
+- **Why:** to fix the track problem from step 6.
+- **Added:** North Indian Ocean data for 1980-2018 and a training script (`train_ni.py`).
+
+| | Simple guess | Atlantic only | Indian only | Atlantic + Indian |
+|---|---|---|---|---|
+| Track, km | 155.6 | 183.8 | 120.9 | 118.1 |
+| Wind, kt | 15.21 | 11.04 | 9.25 | 9.09 |
+| Rapid caught / false (of 74) | - | 26 / 41 | 31 / 34 | 29 / 26 |
+
+- **Result:** local data fixed the track problem. The extra help from Atlantic data is small and **not proven**.
+
+## What is still weak
+- Very fast strengthening is often under-forecast, and many rapid alerts are wrong.
+- ERA5 is made after the event, so live forecasts would likely be worse.
+- Not yet compared with official forecasts.
