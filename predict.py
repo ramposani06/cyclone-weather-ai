@@ -1,0 +1,68 @@
+import sys, os, time, numpy as np, pandas as pd, joblib
+T0 = time.time()
+def log(m): print(f"[{time.time()-T0:4.0f}s] {m}", flush=True)
+HOME = os.path.dirname(os.path.abspath(__file__))
+name = sys.argv[1].upper() if len(sys.argv) > 1 else "DORIAN"
+when = pd.Timestamp(sys.argv[2] if len(sys.argv) > 2 else "2019-09-01 00:00")
+
+log("loading models and weather")
+box = joblib.load(os.path.join(HOME, "cyclone_models_v1.joblib"))
+wx = pd.read_csv(os.path.join(HOME, "arco_features_ALL.csv.gz"), parse_dates=["ISO_TIME"])
+
+cache = os.path.join(HOME, "tracks.csv")
+if not os.path.exists(cache):
+    log("downloading storm tracks from NOAA (first time only, may take a few minutes)")
+    url = ("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/"
+           "v04r01/access/csv/ibtracs.NA.list.v04r01.csv")
+    pd.read_csv(url, skiprows=[1], usecols=["SID","NAME","ISO_TIME","LAT","LON","USA_WIND"],
+                low_memory=False).to_csv(cache, index=False)
+tr = pd.read_csv(cache, parse_dates=["ISO_TIME"], low_memory=False)
+for c in ["LAT","LON","USA_WIND"]:
+    tr[c] = pd.to_numeric(tr[c], errors="coerce")
+
+hit = tr[(tr.NAME == name) & (tr.ISO_TIME == when)]
+if hit.empty:
+    sys.exit(f"No record for {name} at {when}. Use 00:00, 06:00, 12:00 or 18:00.")
+sid = hit.SID.iloc[0]
+storm = tr[tr.SID == sid].drop_duplicates("ISO_TIME").set_index("ISO_TIME")
+def at(h):
+    t = when + pd.Timedelta(hours=h)
+    return storm.loc[t] if t in storm.index else None
+now, m6, m12, p24 = at(0), at(-6), at(-12), at(24)
+if m12 is None:
+    sys.exit("Need 12 hours of history. Pick a later time.")
+w = wx[(wx.SID == sid) & (wx.ISO_TIME == when)]
+if w.empty:
+    sys.exit("No weather saved for that time.")
+
+def move(la1, lo1, la2, lo2):
+    dlo = (lo2 - lo1 + 180) % 360 - 180
+    return dlo*111.2*np.cos(np.radians((la1+la2)/2)), (la2-la1)*111.2
+
+f = w.iloc[0].drop(["SID","ISO_TIME"]).to_dict()
+f["LAT"], f["LON"], f["USA_WIND"] = now.LAT, now.LON, now.USA_WIND
+f["e12"], f["n12"] = move(m12.LAT, m12.LON, now.LAT, now.LON)
+f["e6"], f["n6"] = move(m6.LAT, m6.LON, now.LAT, now.LON) if m6 is not None else (np.nan, np.nan)
+f["wind_change"] = now.USA_WIND - m12.USA_WIND
+f["wind_change6"] = now.USA_WIND - m6.USA_WIND if m6 is not None else np.nan
+f["sin_day"] = np.sin(2*np.pi*when.dayofyear/365)
+f["cos_day"] = np.cos(2*np.pi*when.dayofyear/365)
+f["sst_missing"] = int(pd.isna(f["sst_c"]))
+f["room"] = (28.2 + 55.8*np.exp(0.1813*(f["sst_c_mean200"] - 30)))*1.944 - now.USA_WIND
+X = pd.DataFrame([f]).astype(float)
+
+log("predicting")
+east, north = [m.predict(X[box["track_cols"]])[0] for m in box["track"]]
+lat = now.LAT + north/111.2
+lon = now.LON + east/(111.2*np.cos(np.radians((now.LAT + lat)/2)))
+wind = now.USA_WIND + box["strength"].predict(X[box["strength_cols"]])[0]
+ri = box["ri"].predict_proba(X[box["ri_cols"]])[0, 1]
+
+print(f"\n{name}  {when} UTC")
+print(f"Now           : lat {now.LAT:.1f}, lon {now.LON:.1f}, wind {now.USA_WIND:.0f} kt")
+print(f"Forecast +24h : lat {lat:.1f}, lon {lon:.1f}, wind {wind:.0f} kt")
+print(f"Rapid intensification chance: {ri*100:.0f}%  ({'ALERT' if ri >= box['ri_alert'] - 1e-9 else 'no alert'})")
+if p24 is not None:
+    e, n = move(now.LAT, now.LON, p24.LAT, p24.LON)
+    print(f"What happened : lat {p24.LAT:.1f}, lon {p24.LON:.1f}, wind {p24.USA_WIND:.0f} kt")
+    print(f"Track error {np.hypot(east-e, north-n):.0f} km, wind error {abs(wind-p24.USA_WIND):.0f} kt")
