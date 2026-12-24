@@ -50,6 +50,7 @@ def main():
     user = input("Username: ").strip()
     password = getpass.getpass("Password: ")
     ds = copernicusmarine.open_dataset(dataset_id=DATASET, variables=["thetao"], maximum_depth=320,
+                                       chunk_size_limit=0,   # no dask: its task lists ran a Kaggle notebook out of memory
                                        username=user, password=password)
     t = ds["thetao"]
     end = pd.Timestamp(ds["time"].values.max())
@@ -84,8 +85,8 @@ def main():
         if len(g):
             plan[y] = g
     total, done, failed, T0, shown = sum(map(len, plan.values())), 0, 0, time.time(), False
-    print(f"{total} storm points to read", flush=True)
-    with ThreadPoolExecutor(6) as ex:
+    print(f"{total} storm points to read (first time update after 5 points)", flush=True)
+    with ThreadPoolExecutor(3) as ex:
         for y, g in plan.items():
             rows = []
             for f in as_completed([ex.submit(one, r) for r in g.itertuples()]):
@@ -100,7 +101,7 @@ def main():
                     if not shown and "ocean_heat" in row:
                         shown = True
                         print("First result, to check it looks right:", {k: round(float(row[k]), 1) for k in COLS}, flush=True)
-                if done % 100 == 0 or done == total:
+                if done in (5, 20, 50) or done % 100 == 0 or done == total:
                     used = (time.time()-T0)/60
                     print(f"{y} | {done}/{total} | {used:.0f} min used, about {used/done*(total-done):.0f} min left", flush=True)
             if rows:
