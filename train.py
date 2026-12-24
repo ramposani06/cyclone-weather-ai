@@ -1,4 +1,4 @@
-"""Train and test the three models, Version 1.3 (adds mid-level shear, rising air, low-level vorticity; chosen on 2001-2018)."""
+"""Train and test the three models, Version 1.4 (adds a neural network to track and wind strength)."""
 import os, time, numpy as np, pandas as pd, joblib, sklearn
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor as Reg, HistGradientBoostingClassifier as Clf
@@ -9,7 +9,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.impute import SimpleImputer
 import land
-from extras import Blend, add_history, HISTORY, PRESSURE
+from extras import Blend, NeuralNet, add_history, HISTORY, PRESSURE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T0 = time.time()
@@ -94,9 +94,12 @@ km12 = km([m.predict(test[TRACK2]) for m in track2])
 TRACK3 = TRACK2 + NEW
 TRACK2, TRACK12 = TRACK3, TRACK2
 track3 = [blend_track(t) for t in ("te","tn")]
+log("    adding the neural network to track")
+track4 = [Blend([m, NeuralNet().fit(full[TRACK3], full[t])], [0.5, 0.5]) for m, t in zip(track3, ("te","tn"))]
 res = [f"TRACK ({len(test)} cases)  persistence {km((2*test.e12.values, 2*test.n12.values)):.1f} km | "
        f"no weather {km(lin):.1f} | Version 1 {km([m.predict(test[TRACK]) for m in track]):.1f} | "
-       f"Version 1.2 {km12:.1f} | Version 1.3 {km([m.predict(test[TRACK3]) for m in track3]):.1f}"]
+       f"Version 1.2 {km12:.1f} | Version 1.3 {km([m.predict(test[TRACK3]) for m in track3]):.1f} | "
+       f"Version 1.4 {km([m.predict(test[TRACK3]) for m in track4]):.1f}"]
 
 log("3/5 land factor (uses the track model's own forecasts)")
 def add_land(fit, other):
@@ -121,9 +124,12 @@ mae = {}
 for name, cols in (("none", SB), ("v11", STRENGTH + land.NAMES), ("v12", STRENGTH + land.NAMES + PRESSURE), ("v13", STRENGTH + land.NAMES + PRESSURE + NEW)):
     m = wind_model().fit(sfull[cols], sfull.dw)
     mae[name] = np.abs(m.predict(stest[cols]) - stest.dw.values).mean()
-strength, strength_cols = m, cols
+strength_cols = cols
+log("    adding the neural network to wind strength")
+strength = Blend([m, NeuralNet().fit(sfull[cols], sfull.dw)], [0.7, 0.3])
+mae["v14"] = np.abs(strength.predict(stest[cols]) - stest.dw.values).mean()
 res.append(f"STRENGTH  no change {stest.dw.abs().mean():.2f} kt | no weather {mae['none']:.2f} | "
-           f"Version 1.1 {mae['v11']:.2f} | Version 1.2 {mae['v12']:.2f} | Version 1.3 {mae['v13']:.2f}")
+           f"Version 1.1 {mae['v11']:.2f} | Version 1.2 {mae['v12']:.2f} | Version 1.3 {mae['v13']:.2f} | Version 1.4 {mae['v14']:.2f}")
 
 def forest():
     return make_pipeline(SimpleImputer(), ExtraTreesClassifier(n_estimators=400, min_samples_leaf=10,
@@ -147,9 +153,9 @@ for version, cols in (("1.1", RI + land.NAMES), ("1.2", RI + land.NAMES + PRESSU
                f"false alarms {(f&~y).sum()} | AP {average_precision_score(y, p):.3f}")
 
 log("5/5 saving")
-joblib.dump({"track": track3, "track_cols": TRACK3, "track_land": track, "track_land_cols": TRACK,
+joblib.dump({"track": track4, "track_cols": TRACK3, "track_land": track, "track_land_cols": TRACK,
              "strength": strength, "strength_cols": strength_cols, "ri": ri, "ri_cols": ri_cols,
              "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
-            os.path.join(HERE, "cyclone_models_v1_3.joblib"), compress=3)
+            os.path.join(HERE, "cyclone_models_v1_4.joblib"), compress=3)
 print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res))
 log("done")

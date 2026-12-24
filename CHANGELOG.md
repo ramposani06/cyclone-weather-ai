@@ -18,6 +18,9 @@ New updates go at the bottom.
 | Version 1.1 | distance to land | 175.9 | 8.20 | 89 / 210 |
 | Version 1.2 | storm history, model blends | 170.4 | 8.15 | 92 / 205 |
 | Version 1.3 | three more wind factors | 168.6 | 7.93 | same as 1.2 |
+| Version 1.4* | neural network added | 161.3 | 7.73 | same as 1.2 |
+
+\* Test run on a separate copy, where 1.3 scored 168.3 km and 7.91 kt.
 
 ## Step 1: Version 1, add weather (Dec 22, 2026)
 - **Why:** a storm's own movement does not tell what the air and sea around it will do.
@@ -72,3 +75,12 @@ New updates go at the bottom.
 - Very fast strengthening is often under-forecast, and many rapid alerts are wrong.
 - ERA5 is made after the event, so live forecasts would likely be worse.
 - Not yet compared with official forecasts.
+
+## Step 8: Version 1.4, add a neural network (Dec 23)
+- **Why:** to see if a different kind of model finds things the trees miss.
+- **Tried:** linear, Extra Trees, nearest neighbours, support vector and neural networks.
+- **Added:** a small neural network (average of 3), mixed with the earlier models for track and wind. The mix was chosen on 2013-2018.
+- **Checked:** track improved clearly in 2001-2006, 2007-2012 and 2013-2018. Wind improved clearly in the last two; in 2001-2006 the gain is **not proven**.
+- **Result (2019-2025):** track 168.3 to 161.3 km, wind 7.91 to 7.73 kt.
+- **Not helped:** rapid intensification, so it did not change.
+- One storm can still be worse: for Hurricane Lee (7 Sep 2023) the 1.4 track error was 127 km (1.3: 102 km).

@@ -7,7 +7,7 @@ name = sys.argv[1].upper() if len(sys.argv) > 1 else "DORIAN"
 when = pd.Timestamp(sys.argv[2] if len(sys.argv) > 2 else "2019-09-01 00:00")
 
 log("loading models and weather")
-for model_file in ("cyclone_models_v1_3.joblib", "cyclone_models_v1_2.joblib", "cyclone_models_v1_1.joblib", "cyclone_models_v1.joblib"):
+for model_file in ("cyclone_models_v1_4.joblib", "cyclone_models_v1_3.joblib", "cyclone_models_v1_2.joblib", "cyclone_models_v1_1.joblib", "cyclone_models_v1.joblib"):
     path = os.path.join(HOME, model_file)   # newest model you have
     if os.path.exists(path):
         break

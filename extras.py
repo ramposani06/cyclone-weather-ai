@@ -22,3 +22,18 @@ class Blend:
         return sum(w*m.predict(X) for m, w in zip(self.models, self.weights))
     def predict_proba(self, X):
         return sum(w*m.predict_proba(X) for m, w in zip(self.models, self.weights))
+
+class NeuralNet:
+    """Version 1.4: average of 3 small neural networks (chosen on 2001-2018)."""
+    def fit(self, X, y):
+        from sklearn.neural_network import MLPRegressor
+        from sklearn.pipeline import make_pipeline
+        from sklearn.impute import SimpleImputer
+        from sklearn.preprocessing import StandardScaler
+        self.mean, self.std = y.mean(), y.std()
+        self.models = [make_pipeline(SimpleImputer(), StandardScaler(), MLPRegressor(
+            hidden_layer_sizes=(64, 32), alpha=1.0, batch_size=256, early_stopping=True,
+            max_iter=300, random_state=seed)).fit(X, (y - self.mean) / self.std) for seed in range(3)]
+        return self
+    def predict(self, X):
+        return self.mean + self.std * np.mean([m.predict(X) for m in self.models], axis=0)
