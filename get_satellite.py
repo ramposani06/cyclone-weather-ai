@@ -52,8 +52,19 @@ def download(when, folder):
     return when, None, str(err)[:120]
 
 def read(path):
+    """Unpack the numbers ourselves: the automatic masking can blank out the whole picture."""
     with netCDF4.Dataset(path) as ds:
-        img = np.ma.filled(ds["irwin_cdr"][0].astype("float32"), np.nan)
+        v = ds["irwin_cdr"]
+        v.set_auto_maskandscale(False)
+        raw = np.asarray(v[0])
+        att = {k: v.getncattr(k) for k in v.ncattrs()}
+        img = raw.astype("float32") * np.float32(att.get("scale_factor", 1)) + np.float32(att.get("add_offset", 0))
+        for k in ("_FillValue", "missing_value"):
+            if k in att:
+                img[raw == att[k]] = np.nan
+        img[(img < 140) | (img > 375)] = np.nan          # not a real temperature
+        if not np.isfinite(img).any():
+            raise ValueError(f"empty picture; file says {att}")
         return img, np.asarray(ds["lat"][:]), np.asarray(ds["lon"][:])
 
 def main():
@@ -71,8 +82,13 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     s = pd.read_csv(REPO + "storms_NA_clean.csv.gz", usecols=["SID","ISO_TIME","LAT","LON"], parse_dates=["ISO_TIME"])
     s = s[s.ISO_TIME.dt.year.between(first, last) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)]
-    saved = lambda y: (pd.read_csv(f"{out_dir}/sat_{y}.csv.gz", parse_dates=["ISO_TIME"])
-                       if os.path.exists(f"{out_dir}/sat_{y}.csv.gz") else None)
+    def saved(y):
+        f = f"{out_dir}/sat_{y}.csv.gz"
+        if not os.path.exists(f):
+            return None
+        d = pd.read_csv(f, parse_dates=["ISO_TIME"])
+        d = d.dropna(subset=["ir_mean_outer"]) if "ir_mean_outer" in d else d.iloc[:0]   # redo empty rows
+        return d if len(d) else None
     plan = {}
     for y in range(last, first-1, -1):
         g, old = s[s.ISO_TIME.dt.year == y], saved(y)
@@ -113,6 +129,8 @@ def main():
                         print(f"{y} | {done}/{total} | {used:.0f} min used, about {used/done*(total-done):.0f} min left", flush=True)
                     if not shown and rows:
                         shown = True
+                        if "ir_mean_outer" not in rows[0]:
+                            raise SystemExit("The first picture gave no numbers. Stop here and send this output.")
                         print("First result, to check it looks right:", {k: round(float(v), 2) for k, v in rows[0].items() if k.startswith("ir_")}, flush=True)
                 if not rows and failed >= 12:
                     raise SystemExit("Every picture failed. Stop here and send this output.")
