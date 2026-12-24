@@ -94,3 +94,9 @@ New updates go at the bottom.
 - **Added:** 12, 48 and 72 hour forecasts, a range around the 24 hour forecast, and a rapid weakening alert. The 24 hour models did not change.
 - **Result (2019-2025):** ranges held about as often as promised overall. The wind range missed most rapid strengthening cases (inside only 29%).
 - **Also tried, not added:** other neural net sizes, a neural net for rapid strengthening (not proven), old weather factors and storm size (track got worse).
+
+## Step 11: satellite cloud temperatures (Dec 23), not added
+- **Why:** to see if cloud tops around the storm warn of fast strengthening.
+- **Tried:** GridSat-B1 infrared numbers (temperature, cold cloud share, lopsidedness, change in 6 and 12 hours) for Atlantic storms 1980-2025 (`get_satellite.py`).
+- **Result:** no clear gain. Wind 7.73 to 7.78 kt, track worse (161.3 to 164.0 km), rapid intensification gain **not proven**.
+- **Next idea:** train an image model on the storm pictures, which keeps the cloud shape that simple numbers lose.
