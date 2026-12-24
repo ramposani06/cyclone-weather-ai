@@ -10,14 +10,12 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
-| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 | Version 1.2 | Version 1.3 | Version 1.4* |
+| Measure | Simple baseline | Without weather | Version 1 | Version 1.1 | Version 1.2 | Version 1.3 | Version 1.4 |
 |---|---|---|---|---|---|---|---|
-| Track error, km (lower is better) | 258.0 | 205.6 | 175.9 | 175.9 | 170.4 | 168.6 | **161.3** |
+| Track error, km (lower is better) | 258.0 | 205.6 | 175.9 | 175.9 | 170.4 | 168.6 | **161.6** |
 | Wind error, kt (lower is better) | 11.92 | 9.35 | 8.88 | 8.20 | 8.15 | 7.93 | **7.73** |
 | Rapid cases caught (of 140) | - | 58 | 85 | 89 | **92** | same as 1.2 | same as 1.2 |
 | False alarms | - | 167 | 233 | 210 | **205** | same as 1.2 | same as 1.2 |
-
-\* Version 1.4 scores come from a test run on a separate copy (newer scikit-learn), where Version 1.3 scored 168.3 km and 7.91 kt.
 
 - **Version 1:** ERA5 weather values around the storm.
 - **Version 1.1:** adds a land factor (distance to land now and along the model's own forecast path).
