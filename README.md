@@ -34,12 +34,12 @@ The 24-hour models are unchanged from 1.4. Tested on 2019-2025:
 | Ahead | Track, km (simple guess) | Wind, kt (no change) |
 |---|---|---|
 | 12 h | 61 (102) | 5.28 (6.83) |
-| 48 h | 420 (619) | 12.62 (18.99) |
-| 72 h | 691 (1031) | 14.92 (23.36) |
+| 48 h | 421 (619) | 12.63 (18.99) |
+| 72 h | 692 (1031) | 14.90 (23.36) |
 
 - **Track range:** the storm was inside the predicted circle 90% of the time (aim 90%).
 - **Wind range:** the real wind was inside 80% of the time (aim 80%), but **only 29% during rapid strengthening**.
-- **Rapid weakening** (wind falls 30 kt or more): 66 of 155 caught, 14 false alarms.
+- **Rapid weakening** (wind falls 30 kt or more): 69 of 155 caught, 22 false alarms.
 
 ## How sure are these gains?
 
