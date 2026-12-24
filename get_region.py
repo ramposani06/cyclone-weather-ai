@@ -1,6 +1,7 @@
 """Weather factors for another ocean, to test the Atlantic model there.
-Colab:  %run get_region.py NI 2019 2025      (NI = North Indian, EP = East Pacific, WP = West Pacific)
-Safe to stop and run again: finished years are skipped. Northern Hemisphere storm points only."""
+Colab:  %run get_region.py NI 2019 2025      (NI = North Indian, EP = East Pacific, WP = West Pacific,
+        SI = South Indian, SP = South Pacific)
+Safe to stop and run again: finished years are skipped. Each region uses storm points from its own hemisphere."""
 import os, sys, time, types, subprocess, zipfile, urllib.request
 subprocess.run([sys.executable, "-m", "pip", "-q", "install", "zarr", "gcsfs", "xarray"])
 import numpy as np, pandas as pd, xarray as xr
@@ -14,7 +15,8 @@ src = urllib.request.urlopen(REPO + "get_wind.py").read().decode()
 W = {"np": np}                    # take only the wind formulas, not its download part
 exec(src[src.index("PLEV = ["):src.index('COLS = [f"')], W)
 
-BOXES = {"NI": (-10, 50, 30, 120), "EP": (-10, 60, -180, -60), "WP": (-10, 60, 90, 180)}   # south, north, west, east
+BOXES = {"NI": (-10, 50, 30, 120), "EP": (-10, 60, -180, -60), "WP": (-10, 60, 90, 200),
+         "SI": (-60, 10, 20, 135), "SP": (-60, 10, 135, 240)}   # past 180 = longitude counted 0-360   # south, north, west, east
 args = sys.argv[1:]
 REGION = args[0].upper() if args else "NI"
 FIRST, LAST = (int(args[1]), int(args[2])) if len(args) >= 3 else (2019, 2025)
@@ -37,11 +39,15 @@ tracks.to_csv(f"{OUT}/tracks_{REGION}.csv.gz", index=False)
 
 t = tracks.ISO_TIME
 s = tracks[t.dt.year.between(FIRST, LAST) & t.dt.hour.isin([0,6,12,18]) & (t.dt.minute == 0)
-           & (tracks.LAT >= 0) & tracks.USA_WIND.notna()].reset_index(drop=True)
+           & ((tracks.LAT <= 0) if REGION in ("SI","SP") else (tracks.LAT >= 0)) & tracks.USA_WIND.notna()].reset_index(drop=True)
+if east > 180:
+    s["LON"] = s.LON % 360        # so storms can cross the date line
 print(f"{REGION} {FIRST}-{LAST}: {len(s)} storm points, {s.ISO_TIME.nunique()} time steps", flush=True)
 
 ds = xr.open_zarr(gw.ARCO_PATH, chunks=None, storage_options=dict(token="anon"))
 lat, lon = ds.latitude.values, ((ds.longitude.values + 180) % 360) - 180
+if east > 180:
+    lon = ds.longitude.values % 360
 iy = np.where((lat >= south) & (lat <= north) & np.isclose(lat % 1, 0))[0]; iy = iy[np.argsort(lat[iy])]
 ix = np.where((lon >= west) & (lon <= east) & np.isclose(lon % 1, 0))[0]; ix = ix[np.argsort(lon[ix])]
 LATS, LONS = lat[iy], lon[ix]
