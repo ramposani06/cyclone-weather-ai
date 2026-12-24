@@ -1,4 +1,4 @@
-# Cyclone Weather AI (Version 1.4)
+# Cyclone Weather AI (Version 1.5)
 
 Predicts, 24 hours ahead, for North Atlantic storms:
 
@@ -26,6 +26,20 @@ Predicts, 24 hours ahead, for North Atlantic storms:
 Baselines: track = the storm keeps moving the same way; wind = no change.
 Rapid intensification alerts: recall 66%, precision 31%.
 The changes were chosen on past storms before 2019. The 2019-2025 years have now been looked at several times, so treat these results as a little optimistic. A test on the 2026 season is planned.
+
+## Version 1.5: longer forecasts, ranges and weakening alerts
+
+The 24-hour models are unchanged from 1.4. Tested on 2019-2025:
+
+| Ahead | Track, km (simple guess) | Wind, kt (no change) |
+|---|---|---|
+| 12 h | 61 (102) | 5.28 (6.83) |
+| 48 h | 420 (619) | 12.62 (18.99) |
+| 72 h | 691 (1031) | 14.92 (23.36) |
+
+- **Track range:** the storm was inside the predicted circle 90% of the time (aim 90%).
+- **Wind range:** the real wind was inside 80% of the time (aim 80%), but **only 29% during rapid strengthening**.
+- **Rapid weakening** (wind falls 30 kt or more): 66 of 155 caught, 14 false alarms.
 
 ## How sure are these gains?
 
@@ -112,6 +126,7 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `get_region.py` | Downloads weather factors for another ocean |
 | `ni_features.csv.gz`, `ni_tracks.csv.gz` | North Indian Ocean data |
 | `CHANGELOG.md` | Project notes, every update in order |
+| `cyclone_extra_v1_5.joblib` | Longer forecasts, ranges and weakening (made by `train.py`) |
 | `extras.py` | History factors, model blends and the neural network |
 | `predict.py` | Forecast for one past storm and time |
 | `chat.py` | Ask about a storm in a sentence |

@@ -86,3 +86,21 @@ if p24 is not None:
     e, n = move(now.LAT, now.LON, p24.LAT, p24.LON)
     print(f"What happened : lat {p24.LAT:.1f}, lon {p24.LON:.1f}, wind {p24.USA_WIND:.0f} kt")
     print(f"Track error {np.hypot(east-e, north-n):.0f} km, wind error {abs(wind-p24.USA_WIND):.0f} kt")
+
+extra_file = os.path.join(HOME, "cyclone_extra_v1_5.joblib")
+if os.path.exists(extra_file):   # Version 1.5
+    x = joblib.load(extra_file)
+    Q = X.assign(fe=east, fn=north, fw=wind - now.USA_WIND)
+    r = x["radius"].predict(Q[x["radius_cols"]])[0]
+    lo, hi = (max(wind + x[k].predict(Q[x["spread_cols"]])[0], 0) for k in ("low", "high"))
+    weak = x["weak"].predict_proba(X[x["weak_cols"]])[0, 1]
+    print(f"\nRanges (24h)  : 9 in 10 chance within {r:.0f} km of the forecast point; wind 8 in 10 chance {lo:.0f} to {hi:.0f} kt")
+    print(f"Rapid weakening chance: {weak*100:.0f}%  ({'ALERT' if weak >= x['weak_alert'] - 1e-9 else 'no alert'})")
+    for h, m in sorted(x["ahead"].items()):
+        e, n = (k.predict(X[x["ahead_track_cols"]])[0] for k in m["track"])
+        la = now.LAT + n/111.2
+        lo2 = now.LON + e/(111.2*np.cos(np.radians((now.LAT + la)/2)))
+        w2 = max(now.USA_WIND + m["wind"].predict(X[x["ahead_wind_cols"]])[0], 0)
+        real = at(h)
+        after = "" if real is None else f"   (real: lat {real.LAT:.1f}, lon {real.LON:.1f}, wind {real.USA_WIND:.0f})"
+        print(f"Forecast +{h}h : lat {la:.1f}, lon {lo2:.1f}, wind {w2:.0f} kt{after}")

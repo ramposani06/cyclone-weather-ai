@@ -88,3 +88,9 @@ New updates go at the bottom.
 - **East Pacific (2019-2025, 2,472 cases), trained on Atlantic only:** track 133.9 km (simple guess 139.0), wind 10.13 kt (simple guess 12.54). Wind carries over; track is barely better than guessing.
 - **Adding North Indian data to training:** helped the Indian Ocean (track 119.0 to 116.9 km, wind 9.05 to 8.76 kt), almost no change for the Atlantic. Not checked for luck, so the Atlantic model stays as it is.
 - **Fixed:** some storm records write longitude as 0-360, which left a few East Pacific rows without weather (`get_region.py`).
+
+## Step 10: Version 1.5, longer forecasts, ranges and weakening alerts (Dec 23)
+- **Why:** one number hides the risk, and 24 hours is only one step ahead.
+- **Added:** 12, 48 and 72 hour forecasts, a range around the 24 hour forecast, and a rapid weakening alert. The 24 hour models did not change.
+- **Result (2019-2025):** ranges held about as often as promised overall. The wind range missed most rapid strengthening cases (inside only 29%).
+- **Also tried, not added:** other neural net sizes, a neural net for rapid strengthening (not proven), old weather factors and storm size (track got worse).

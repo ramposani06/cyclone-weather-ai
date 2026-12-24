@@ -1,4 +1,4 @@
-"""Train and test the three models, Version 1.4 (adds a neural network to track and wind strength)."""
+"""Train and test the three models, Version 1.5 (adds longer forecasts, ranges and weakening alerts)."""
 import os, time, numpy as np, pandas as pd, joblib, sklearn
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor as Reg, HistGradientBoostingClassifier as Clf
@@ -152,10 +152,77 @@ for version, cols in (("1.1", RI + land.NAMES), ("1.2", RI + land.NAMES + PRESSU
     res.append(f"RAPID Version {version}  alert at {alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | "
                f"false alarms {(f&~y).sum()} | AP {average_precision_score(y, p):.3f}")
 
+# ---------- Version 1.5: longer forecasts, ranges, rapid weakening ----------
+log("    Version 1.5 part 1 of 3: 12, 48 and 72 hour forecasts (about 2 more minutes)")
+cols_t = list(dict.fromkeys(TRACK3))
+cols_a = [c for c in dict.fromkeys(strength_cols) if c not in land.NAMES]
+def track14(x, out):   # the 24 h track recipe, for any target and training years
+    return [Blend([Blend([Reg(max_leaf_nodes=31, learning_rate=0.02, max_iter=1500, min_samples_leaf=60, **kw).fit(x[cols_t], x[t]),
+                          make_pipeline(SimpleImputer(), StandardScaler(), Ridge(alpha=10)).fit(x[cols_t], x[t])], [0.75, 0.25]),
+                   NeuralNet().fit(x[cols_t], x[t])], [0.5, 0.5]) for t in out]
+def wind14(x, cols):
+    return Blend([wind_model().fit(x[cols], x.dw), NeuralNet().fit(x[cols], x.dw)], [0.7, 0.3])
+ahead, extra_res = {}, []
+for h in (12, 48, 72):
+    s = tr[["SID","ISO_TIME","LAT","LON","USA_WIND"]].rename(columns={"LAT": "lat_h", "LON": "lon_h", "USA_WIND": "wind_h"})
+    s["ISO_TIME"] = s["ISO_TIME"] - pd.Timedelta(hours=h)
+    x = d.drop(columns=["te","tn","dw"]).merge(s, on=["SID","ISO_TIME"])
+    x["te"], x["tn"] = move(x.LAT, x.LON, x.lat_h, x.lon_h)
+    x["dw"] = x.wind_h - x.USA_WIND
+    x = x.dropna(subset=["te","tn"])
+    a, b = x[x.ISO_TIME.dt.year <= 2018], x[x.ISO_TIME.dt.year >= 2019]
+    mt = track14(a, ("te","tn"))
+    a2, b2 = a.dropna(subset=["dw","USA_WIND"]), b.dropna(subset=["dw","USA_WIND"])
+    mw = wind14(a2, cols_a)
+    ahead[h] = {"track": mt, "wind": mw}
+    err = np.hypot(mt[0].predict(b[cols_t]) - b.te, mt[1].predict(b[cols_t]) - b.tn).mean()
+    kt = np.abs(mw.predict(b2[cols_a]) - b2.dw).mean()
+    extra_res.append(f"AHEAD {h}h  track {err:.0f} km (simple guess {np.hypot(h/12*b.e12-b.te, h/12*b.n12-b.tn).mean():.0f}) | wind {kt:.2f} kt (no change {b2.dw.abs().mean():.2f})")
+
+log("    Version 1.5 part 2 of 3: ranges, learned from forecasts on unseen years (about 3 more minutes)")
+track_rows, wind_past = [], []
+for a, b in ((2001, 2006), (2007, 2012), (2013, 2018)):
+    past, later = d[d.ISO_TIME.dt.year < a], d[d.ISO_TIME.dt.year.between(a, b)]
+    mt = track14(past, ("te","tn"))
+    e, n = (m.predict(later[cols_t]) for m in mt)
+    track_rows.append(later.assign(fe=e, fn=n, miss=np.hypot(e - later.te, n - later.tn)))
+    p2, l2 = map(wind_rows, add_land(past, later))
+    f = wind14(p2, strength_cols).predict(l2[strength_cols])
+    wind_past.append(l2.assign(fw=f, left=l2.dw - f))
+    log(f"      years {a}-{b} done")
+A, C = pd.concat(track_rows), pd.concat(wind_past)
+def quantile(q, x, cols, target):
+    return Reg(loss="quantile", quantile=q, max_leaf_nodes=7, learning_rate=0.02, max_iter=400, min_samples_leaf=80, **kw).fit(x[cols], x[target])
+radius_cols, spread_cols = cols_t + ["fe","fn"], list(dict.fromkeys(strength_cols)) + ["fw"]
+radius = quantile(0.9, A, radius_cols, "miss")
+low, high = quantile(0.1, C, spread_cols, "left"), quantile(0.9, C, spread_cols, "left")
+T = test.assign(fe=track4[0].predict(test[TRACK3]), fn=track4[1].predict(test[TRACK3]))
+miss = np.hypot(T.fe - T.te, T.fn - T.tn)
+extra_res.append(f"RANGE track: storm inside the circle {np.mean(miss <= radius.predict(T[radius_cols]))*100:.0f}% of the time (aim 90%)")
+W = stest.assign(fw=strength.predict(stest[strength_cols]))
+left = W.dw - W.fw
+inside = (left >= low.predict(W[spread_cols])) & (left <= high.predict(W[spread_cols]))
+extra_res.append(f"RANGE wind: real wind inside {inside.mean()*100:.0f}% of the time (aim 80%), only {inside[W.dw >= 30].mean()*100:.0f}% during rapid strengthening")
+
+log("    Version 1.5 part 3 of 3: rapid weakening")
+wcols = RI + land.NAMES + PRESSURE
+def fit_weak(x):
+    y = x.dw <= -30
+    return Blend([ri_model().fit(x[wcols], y), forest().fit(x[wcols], y)], [0.5, 0.5])
+pv, yw = fit_weak(tr12).predict_proba(va[wcols])[:,1], (va.dw <= -30).values
+weak_alert = float(max(np.arange(0.03, 0.61, 0.01), key=lambda t: ((pv >= t) & yw).sum() / max(((pv >= t) | yw).sum(), 1)))
+weak = fit_weak(sfull)
+f, y = weak.predict_proba(stest[wcols])[:,1] >= weak_alert, (stest.dw <= -30).values
+extra_res.append(f"WEAKENING alert at {weak_alert*100:.0f}% | caught {(f&y).sum()} of {y.sum()} | false alarms {(f&~y).sum()}")
+extra = {"ahead": ahead, "ahead_track_cols": cols_t, "ahead_wind_cols": cols_a,
+         "radius": radius, "radius_cols": radius_cols, "low": low, "high": high, "spread_cols": spread_cols,
+         "weak": weak, "weak_cols": wcols, "weak_alert": weak_alert}
+
 log("5/5 saving")
+joblib.dump(extra, os.path.join(HERE, "cyclone_extra_v1_5.joblib"), compress=3)   # separate file: GitHub web uploads stop at 25 MB
 joblib.dump({"track": track4, "track_cols": TRACK3, "track_land": track, "track_land_cols": TRACK,
              "strength": strength, "strength_cols": strength_cols, "ri": ri, "ri_cols": ri_cols,
              "ri_alert": alert, "land": knn, "sklearn": sklearn.__version__},
             os.path.join(HERE, "cyclone_models_v1_4.joblib"), compress=3)
-print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res))
+print("\nTEST 2019-2025 (these years were already seen)\n" + "\n".join(res + extra_res))
 log("done")
