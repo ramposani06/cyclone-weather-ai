@@ -1,10 +1,11 @@
 """Satellite (infrared cloud-top temperature) factors around each Atlantic storm point.
 Source: NOAA GridSat-B1 on AWS (free, no account), 1980 to now.
-Colab:  %run get_satellite.py             (all years, newest first; safe to stop and run again)
+Kaggle or Colab:  %run get_satellite.py             (all years, newest first; safe to stop and run again)
         %run get_satellite.py 2019 2025   (only some years)"""
 import os, sys, time, socket, subprocess, tempfile, urllib.request
 socket.setdefaulttimeout(120)      # never hang on one download
 subprocess.run([sys.executable, "-m", "pip", "-q", "install", "netCDF4"])
+import glob, shutil
 import numpy as np, pandas as pd, netCDF4
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -58,9 +59,16 @@ def read(path):
 def main():
     args = sys.argv[1:]
     first, last = (int(args[0]), int(args[1])) if len(args) >= 2 else (1980, 2025)
-    from google.colab import drive, files
-    drive.mount("/content/drive")
-    out_dir = "/content/drive/MyDrive/weather_ai/satellite"; os.makedirs(out_dir, exist_ok=True)
+    kaggle = os.path.exists("/kaggle/working")
+    if kaggle:
+        out_dir, limit = "/kaggle/working", 11.3*3600      # stop before Kaggle's 12-hour limit
+        for f in glob.glob("/kaggle/input/**/sat_*.csv.gz", recursive=True):   # years from an earlier run
+            shutil.copy(f, out_dir)
+    else:
+        from google.colab import drive, files
+        drive.mount("/content/drive")
+        out_dir, limit = "/content/drive/MyDrive/weather_ai/satellite", float("inf")
+    os.makedirs(out_dir, exist_ok=True)
     s = pd.read_csv(REPO + "storms_NA_clean.csv.gz", usecols=["SID","ISO_TIME","LAT","LON"], parse_dates=["ISO_TIME"])
     s = s[s.ISO_TIME.dt.year.between(first, last) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)]
     saved = lambda y: (pd.read_csv(f"{out_dir}/sat_{y}.csv.gz", parse_dates=["ISO_TIME"])
@@ -72,10 +80,17 @@ def main():
             g = g[~g.ISO_TIME.isin(old.ISO_TIME)]
         if len(g):
             plan[y] = dict(list(g.groupby("ISO_TIME")))
+    years = sorted(s.ISO_TIME.dt.year.unique())
     total, done, failed, T0, shown = sum(map(len, plan.values())), 0, 0, time.time(), False
+    year_start, longest = 0, 0
     print(f"{total} satellite pictures to read ({first}-{last})", flush=True)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(6) as ex:
         for y, groups in plan.items():
+            longest = max(longest, time.time()-year_start) if year_start else 0
+            if time.time()-T0 + longest*1.2 > limit:
+                print("Time limit is near. Saved years are safe; run again for the rest.", flush=True)
+                break
+            year_start = time.time()
             rows, pics, keys = [], [], []
             times = list(groups)
             for start in range(0, len(times), 12):        # small batches, so the disk never fills
@@ -114,9 +129,11 @@ def main():
         print(failed, "pictures failed. Run again to try them once more.")
     if parts:
         name = f"satellite_{first}_{last}.csv.gz"
-        pd.concat(parts).to_csv(name, index=False)
-        print("ALL DONE:", sum(map(len, parts)), "rows ->", name)
-        files.download(name)
+        path = os.path.join(out_dir, name) if kaggle else name
+        pd.concat(parts).to_csv(path, index=False)
+        print("ALL DONE:" if len(parts) == len(years) else "PARTLY DONE:", sum(map(len, parts)), "rows ->", name)
+        if not kaggle:
+            files.download(path)
 
 if __name__ == "__main__":
     main()
