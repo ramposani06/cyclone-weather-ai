@@ -82,3 +82,9 @@ New updates go at the bottom.
 - **Result (2019-2025, on the project laptop):** track 168.6 to 161.6 km, wind 7.93 to 7.73 kt.
 - **Not helped:** rapid intensification, so it did not change.
 - One storm can still be worse: for Hurricane Lee (7 Sep 2023) the 1.4 track error was 127 km (1.3: 102 km).
+
+## Step 9: East Pacific, and using more than one ocean (Dec 23)
+- **Why:** to see how Version 1.4 does on an ocean it never saw, and whether more data helps.
+- **East Pacific (2019-2025, 2,472 cases), trained on Atlantic only:** track 133.9 km (simple guess 139.0), wind 10.13 kt (simple guess 12.54). Wind carries over; track is barely better than guessing.
+- **Adding North Indian data to training:** helped the Indian Ocean (track 119.0 to 116.9 km, wind 9.05 to 8.76 kt), almost no change for the Atlantic. Not checked for luck, so the Atlantic model stays as it is.
+- **Fixed:** some storm records write longitude as 0-360, which left a few East Pacific rows without weather (`get_region.py`).

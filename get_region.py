@@ -42,6 +42,8 @@ s = tracks[t.dt.year.between(FIRST, LAST) & t.dt.hour.isin([0,6,12,18]) & (t.dt.
            & ((tracks.LAT <= 0) if REGION in ("SI","SP") else (tracks.LAT >= 0)) & tracks.USA_WIND.notna()].reset_index(drop=True)
 if east > 180:
     s["LON"] = s.LON % 360        # so storms can cross the date line
+else:
+    s["LON"] = (s.LON + 180) % 360 - 180   # some storm records use 0-360
 print(f"{REGION} {FIRST}-{LAST}: {len(s)} storm points, {s.ISO_TIME.nunique()} time steps", flush=True)
 
 ds = xr.open_zarr(gw.ARCO_PATH, chunks=None, storage_options=dict(token="anon"))
