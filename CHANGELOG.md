@@ -100,3 +100,23 @@ New updates go at the bottom.
 - **Tried:** GridSat-B1 infrared numbers (temperature, cold cloud share, lopsidedness, change in 6 and 12 hours) for Atlantic storms 1980-2025 (`get_satellite.py`).
 - **Result:** no clear gain. Wind 7.73 to 7.78 kt, track worse (161.3 to 164.0 km), rapid intensification gain **not proven**.
 - **Next idea:** train an image model on the storm pictures, which keeps the cloud shape that simple numbers lose.
+
+## Step 12: the model on other oceans (Dec 24)
+- **Why:** to see if a model built for the Atlantic works elsewhere.
+- **Data:** East Pacific, West Pacific, South Indian and South Pacific, 2019-2025 (`get_region.py`).
+- **Two fixes needed first:**
+  - South of the equator the factors are mirrored (north and south, spin, seasons).
+  - Far-away longitudes are moved into the Atlantic range. With the real longitude, the Atlantic-only model did worse than a simple guess in the West and South Pacific. This fix was found on the West Pacific, then held on the South Pacific and South Indian.
+- **Result, trained to 2018 on Atlantic + North Indian** (track km / wind kt / rapid intensification score, simple guess in brackets):
+
+| Ocean | Track | Wind | Rapid score |
+|---|---|---|---|
+| East Pacific | 133 (139) | 9.8 (12.5) | 0.42 |
+| West Pacific | 161 (229) | 10.3 (15.6) | 0.49 |
+| South Indian | 162 (193) | 9.9 (14.0) | 0.37 |
+| South Pacific | 197 (233) | 9.4 (13.4) | 0.40 |
+
+- East Pacific kept its real longitude, because it is next to the Atlantic.
+- **Atlantic-only training:** also beats the simple guess in all four (with the longitude fix). Adding North Indian data helps track in all four.
+- **Not checked:** the differences between the two trainings were not tested for luck. The published model still trains on Atlantic only.
+- **Known gap:** storm points near Australia (about 127E to 143E) have no weather, because the download boxes stop too early. They are left out of the South Indian and South Pacific results.
