@@ -46,9 +46,15 @@ def main():
     s = pd.read_csv(REPO + "storms_NA_clean.csv.gz", usecols=["SID","ISO_TIME","LAT","LON"], parse_dates=["ISO_TIME"])
     s = s[s.ISO_TIME.dt.year.between(max(first, 1993), last) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)]
 
-    print("Log in to Copernicus Marine (typing stays hidden):", flush=True)
-    user = input("Username: ").strip()
-    password = getpass.getpass("Password: ")
+    user = password = None
+    try:   # Colab Secrets (key icon), so a queued cell does not wait for typing
+        from google.colab import userdata
+        user, password = userdata.get("COPERNICUS_USER").strip(), userdata.get("COPERNICUS_PASSWORD")
+        print("Using the login saved in Colab Secrets", flush=True)
+    except Exception:
+        print("Log in to Copernicus Marine (typing stays hidden):", flush=True)
+        user = input("Username: ").strip()
+        password = getpass.getpass("Password: ")
     ds = copernicusmarine.open_dataset(dataset_id=DATASET, variables=["thetao"], maximum_depth=320,
                                        chunk_size_limit=0,   # no dask: its task lists ran a Kaggle notebook out of memory
                                        username=user, password=password)
