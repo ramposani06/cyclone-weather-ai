@@ -327,3 +327,21 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - Track km, Atlantic only to both: 12 h 50.2 to 50.0, 24 h 108.2 to 108.3, 48 h 248.4 to 248.5, 72 h 426.1 to 428.2.
 - No difference is clear (resampling whole storms). Only one to three East Pacific years were available.
 - Nothing changed in Version 1.8. To check again when the older East Pacific data is ready (older years have no forecast winds).
+
+## Step 32: next experiment, rules set before running (Dec 25)
+Version 1.8 is kept and stays frozen until this is evaluated.
+
+Next milestone
+- Finish downloading East Pacific historical weather data (1980-2018) through Colab.
+- Add it to the training data.
+- Keep the test period unchanged: 2019-2022.
+- Rerun the evaluation for East Pacific and Atlantic storms, and compare with Version 1.8.
+
+What counts as an improvement
+- Lower track error at 48 h and 72 h.
+- Uncertainty ranges from resampling whole storms.
+- The range of the improvement must exclude zero.
+- Each basin is judged on its own.
+- The test period and these rules do not change after results are seen.
+
+The 1980-2018 data is more training data, not more test data. It has no forecast winds.
