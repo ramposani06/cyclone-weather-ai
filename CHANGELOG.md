@@ -171,3 +171,10 @@ No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
 - **2019-2025 (already seen, for information):** 161.3 to 142.2 km.
 - **Leak check:** removing all later data left the new factors unchanged. As before, ERA5 is made after the event, so a live version would likely do worse.
 - **Status:** tested, not yet in `train.py` or the saved model.
+
+## Step 18: Version 1.6 added (Dec 24)
+- **New files:** `steering.py` (the new factors) and `train_v1_6.py` (compares 1.6 with 1.5, then saves `cyclone_track_v1_6.joblib`).
+- **Version 1.5 is unchanged:** `train.py` and its model files are the same. `predict.py` uses the 1.6 track and range circle only when the 1.6 file is there.
+- **Only the 24 h track changes.** Wind, rapid intensification, weakening and the 12, 48 and 72 h forecasts are as before.
+- **Checked on the development copy:** 2001-2018 157.9 to 140.5 km; 2019-2025 161.3 to 142.2 km; range circle held 90%; storms in their first 24 h (blank factors) 141.5 to 129.9 km.
+- **To do:** run `train_v1_6.py` on the project laptop and record its numbers here.

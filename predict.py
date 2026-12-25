@@ -68,10 +68,20 @@ if os.path.exists(extra):   # Version 1.3 factors
     X = pd.concat([X, z.reindex([0])], axis=1)
 log(f"predicting with {os.path.basename(path)}")
 east, north = [m.predict(X[box["track_cols"]])[0] for m in box["track"]]
+old_east, old_north = east, north
+v16_file, v16 = os.path.join(HOME, "cyclone_track_v1_6.joblib"), None
+if os.path.exists(v16_file):   # Version 1.6: better 24 h track, using how the steering winds changed
+    import steering
+    v16 = joblib.load(v16_file)
+    s = steering.factors(wx[(wx.SID == sid) & (wx.ISO_TIME <= when)])
+    s = s[s.ISO_TIME == when].drop(columns=["SID","ISO_TIME"]).reset_index(drop=True)
+    X = pd.concat([X, s], axis=1)
+    east, north = [m.predict(X[v16["track_cols"]])[0] for m in v16["track"]]
+    log("24 h track from cyclone_track_v1_6.joblib")
 if "land" in box:   # is the forecast path heading to land?
     import land
     le, ln = ([m.predict(X[box["track_land_cols"]])[0] for m in box["track_land"]]
-              if "track_land" in box else (east, north))
+              if "track_land" in box else (old_east, old_north))
     X = pd.concat([X, land.features(box["land"], [now.LAT], [now.LON], [le], [ln])], axis=1)
 lat = now.LAT + north/111.2
 lon = now.LON + east/(111.2*np.cos(np.radians((now.LAT + lat)/2)))
@@ -92,6 +102,8 @@ if os.path.exists(extra_file):   # Version 1.5
     x = joblib.load(extra_file)
     Q = X.assign(fe=east, fn=north, fw=wind - now.USA_WIND)
     r = x["radius"].predict(Q[x["radius_cols"]])[0]
+    if v16 is not None:
+        r = v16["radius"].predict(Q[v16["radius_cols"]])[0]
     lo, hi = (max(wind + x[k].predict(Q[x["spread_cols"]])[0], 0) for k in ("low", "high"))
     weak = x["weak"].predict_proba(X[x["weak_cols"]])[0, 1]
     print(f"\nRanges (24h)  : 9 in 10 chance within {r:.0f} km of the forecast point; wind 8 in 10 chance {lo:.0f} to {hi:.0f} kt")
