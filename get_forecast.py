@@ -1,0 +1,111 @@
+"""Archived ECMWF HRES forecasts around each Atlantic storm point, 2016-2022 (WeatherBench 2, no account).
+Kaggle or Colab:  %run get_forecast.py
+Fair rule: for a storm time T it uses only a forecast run that started at least 6 hours before T.
+Winds and 500 hPa height are taken at two places, both known at time T: where the storm is, and where it
+would be if it kept moving the same way. Safe to stop and run again: finished years are skipped."""
+import os, sys, time, types, subprocess, zipfile, urllib.request, warnings
+from concurrent.futures import ThreadPoolExecutor, as_completed
+subprocess.run([sys.executable, "-m", "pip", "-q", "install", "zarr", "gcsfs", "xarray"])
+import numpy as np, pandas as pd, xarray as xr
+warnings.filterwarnings("ignore")
+
+REPO = "https://raw.githubusercontent.com/ramposani06/cyclone-weather-ai/main/"
+code = urllib.request.urlopen(REPO + "get_weather.py").read().decode()
+gw = types.ModuleType("gw")       # same formulas as the training data
+exec(code[:code.index('if "ipykernel" in sys.modules')], gw.__dict__)
+
+PATH = "gs://weatherbench2/datasets/hres/2016-2022-0012-240x121_equiangular_with_poles_conservative.zarr"
+VARS = ["u_component_of_wind", "v_component_of_wind", "geopotential"]
+AHEAD = [0, 12, 24, 48, 72]                   # hours after the storm time
+KEEP = [f"{v}{p}" for p in gw.LEVELS for v in "uv"] + ["steer_u", "steer_v", "z500_gh", "z500_dx", "z500_dy"]
+OUT = "forecast_data"; os.makedirs(OUT, exist_ok=True)
+
+print("Loading storm list...", flush=True)
+s = pd.read_csv(REPO + "storms_NA_clean.csv.gz", usecols=["SID","ISO_TIME","LAT","LON","USA_WIND"], parse_dates=["ISO_TIME"])
+s = s.drop_duplicates(["SID","ISO_TIME"])
+before = s[["SID","ISO_TIME","LAT","LON"]].rename(columns={"LAT": "lat0", "LON": "lon0"})
+before["ISO_TIME"] += pd.Timedelta(hours=12)
+s = s.merge(before, on=["SID","ISO_TIME"], how="left")
+s["dlat"] = (s.LAT - s.lat0).fillna(0)                        # movement in the last 12 h (past only)
+s["dlon"] = ((s.LON - s.lon0 + 180) % 360 - 180).fillna(0)
+s = s[s.ISO_TIME.dt.year.between(2016, 2022) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)
+      & s.USA_WIND.notna()].reset_index(drop=True)
+s["init"] = (s.ISO_TIME - pd.Timedelta(hours=6)).dt.floor("12h")   # newest run at least 6 h old
+print(f"{len(s)} storm points, {s.init.nunique()} forecast runs", flush=True)
+
+print("Opening the forecast archive...", flush=True)
+ds = xr.open_zarr(PATH, chunks=None, storage_options=dict(token="anon"), decode_timedelta=True)
+lat, lon = ds.latitude.values, ((ds.longitude.values + 180) % 360) - 180
+iy = np.where((lat >= -10) & (lat <= 80))[0]; iy = iy[np.argsort(lat[iy])]
+ix = np.where((lon >= -130) & (lon <= 30))[0]; ix = ix[np.argsort(lon[ix])]
+LATS, LONS = lat[iy], lon[ix]
+td = ds.prediction_timedelta.values
+HOURS = (td / np.timedelta64(1, "h") if np.issubdtype(td.dtype, np.timedelta64) else td.astype(float)).astype(int)
+
+def one_run(init, g):
+    for attempt in range(3):
+        try:
+            lead0 = ((g.ISO_TIME - init) / pd.Timedelta(hours=1)).astype(int).values    # 6 or 12
+            need = sorted({l + h for l in lead0 for h in AHEAD})
+            where = [int(np.where(HOURS == l)[0][0]) for l in need]
+            x = {v: ds[v].sel(time=np.datetime64(init, "ns")).isel(prediction_timedelta=where)
+                        .sel(level=gw.LEVELS).isel(latitude=iy, longitude=ix)
+                        .transpose("prediction_timedelta","level","latitude","longitude").values for v in VARS}
+            U, V, Z = (x[v] for v in VARS)
+            R = np.full(U.shape, np.nan); blank = np.full((len(need), len(LATS), len(LONS)), np.nan)
+            out = g[["SID","ISO_TIME"]].reset_index(drop=True)
+            out["run_age_h"] = lead0
+            for h in AHEAD:
+                t_idx = np.array([need.index(l + h) for l in lead0])
+                for tag, k in (("here", 0), ("path", h / 12)):
+                    if tag == "path" and h == 0:
+                        continue
+                    la = g.LAT.values + k * g.dlat.values
+                    lo = (g.LON.values + k * g.dlon.values + 180) % 360 - 180
+                    a = gw.compute_features(LATS, LONS, t_idx, la, lo, U, V, R, Z, blank, blank)
+                    for c in KEEP:
+                        out[f"fc_{c}_{tag}{h}"] = a[:, gw.FEATURE_NAMES.index(c)]
+            return out
+        except Exception as e:
+            err = e; time.sleep(3*(attempt+1))
+    print("  failed:", init, str(err)[:150], flush=True); return None
+
+# quick check on a few runs before the long download
+print("Quick check on 8 runs...", flush=True)
+some = [(i, g) for i, g in s[s.ISO_TIME.dt.month == 9].groupby("init")][:8]
+test = [one_run(i, g) for i, g in some]
+test = [t for t in test if t is not None]
+if not test:
+    raise SystemExit("Could not read the forecasts. Copy the lines above and send them.")
+era = pd.read_csv(REPO + "arco_features_ALL.csv.gz", usecols=["SID","ISO_TIME","steer_u","steer_v","z500_gh"], parse_dates=["ISO_TIME"])
+m = pd.concat(test).merge(era, on=["SID","ISO_TIME"]).dropna(subset=["fc_steer_u_here0","steer_u","fc_steer_v_here0","steer_v"])
+diff = np.hypot(m.fc_steer_u_here0 - m.steer_u, m.fc_steer_v_here0 - m.steer_v).mean()
+zdiff = (m.fc_z500_gh_here0 - m.z500_gh).abs().mean()
+print(f"Check against real weather ({len(m)} points): steering wind differs {diff:.2f} m/s, height differs {zdiff:.0f} m", flush=True)
+if not (len(m) >= 5 and diff < 2.0 and zdiff < 60):
+    raise SystemExit("The check did not pass. Stop here and send me these lines.")
+print("Check passed. Starting the full download.", flush=True)
+
+years = [y for y in range(2016, 2023) if not os.path.exists(f"{OUT}/forecast_{y}.csv.gz")]
+plan = {y: list(s[s.ISO_TIME.dt.year == y].groupby("init")) for y in years}
+total, done, failed, T0 = sum(map(len, plan.values())), 0, 0, time.time()
+for y, groups in plan.items():
+    parts = []
+    with ThreadPoolExecutor(4) as ex:
+        for i, f in enumerate(as_completed([ex.submit(one_run, w, g) for w, g in groups]), 1):
+            parts.append(f.result()); done += 1
+            if i % 10 == 0 or i == len(groups):
+                used = (time.time()-T0)/60
+                print(f"{y}: {i}/{len(groups)} | total {done}/{total} | {used:.0f} min used, about {used/done*(total-done):.0f} min left", flush=True)
+    good = [p for p in parts if p is not None]
+    failed += len(parts) - len(good)
+    if len(good) == len(parts):                   # keep a year only when every run arrived
+        pd.concat(good).sort_values(["SID","ISO_TIME"]).to_csv(f"{OUT}/forecast_{y}.csv.gz", index=False)
+        print(f"{y}: saved", flush=True)
+
+if failed:
+    print(failed, "runs failed. Run the cell again to get them.")
+else:
+    allf = pd.concat([pd.read_csv(f"{OUT}/forecast_{y}.csv.gz") for y in range(2016, 2023)])
+    allf.to_csv("forecast_features.csv.gz", index=False)
+    print("ALL DONE:", len(allf), "rows -> forecast_features.csv.gz (download it and send it to me)")
