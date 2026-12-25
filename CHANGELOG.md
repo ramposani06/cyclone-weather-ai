@@ -321,3 +321,9 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - Result (trained on Atlantic only): 1.8 beat 1.7 at 48 h (253 to 229 km) and 72 h (395 to 354 km). No clear change at 12 or 24 h.
 - Also: adding two East Pacific years (2019-2020) to training cut the 2021-2022 errors further (72 h: 349 to 283 km for 1.8).
 - Full table: results_ep_v1_8.txt. Not yet compared with NHC there.
+
+## Step 31: does East Pacific data help the Atlantic? No clear change
+- Version 1.8, Atlantic test years 2020-2022, trained on Atlantic only or on Atlantic plus East Pacific (2019 up to the year before the test).
+- Track km, Atlantic only to both: 12 h 50.2 to 50.0, 24 h 108.2 to 108.3, 48 h 248.4 to 248.5, 72 h 426.1 to 428.2.
+- No difference is clear (resampling whole storms). Only one to three East Pacific years were available.
+- Nothing changed in Version 1.8. To check again when the older East Pacific data is ready (older years have no forecast winds).
