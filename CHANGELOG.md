@@ -261,3 +261,10 @@ Experiment only; no released model changed. Data: archived ECMWF HRES forecasts 
 - The saved model is trained on 1980-2020, so replays of 2021-2022 are out of sample.
 - Replay example, IDA 2021-08-27 12:00: error 46, 114, 204, 274 km at 12, 24, 48, 72 h. One storm, shown as an example only.
 - Not yet run on the laptop. Next milestone: a test on new storms, which needs a source of current forecasts.
+
+## Step 23: Version 1.6 reproduced on the laptop (Dec 25)
+- Python 3.13, scikit-learn 1.6.1. Training took about 6 minutes.
+- 2001-2018, 24 h track: 157.9 to 140.4 km (development copy: 140.5). 2019-2025: 161.6 to 142.3 km (142.2). Range circle 90%.
+- 2019-2025 at 12, 48, 72 h: 54, 394, 658 km.
+- LEE 2023-09-07: 24 h track error 112 km, rapid intensification alert 48% (it did intensify). Wind forecast 87 kt against 135 real, still a weakness.
+- 1.7 is not yet run on the laptop.

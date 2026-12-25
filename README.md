@@ -57,7 +57,7 @@ Version 1.3 compared with Version 1.2: track gain is clear (0.3 to 3.6 km) and w
 
 At the same 205 false alarms, rapid cases caught were: without weather 64, Version 1 82, Version 1.1 92, Version 1.2 93.
 
-## Version 1.6: better track (tested on the development copy)
+## Version 1.6: better track (reproduced on the laptop)
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
