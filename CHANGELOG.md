@@ -370,3 +370,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Storms better/worse against 1.8, 72 h: Atlantic 2021-2022 22/6, East Pacific 33/27.
 - Not a validated improvement. No tuning on the East Pacific results. Next: 2023-2025 with nothing changed.
 - Not yet run on the laptop.
+
+## Step 36: rules for the 2024-2025 test, set before seeing results (Dec 25)
+- Data: `get_new.py`, Atlantic storms 2024-2025, ECMWF IFS control forecasts from dynamical.org, averaged to the 1.5 degree grid used in training. This is a slightly different forecast source from 2016-2022.
+- Models: the saved 1.7, 1.8 and 1.9 models trained on 1980-2020. No setting, weight or factor changes.
+- 1.9 passes if its 48 h and 72 h errors are lower than 1.8 and the range from resampling whole storms excludes zero. Each range is reported either way.
+- 2023 is also available (ECMWF open data on Amazon, 0.4 degree, from 18 Jan 2023) but needs a separate download script.
