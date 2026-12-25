@@ -110,6 +110,8 @@ if os.path.exists(extra_file):   # Version 1.5
     print(f"Rapid weakening chance: {weak*100:.0f}%  ({'ALERT' if weak >= x['weak_alert'] - 1e-9 else 'no alert'})")
     for h, m in sorted(x["ahead"].items()):
         e, n = (k.predict(X[x["ahead_track_cols"]])[0] for k in m["track"])
+        if v16 is not None and h in v16.get("ahead", {}):
+            e, n = (k.predict(X[v16["track_cols"]])[0] for k in v16["ahead"][h])
         la = now.LAT + n/111.2
         lo2 = now.LON + e/(111.2*np.cos(np.radians((now.LAT + la)/2)))
         w2 = max(now.USA_WIND + m["wind"].predict(X[x["ahead_wind_cols"]])[0], 0)

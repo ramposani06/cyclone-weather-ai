@@ -175,6 +175,20 @@ No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
 ## Step 18: Version 1.6 added (Dec 24)
 - **New files:** `steering.py` (the new factors) and `train_v1_6.py` (compares 1.6 with 1.5, then saves `cyclone_track_v1_6.joblib`).
 - **Version 1.5 is unchanged:** `train.py` and its model files are the same. `predict.py` uses the 1.6 track and range circle only when the 1.6 file is there.
-- **Only the 24 h track changes.** Wind, rapid intensification, weakening and the 12, 48 and 72 h forecasts are as before.
+- **Only track changes** (24 h here; 12, 48 and 72 h in Step 19). Wind, rapid intensification and weakening are as before.
 - **Checked on the development copy:** 2001-2018 157.9 to 140.5 km; 2019-2025 161.3 to 142.2 km; range circle held 90%; storms in their first 24 h (blank factors) 141.5 to 129.9 km.
 - **To do:** run `train_v1_6.py` on the project laptop and record its numbers here.
+
+## Step 19: 1.6 at longer ranges, and against NHC (Dec 24)
+- **12, 48 and 72 h track also improved**, now part of `train_v1_6.py`. 2001-2018: 61 to 56 km, 431 to 398 km, 731 to 703 km (all clear by storm resampling).
+- **Same NHC cases as Step 13, track km:**
+
+| Ahead | 1.5 | 1.6 | NHC official | NHC baseline |
+|---|---|---|---|---|
+| 12 h | 50 | 45 | 41 | 82 |
+| 24 h | 126 | 111 | 64 | 177 |
+| 48 h | 325 | 302 | 110 | 378 |
+| 72 h | 544 | 516 | 164 | 549 |
+
+- NHC is still clearly better, and this model had an easier job (see Step 13).
+- **Not helped by the new factors:** wind, rapid intensification and weakening (tested, no clear change).

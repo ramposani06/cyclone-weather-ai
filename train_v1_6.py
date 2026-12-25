@@ -121,7 +121,19 @@ radius = Reg(loss="quantile", quantile=0.9, max_leaf_nodes=7, learning_rate=0.02
              min_samples_leaf=80, **kw).fit(P[radius_cols], P.miss)
 inside = np.mean(new <= radius.predict(test.assign(fe=e, fn=n)[radius_cols]))
 lines.append(f"Range circle: storm inside {inside*100:.0f}% of the time (aim 90%)")
-joblib.dump({"track": models, "track_cols": NEWCOLS, "radius": radius, "radius_cols": radius_cols,
+log("      12, 48 and 72 hour track (about 3 more minutes)")
+ahead = {}
+for h in (12, 48, 72):
+    f = tr[["SID","ISO_TIME","LAT","LON"]].rename(columns={"LAT": "lat_h", "LON": "lon_h"})
+    f["ISO_TIME"] = f["ISO_TIME"] - pd.Timedelta(hours=h)
+    x = d.drop(columns=["te","tn"]).merge(f, on=["SID","ISO_TIME"])
+    x["te"], x["tn"] = move(x.LAT, x.LON, x.lat_h, x.lon_h)
+    x = x.dropna(subset=["te","tn"])
+    yy = x.ISO_TIME.dt.year
+    ahead[h], _, _, miss = run(x[yy.between(1980, 2018)], x[yy.between(2019, 2025)], NEWCOLS)
+    lines.append(f"2019-2025, {h} h ahead: 1.6 {miss.mean():.0f} km")
+    log(f"      {h} h done: {miss.mean():.0f} km")
+joblib.dump({"ahead": ahead, "track": models, "track_cols": NEWCOLS, "radius": radius, "radius_cols": radius_cols,
              "added": ADDED, "train_years": "1980-2018", "compared_on": "2001-2018 and 2019-2025",
              "results": lines, "sklearn": sklearn.__version__},
             os.path.join(HERE, "cyclone_track_v1_6.joblib"), compress=3)

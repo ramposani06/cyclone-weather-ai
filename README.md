@@ -57,6 +57,38 @@ Version 1.3 compared with Version 1.2: track gain is clear (0.3 to 3.6 km) and w
 
 At the same 205 false alarms, rapid cases caught were: without weather 64, Version 1 82, Version 1.1 92, Version 1.2 93.
 
+## Version 1.6: better track (tested on the development copy)
+
+Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
+
+## Compared with NHC (2019-2025, same storms and times)
+
+Track error in km, tropical and subtropical cases:
+
+| Ahead | This model (1.6) | NHC official | NHC baseline |
+|---|---|---|---|
+| 12 h | 45 | 41 | 82 |
+| 24 h | 111 | 64 | 177 |
+| 48 h | 302 | 110 | 378 |
+| 72 h | 516 | 164 | 549 |
+
+Wind error at 24 h: this model 9.1 kt, NHC official 7.6 kt, NHC baseline 11.1 kt.
+
+NHC is clearly better. This model also had an easier job: it used corrected storm positions and weather data made after the event, while NHC forecasts live.
+
+## Other oceans (2019-2025, 24 h)
+
+Trained on Atlantic and North Indian storms to 2018 (the version 1.4 recipe). Simple guess in brackets.
+
+| Ocean | Track, km | Wind, kt |
+|---|---|---|
+| East Pacific | 133 (139) | 9.8 (12.5) |
+| West Pacific | 161 (229) | 10.3 (15.6) |
+| South Indian | 162 (193) | 9.9 (14.0) |
+| South Pacific | 197 (233) | 9.4 (13.4) |
+
+Storm points near Australia are missing from the last two. Method and limits are in [CHANGELOG.md](CHANGELOG.md), Step 12.
+
 ## North Indian Ocean (2019-2025, 968 cases, 47 storms)
 
 | 24-hour forecast | Simple guess | Atlantic data only | Indian data only | Atlantic + Indian |
@@ -95,7 +127,7 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 - Track error grows further north: 109 km below 20N, 293 km above 40N (validation).
 - The test years had been looked at during development, so this is not a fully blind test.
 - ERA5 is made after the event, so live accuracy would likely be worse.
-- Not yet compared with official NHC forecasts on the same cases.
+- Official NHC forecasts are clearly better (see the comparison above).
 
 Example: for Hurricane Lee (7 Sep 2023) Version 1 raised a correct rapid intensification alert, but forecast 94 kt when the wind reached 135 kt.
 
@@ -122,6 +154,8 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `land.py` | The Version 1.1 land factor |
 | `wind_factors.csv.gz` | Mid-level shear, rising air and vorticity (Version 1.3) |
 | `get_wind.py` | Downloads those factors |
+| `train_v1_6.py`, `steering.py` | Version 1.6 track model and its new factors |
+| `get_nhc.py` | Downloads NHC forecasts for the comparison |
 | `train_ni.py` | North Indian Ocean training and test |
 | `get_region.py` | Downloads weather factors for another ocean |
 | `ni_features.csv.gz`, `ni_tracks.csv.gz` | North Indian Ocean data |
