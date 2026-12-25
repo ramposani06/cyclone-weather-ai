@@ -268,3 +268,9 @@ Experiment only; no released model changed. Data: archived ECMWF HRES forecasts 
 - 2019-2025 at 12, 48, 72 h: 54, 394, 658 km.
 - LEE 2023-09-07: 24 h track error 112 km, rapid intensification alert 48% (it did intensify). Wind forecast 87 kt against 135 real, still a weakness.
 - 1.7 is not yet run on the laptop.
+
+## Step 24: Version 1.7 reproduced on the laptop (Dec 25)
+- Python 3.13, scikit-learn 1.6.1. Training took about 23 minutes.
+- Track km, 1.6 to 1.7, 2021-2022: 12 h 59.2 to 55.5, 24 h 153.7 to 127.7, 48 h 407 to 328, 72 h 650 to 527.
+- 2019-2020: 52.8 to 49.1, 140.7 to 118.3, 393 to 304, 680 to 539.
+- All within about 2 km of the development copy. Still experimental: a test on new storms is needed.
