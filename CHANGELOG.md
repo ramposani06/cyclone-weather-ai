@@ -153,3 +153,12 @@ No change to the model. Atlantic 2019-2025, 3,120 cases, 24 hours ahead.
 - **Missed rapid intensification (43 of 140)** came with less obvious signs than caught cases: slower past strengthening (5 against 12 kt), further north (23.5 against 17.8), more shear (7.7 against 5.0 m/s), less ocean heat (57 against 81).
 - **Probabilities are fairly honest** up to 40%. Above 40% real cases were more common than predicted, but there are only 38 such cases.
 - Differences between groups are descriptive; they were not tested for luck.
+
+## Step 16: why northern track errors are large (Dec 24)
+No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
+- **Error:** 270 km, against 147 km further south. It is still far better than the simple guess (486 km). Storms there move faster (646 against 492 km in 24 h).
+- **Changing steering winds:** northern error was 183 km when the steering wind changed little in the next 24 h, and 375 km when it changed a lot.
+- **Sharp turns:** 337 km, against 234 km for storms already heading east.
+- **Concentrated:** 10 of the 44 storms hold 55% of the northern error.
+- **Likely cause:** the model sees only current weather. This uses later weather to diagnose, so it suggests the cause and does not prove it.
+- **Next idea:** add real weather forecasts as inputs, choosing settings on older years.
