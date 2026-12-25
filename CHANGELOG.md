@@ -274,3 +274,8 @@ Experiment only; no released model changed. Data: archived ECMWF HRES forecasts 
 - Track km, 1.6 to 1.7, 2021-2022: 12 h 59.2 to 55.5, 24 h 153.7 to 127.7, 48 h 407 to 328, 72 h 650 to 527.
 - 2019-2020: 52.8 to 49.1, 140.7 to 118.3, 393 to 304, 680 to 539.
 - All within about 2 km of the development copy. Still experimental: a test on new storms is needed.
+
+## Step 25: why Wanda (2021) and Nicole (2022) failed at 72 h (Dec 25)
+- Forecast winds are read where the storm would be if it kept moving the same way. For turning or looping storms that is often the wrong place (Wanda: 1,322 km off on average).
+- All 2021-2022 cases, 72 h: error is 334 km in the quarter where the reading place is closest to the real position, and 810 km in the quarter where it is farthest. This is a link, not proof: hard storms also cause both.
+- Idea to test: read the winds along a path that follows the forecast winds, 12 hours at a time. Needs a new download. Choose on 2019-2020.
