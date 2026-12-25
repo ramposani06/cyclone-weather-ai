@@ -1,0 +1,21 @@
+East Pacific check of Versions 1.6, 1.7 and 1.8 (track error, km)
+Trained on Atlantic storms from earlier years only. Tested on East Pacific storms 2019-2022.
+The follow-the-wind idea was never tuned on these storms. Same storms and times in every column.
+"simple" = keep moving as in the last 12 hours.
+
+  ahead  cases  storms  simple    1.6    1.7    1.8
+   12 h   1445      75      55     45     43     43   (1.8 vs 1.7: no clear change)
+   24 h   1445      75     137    112    101     98   (no clear change)
+   48 h   1153      68     321    300    253    229   (clear gain)
+   72 h    891      60     525    495    395    354   (clear gain)
+
+"Clear" = the 95% range from resampling whole storms does not cross zero.
+
+Extra: 2021-2022 only, with East Pacific 2019-2020 added to training (36 storms or fewer)
+  ahead    1.6    1.7    1.8
+   12 h     38     36     36
+   24 h     94     78     79
+   48 h    243    183    166
+   72 h    423    319    283
+
+Not compared with NHC for the East Pacific. Run once by Claude; not yet reproduced on a second computer.

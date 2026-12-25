@@ -314,3 +314,10 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - Wind error, kt: 2019-2020 (choosing) 7.98 to 8.20, worse; 2021-2022 7.37 to 7.12, not clear. Training only on 2016 onwards was worse.
 - Rapid intensification and weakening: no clear change (only 48 and 28 intensification events).
 - Nothing kept. Track versions are unchanged.
+
+## Step 30: Version 1.8 checked on the East Pacific
+- Why: the follow-the-wind idea came from looking at Atlantic storms, so another ocean is a fairer check.
+- Data: ECMWF forecasts 2019-2022 for the East Pacific (get_ep.py, run on Kaggle).
+- Result (trained on Atlantic only): 1.8 beat 1.7 at 48 h (253 to 229 km) and 72 h (395 to 354 km). No clear change at 12 or 24 h.
+- Also: adding two East Pacific years (2019-2020) to training cut the 2021-2022 errors further (72 h: 349 to 283 km for 1.8).
+- Full table: results_ep_v1_8.txt. Not yet compared with NHC there.
