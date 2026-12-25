@@ -279,3 +279,19 @@ Experiment only; no released model changed. Data: archived ECMWF HRES forecasts 
 - Forecast winds are read where the storm would be if it kept moving the same way. For turning or looping storms that is often the wrong place (Wanda: 1,322 km off on average).
 - All 2021-2022 cases, 72 h: error is 334 km in the quarter where the reading place is closest to the real position, and 810 km in the quarter where it is farthest. This is a link, not proof: hard storms also cause both.
 - Idea to test: read the winds along a path that follows the forecast winds, 12 hours at a time. Needs a new download. Choose on 2019-2020.
+
+## Step 26: following the forecast wind helps a lot (Dec 25)
+Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Each test year was trained on earlier years only.
+- Position alone, 2019-2020, 72 h: assuming the same motion misses by 1,040 km; following the forecast wind misses by 634 km.
+- Two model versions: follow factors added to 1.7, or replacing its straight-path factors. The second was chosen on 2019-2020 (marginally lower overall).
+
+| Track km | 2019-2020: 1.7 to new | 2021-2022: 1.7 to new | NHC cases 2021-2022: 1.7 / new / NHC |
+|---|---|---|---|
+| 12 h | 49.0 to 48.4 | 55.3 to 53.1 | 44 / 44 / 42 |
+| 24 h | 118.4 to 110.3 | 127.7 to 114.2 | 91 / 86 / 61 |
+| 48 h | 303 to 248 | 327 to 251 | 213 / 175 / 96 |
+| 72 h | 540 to 412 | 527 to 434 | 329 / 289 / 142 |
+
+- Gains over 1.7 at 24, 48 and 72 h are clear by storm resampling in both periods; at 12 h they are small.
+- Wanda, 72 h: 718 to 612 km. Nicole: 902 to 702 km (8 cases).
+- **Limits:** the idea came from looking at 2021-2022 storms, so that period is not a clean check. 2019-2020 was not used to find the idea. A real test needs new storms. Track only.
