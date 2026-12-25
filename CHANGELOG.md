@@ -137,3 +137,10 @@ New updates go at the bottom.
 - **Result:** beats NHC's baseline on track and wind (track at 72 h is about even). NHC's official forecast is better everywhere, by the most on long-range track.
 - **This model had an easier job:** it used corrected storm positions and ERA5 weather made after the event. NHC forecasts live. A live version would likely be further behind.
 - Run on a separate copy (newer scikit-learn, local storm file), so values differ slightly from the laptop.
+
+## Step 14: ocean heat (Dec 24), not added
+- **Why:** deep warm water gives a storm more energy than the surface temperature shows.
+- **Tried:** Copernicus GLORYS12 ocean data for Atlantic storms 1993-2025, the day before each storm time: surface temperature, top 100 m temperature, depth of 26 C water and ocean heat (`get_ocean.py`).
+- **Seen in the data (2015-2025):** storms strengthened rapidly in 0.5% of very low heat cases and 12% of high heat cases.
+- **Result with all years:** no clear gain. Rapid intensification score 0.287 to 0.277 (2001-2018) and 0.423 to 0.415 (2019-2025). Wind 7.73 to 7.69 kt (**not proven**). Rapid weakening improved a little in 2001-2018 but not in 2019-2025.
+- **Likely reason:** the model already uses sea temperature, which carries much of the same information.
