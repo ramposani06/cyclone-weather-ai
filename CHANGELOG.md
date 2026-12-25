@@ -353,3 +353,12 @@ Analysis only; no model changed. Saved 1.7 and 1.8 models (trained to 2020) on 2
 - Sharp turns are hardest (Atlantic 72 h: 512 km against 411 km for straight storms). Turn groups are known only afterwards.
 - Atlantic 72 h: 1.8 beats 1.7 on 21 of 28 storms (24 h: 24 of 35). Removing any one storm keeps the gain (91 to 117 km).
 - Limits: these years were already looked at; differences between groups were not tested for luck; some groups have few storms.
+
+## Step 34: other models and a "correct the wind path" target (Dec 25)
+Experiment only; no released model changed. 1.8 factors, each test year trained on earlier years.
+- Tried 7 model types, and 3 models that learn only the correction to the follow-the-wind position. The mix was chosen on Atlantic 2019-2020.
+- Chosen mix: trees 0.18, ridge 0.09, net 0.18, correction trees 0.18, correction net 0.36.
+- Atlantic 2021-2022, 1.8 to new: 24 h 114.2 to 108.4, 48 h 250.8 to 233.3, 72 h 434.2 to 394.3 km (all clear by storm resampling).
+- East Pacific 2019-2022 (not used for choosing): 48 h 229.3 to 216.9, 72 h 354.0 to 324.2 km (clear). 24 h got worse, 98.3 to 105.5 km (clear).
+- East Pacific 72 h: better on 33 of 60 storms, so the gain is not spread as widely as the average suggests.
+- Limits: 2021-2022 had been looked at before; 12 h not tested; test scripts not yet in this repository; not compared with NHC.
