@@ -301,3 +301,10 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - Storm by storm (saved model, 2021-2022): 1.8 beats NHC on 4 of 32 storms at 24 h and 3 of 20 at 72 h (1.7: 6 and 1 on the laptop).
 - Still failing: Wanda from 2021-11-03 12:00, 72 h error 1,188 km.
 - Not yet run on the laptop.
+
+## Step 28: Version 1.8 reproduced on the laptop (Dec 25)
+- Python 3.13, scikit-learn 1.6.1. Training took about 33 minutes.
+- Track km, 1.7 to 1.8, 2021-2022: 12 h 55.5 to 53.2, 24 h 127.7 to 114.2, 48 h 328 to 251, 72 h 527 to 432.
+- 2019-2020: 49.1 to 48.3, 118.3 to 110.2, 304 to 247, 539 to 414.
+- `test_v1_8.py`, NHC cases: 44, 87, 177, 303 km (NHC 42, 61, 96, 142).
+- All within about 2 km of the development copy. Still experimental.

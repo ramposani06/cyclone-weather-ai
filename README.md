@@ -61,7 +61,7 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
-## Version 1.8: follow the forecast wind (experimental, not for live use)
+## Version 1.8: follow the forecast wind (experimental, not for live use; reproduced on the laptop)
 
 Same as 1.7, but the forecast winds are read along a path that moves with the wind, 12 hours at a time, not along the storm's recent straight line. Versions 1.6 and 1.7 are unchanged.
 
