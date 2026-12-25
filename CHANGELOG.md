@@ -308,3 +308,9 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - 2019-2020: 49.1 to 48.3, 118.3 to 110.2, 304 to 247, 539 to 414.
 - `test_v1_8.py`, NHC cases: 44, 87, 177, 303 km (NHC 42, 61, 96, 142).
 - All within about 2 km of the development copy. Still experimental.
+
+## Step 29: forecast winds tried for strength, no clear gain (Dec 25)
+- Added forecast shear, 500 hPa height, 200 hPa wind and path position (now, +12 h, +24 h) to the 24 h wind, rapid intensification and rapid weakening models. Test years 2019-2022, each trained on earlier years.
+- Wind error, kt: 2019-2020 (choosing) 7.98 to 8.20, worse; 2021-2022 7.37 to 7.12, not clear. Training only on 2016 onwards was worse.
+- Rapid intensification and weakening: no clear change (only 48 and 28 intensification events).
+- Nothing kept. Track versions are unchanged.
