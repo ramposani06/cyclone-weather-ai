@@ -162,3 +162,12 @@ No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
 - **Concentrated:** 10 of the 44 storms hold 55% of the northern error.
 - **Likely cause:** the model sees only current weather. This uses later weather to diagnose, so it suggests the cause and does not prove it.
 - **Next idea:** add real weather forecasts as inputs, choosing settings on older years.
+
+## Step 17: recent changes in steering winds improve track (Dec 24)
+- **Why:** northern and turning storms did badly, and the model saw only the current winds.
+- **Tried:** 48 new track factors from past values only: how steering winds and 500 hPa height changed over the last 6, 12 and 24 hours, how the steering direction turned, and differences between wind levels.
+- **Result, 2001-2018** (each block trained on earlier years only): 157.9 to 140.5 km (gain 15.0 to 20.0, storm resampling). All three blocks improved (16 to 19 km).
+- **North of 40N:** 309 to 265 km. **Steering changes a lot:** 246 to 209 km. **Sharp turns:** 205 to 178 km.
+- **2019-2025 (already seen, for information):** 161.3 to 142.2 km.
+- **Leak check:** removing all later data left the new factors unchanged. As before, ERA5 is made after the event, so a live version would likely do worse.
+- **Status:** tested, not yet in `train.py` or the saved model.
