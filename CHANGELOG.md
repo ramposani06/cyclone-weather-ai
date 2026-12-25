@@ -345,3 +345,11 @@ What counts as an improvement
 - The test period and these rules do not change after results are seen.
 
 The 1980-2018 data is more training data, not more test data. It has no forecast winds.
+
+## Step 33: what kind of track error is left in 1.8 (Dec 25)
+Analysis only; no model changed. Saved 1.7 and 1.8 models (trained to 2020) on 2021-2022, Atlantic and East Pacific.
+- Along-track (too far or too short) and cross-track (sideways) errors are about equal at every range. Atlantic 72 h: 292 and 276 km. Speed and direction both matter.
+- Atlantic forecasts tend to be short (72 h: 72 km behind on average). The East Pacific shows no steady bias of this kind.
+- Sharp turns are hardest (Atlantic 72 h: 512 km against 411 km for straight storms). Turn groups are known only afterwards.
+- Atlantic 72 h: 1.8 beats 1.7 on 21 of 28 storms (24 h: 24 of 35). Removing any one storm keeps the gain (91 to 117 km).
+- Limits: these years were already looked at; differences between groups were not tested for luck; some groups have few storms.
