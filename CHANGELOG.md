@@ -238,3 +238,19 @@ Groups overlap, so the numbers do not add up. No factor was removed from 1.6.
 - The gap is largest for sharp turns (24 h: 155 vs 73 km) and north of 35N (143 vs 65 km).
 
 **Decision:** nothing changes in the model. Next: test whether forecast winds available at the time reduce the 48 and 72 h errors (choose on older years; final check on future storms).
+
+## Step 21: forecast winds help the track (Dec 25)
+Experiment only; no released model changed. Data: archived ECMWF HRES forecasts from WeatherBench 2, 2016-2022 (`get_forecast.py`), each from a run at least 6 h old, read where the storm was and where it would be if it kept its motion. 12 h height and wind check against ERA5 at the same time: steering winds correlate above 0.99.
+
+- Each test year was trained on earlier years only. "1.6" here is the 1.6 recipe trained the same way, so its numbers differ from Steps 19 and 20.
+- Three ways of adding forecasts were tried: a correction on top of 1.6, a model trained only on 2016 onwards, and the 1.6 recipe with forecast columns added (blank before 2016). The third was chosen on 2019-2020 (best or close at all ranges).
+
+| Track km | 2019-2020 (choosing) 1.6 to new | 2021-2022 (check) 1.6 to new | NHC cases 2021-2022: 1.6 / new / NHC |
+|---|---|---|---|
+| 12 h | 52.9 to 49.0 | 59.2 to 55.3 | 46 / 44 / 42 |
+| 24 h | 140.8 to 118.4 | 153.6 to 127.7 | 113 / 91 / 61 |
+| 48 h | 393 to 303 | 408 to 327 | 280 / 213 / 96 |
+| 72 h | 681 to 540 | 650 to 527 | 458 / 329 / 142 |
+
+- On 2021-2022 the gain is clear by storm resampling at all four ranges.
+- **Limits:** 2019-2022 had already been looked at in earlier diagnostics; only 35 storms in the 24 h check (28 at 72 h); only track was tested; a final test needs new storms. Live use would need current forecasts, not yet built. The comparison script is not yet in this repository.
