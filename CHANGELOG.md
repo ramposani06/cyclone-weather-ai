@@ -199,3 +199,42 @@ No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
 - **Same benchmark:** compare versions on the same storms, forecast start times and scoring method.
 - **Reproducibility:** keep each model file with its code commit, settings and scikit-learn version.
 - **Status:** 1.6 is tested on the development copy only. It is still to be run on the laptop before the next experiment.
+
+## Step 20: why errors grow, and what drives them (Dec 24)
+Analysis only; version 1.6 is unchanged. Unless marked, tested on 2001-2018, each block trained on earlier years. Uncertainty is from resampling storms. The test scripts are not yet in this repository.
+
+**1. Why does 72 h error grow?** Hypothesis: small direction errors add up.
+- Track error at 12, 24, 48, 72 h: 56, 140, 398, 703 km. Direction error (median): 6, 8, 12, 16 degrees.
+- The forecast distance also falls short: 98%, 96%, 93%, 91% of the real distance.
+- Large steering changes roughly double the error at every range (72 h: 520 km when steering changes little, 854 km when it changes a lot). This uses the later weather, only to explain errors.
+- Storms that turned out to speed up a lot: the 72 h forecast covers 64% of the distance (partly expected, since this group is picked afterwards).
+- Reading: both direction and speed matter. Missing knowledge of future steering is the likely cause, not yet proven.
+
+**2. Recurvature.** Storms still moving west that later move east.
+- 24 h: 1.5 caught 172 of 335 (69 false), 1.6 caught 198 (76 false).
+- 72 h: 1.6 caught 393 of 590 (204 false). Error 848 km for these, 518 km for storms that stayed westward.
+
+**3. Which wind level matters?** A reduced model (storm movement and winds only), 24 h track km:
+no winds 198, 200 hPa 189, 850 hPa 175, 500 hPa 173, 700 hPa 167, 850+700 165, 700+500 160, 850+700+500 157, all four 154. Each added level helped.
+
+**4. Which factor groups matter?** Extra track error (km) when a group is removed:
+
+| Removed | 24 h | 72 h |
+|---|---|---|
+| Recent changes (1.6 factors) | 17.5 | 28.8 |
+| All winds, now and changes | 10.9 | 11.1 |
+| 500 hPa height and its changes | 9.7 | 12.7 |
+| Past movement of the storm | 8.4 | 12.2 |
+| Spin and rising air | 1.2 | 5.0 (not clear) |
+| Humidity, sea temperature, wind shear, storm strength | none | none |
+
+Groups overlap, so the numbers do not add up. No factor was removed from 1.6.
+
+**5. Wind at 24 h.** By what is known at the start, bias is within about 1 kt; error is largest for strengthening storms (12.1 kt) and major hurricanes (12.8 kt). Storms that went on to strengthen by 15 kt or more were forecast +10 against +23 real.
+
+**6. Against NHC, storm by storm (2019-2025, already seen).** Storms with 4 or more cases:
+- 24 h, 103 storms: this model better on 6, similar (within 10%) on 7, NHC better on 90.
+- 72 h, 71 storms: better on 1, similar on 3, NHC better on 67.
+- The gap is largest for sharp turns (24 h: 155 vs 73 km) and north of 35N (143 vs 65 km).
+
+**Decision:** nothing changes in the model. Next: test whether forecast winds available at the time reduce the 48 and 72 h errors (choose on older years; final check on future storms).
