@@ -120,3 +120,20 @@ New updates go at the bottom.
 - **Atlantic-only training:** also beats the simple guess in all four (with the longitude fix). Adding North Indian data helps track in all four.
 - **Not checked:** the differences between the two trainings were not tested for luck. The published model still trains on Atlantic only.
 - **Known gap:** storm points near Australia (about 127E to 143E) have no weather, because the download boxes stop too early. They are left out of the South Indian and South Pacific results.
+
+## Step 13: comparison with NHC forecasts (Dec 24)
+- **Why:** a simple guess is an easy target. The National Hurricane Center (NHC) is the real standard.
+- **Data:** NHC's official forecast (OFCL) and its climatology and persistence baseline (OCD5), 2019-2025 (`get_nhc.py`).
+- **Same storms and times for all three**, tropical and subtropical cases only. Track km / wind kt:
+
+| Ahead | Cases | This model | NHC official | NHC baseline |
+|---|---|---|---|---|
+| 12 h | 2155 | 50 / 6.0 | 41 / 5.3 | 82 / 7.1 |
+| 24 h | 1971 | 126 / 9.1 | 64 / 7.6 | 177 / 11.1 |
+| 48 h | 1532 | 325 / 14.9 | 110 / 10.2 | 378 / 17.1 |
+| 72 h | 1154 | 544 / 18.1 | 164 / 11.4 | 549 / 20.3 |
+
+- **Rapid intensification (24 h, 138 cases):** NHC caught 49 with 28 false alarms. At the same 28 false alarms this model caught 34.
+- **Result:** beats NHC's baseline on track and wind (track at 72 h is about even). NHC's official forecast is better everywhere, by the most on long-range track.
+- **This model had an easier job:** it used corrected storm positions and ERA5 weather made after the event. NHC forecasts live. A live version would likely be further behind.
+- Run on a separate copy (newer scikit-learn, local storm file), so values differ slightly from the laptop.
