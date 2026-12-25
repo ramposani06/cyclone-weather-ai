@@ -2,7 +2,8 @@
 Kaggle or Colab:  %run get_follow.py
 From the storm's position at time T, it moves 12 h with the forecast 850-500 hPa wind, reads the winds
 there, moves again, up to 72 h. Uses only the storm position at T and a run at least 6 h old.
-Safe to stop and run again: finished years are skipped."""
+Safe to stop and run again: finished years are skipped.
+A quicker first test with only some years:  %run get_follow.py 2019 2020"""
 import os, sys, time, types, subprocess, zipfile, urllib.request, warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 subprocess.run([sys.executable, "-m", "pip", "-q", "install", "zarr", "gcsfs", "xarray"])
@@ -19,6 +20,8 @@ VARS = ["u_component_of_wind", "v_component_of_wind", "geopotential"]
 AHEAD = [0, 12, 24, 36, 48, 60, 72]           # hours after the storm time
 KEEP = [f"{v}{p}" for p in gw.LEVELS for v in "uv"] + ["steer_u", "steer_v", "z500_gh", "z500_dx", "z500_dy"]
 OUT = "follow_data"; os.makedirs(OUT, exist_ok=True)
+YEARS = sorted({int(a) for a in sys.argv[1:]}) or list(range(2016, 2023))
+NAME = "forecast_follow.csv.gz" if len(YEARS) == 7 else f"forecast_follow_{YEARS[0]}_{YEARS[-1]}.csv.gz"
 
 print("Loading storm list...", flush=True)
 s = pd.read_csv(REPO + "storms_NA_clean.csv.gz", usecols=["SID","ISO_TIME","LAT","LON","USA_WIND"], parse_dates=["ISO_TIME"])
@@ -28,7 +31,7 @@ before["ISO_TIME"] += pd.Timedelta(hours=12)
 s = s.merge(before, on=["SID","ISO_TIME"], how="left")
 s["dlat"] = (s.LAT - s.lat0).fillna(0)                        # movement in the last 12 h (past only)
 s["dlon"] = ((s.LON - s.lon0 + 180) % 360 - 180).fillna(0)
-s = s[s.ISO_TIME.dt.year.between(2016, 2022) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)
+s = s[s.ISO_TIME.dt.year.isin(YEARS) & s.ISO_TIME.dt.hour.isin([0,6,12,18]) & (s.ISO_TIME.dt.minute == 0)
       & s.USA_WIND.notna()].reset_index(drop=True)
 s["init"] = (s.ISO_TIME - pd.Timedelta(hours=6)).dt.floor("12h")   # newest run at least 6 h old
 print(f"{len(s)} storm points, {s.init.nunique()} forecast runs", flush=True)
@@ -93,7 +96,7 @@ if not (len(m) >= 5 and diff < 2.0 and zdiff < 60):
     raise SystemExit("The check did not pass. Stop here and send me these lines.")
 print("Check passed. Starting the full download.", flush=True)
 
-years = [y for y in range(2016, 2023) if not os.path.exists(f"{OUT}/follow_{y}.csv.gz")]
+years = [y for y in YEARS if not os.path.exists(f"{OUT}/follow_{y}.csv.gz")]
 plan = {y: list(s[s.ISO_TIME.dt.year == y].groupby("init")) for y in years}
 total, done, failed, T0 = sum(map(len, plan.values())), 0, 0, time.time()
 for y, groups in plan.items():
@@ -113,6 +116,6 @@ for y, groups in plan.items():
 if failed:
     print(failed, "runs failed. Run the cell again to get them.")
 else:
-    allf = pd.concat([pd.read_csv(f"{OUT}/follow_{y}.csv.gz") for y in range(2016, 2023)])
-    allf.to_csv("forecast_follow.csv.gz", index=False)
-    print("ALL DONE:", len(allf), "rows -> forecast_follow.csv.gz (download it and send it to me)")
+    allf = pd.concat([pd.read_csv(f"{OUT}/follow_{y}.csv.gz") for y in YEARS])
+    allf.to_csv(NAME, index=False)
+    print("ALL DONE:", len(allf), "rows ->", NAME, "(download it and send it to me)")
