@@ -144,3 +144,12 @@ New updates go at the bottom.
 - **Seen in the data (2015-2025):** storms strengthened rapidly in 0.5% of very low heat cases and 12% of high heat cases.
 - **Result with all years:** no clear gain. Rapid intensification score 0.287 to 0.277 (2001-2018) and 0.423 to 0.415 (2019-2025). Wind 7.73 to 7.69 kt (**not proven**). Rapid weakening improved a little in 2001-2018 but not in 2019-2025.
 - **Likely reason:** the model already uses sea temperature, which carries much of the same information.
+
+## Step 15: where the model fails (Dec 24)
+No change to the model. Atlantic 2019-2025, 3,120 cases, 24 hours ahead.
+- **Track error grows:** 112 km below 20N, 270 km above 40N. Very fast storms: 277 km.
+- **Wind error grows with strength:** depressions 4.7 kt, major hurricanes 13.8 kt. After a fast rise (past 12 h) it is 14.2 kt and the model forecasts too low (by 3.8 kt on average).
+- **Big misses:** track over 300 km in 9.9% of cases, wind over 20 kt in 7.0%.
+- **Missed rapid intensification (43 of 140)** came with less obvious signs than caught cases: slower past strengthening (5 against 12 kt), further north (23.5 against 17.8), more shear (7.7 against 5.0 m/s), less ocean heat (57 against 81).
+- **Probabilities are fairly honest** up to 40%. Above 40% real cases were more common than predicted, but there are only 38 such cases.
+- Differences between groups are descriptive; they were not tested for luck.
