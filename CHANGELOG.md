@@ -295,3 +295,9 @@ Experiment only; no released model changed. Data: `get_follow.py`, 2016-2022. Ea
 - Gains over 1.7 at 24, 48 and 72 h are clear by storm resampling in both periods; at 12 h they are small.
 - Wanda, 72 h: 718 to 612 km. Nicole: 902 to 702 km (8 cases).
 - **Limits:** the idea came from looking at 2021-2022 storms, so that period is not a clean check. 2019-2020 was not used to find the idea. A real test needs new storms. Track only.
+
+## Step 27: Version 1.8 added (experimental, Dec 25)
+- New files only. A full run on the development copy reproduced the Step 26 table (`results_v1_8.txt`). In the NHC-case table of 1.8 the saved model (trained to 2020) gives 302 km at 72 h; Step 26, trained year by year, gave 289.
+- Storm by storm (saved model, 2021-2022): 1.8 beats NHC on 4 of 32 storms at 24 h and 3 of 20 at 72 h (1.7: 6 and 1 on the laptop).
+- Still failing: Wanda from 2021-11-03 12:00, 72 h error 1,188 km.
+- Not yet run on the laptop.

@@ -61,6 +61,32 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
+## Version 1.8: follow the forecast wind (experimental, not for live use)
+
+Same as 1.7, but the forecast winds are read along a path that moves with the wind, 12 hours at a time, not along the storm's recent straight line. Versions 1.6 and 1.7 are unchanged.
+
+Track error, km (same storms and times):
+
+| Ahead | 2019-2020: 1.7 | 1.8 | 2021-2022: 1.7 | 1.8 |
+|---|---|---|---|---|
+| 12 h | 49 | 48 | 55 | 53 |
+| 24 h | 118 | 110 | 128 | 114 |
+| 48 h | 303 | 248 | 327 | 251 |
+| 72 h | 540 | 412 | 527 | 434 |
+
+On the 2021-2022 NHC cases only:
+
+| Ahead | 1.7 | 1.8 | NHC official |
+|---|---|---|---|
+| 12 h | 44 | 44 | 42 |
+| 24 h | 91 | 86 | 61 |
+| 48 h | 213 | 175 | 96 |
+| 72 h | 329 | 289 | 142 |
+
+**NHC is still clearly better.** The idea came from studying two 2021-2022 storms, so 2019-2020 is the cleaner evidence. A real test needs new storms. Only track was tested.
+
+Run `python train_v1_8.py` (about 25 minutes on 2 CPU cores), then `python test_v1_8.py`. Forecast data credit: see Version 1.7 below.
+
 ## Version 1.7: forecast winds (experimental, not for live use)
 
 Adds archived ECMWF forecasts (2016-2022) from runs at least 6 hours old. Version 1.6 is unchanged. Each test year is trained on earlier years only. The method was chosen on 2019-2020 and checked on 2021-2022.
@@ -184,6 +210,7 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `get_wind.py` | Downloads those factors |
 | `train_v1_6.py`, `steering.py` | Version 1.6 track model and its new factors |
 | `train_v1_7.py`, `predict_v1_7.py`, `data_v1_7.py`, `forecast.py` | Version 1.7 experiment with forecast winds |
+| `train_v1_8.py`, `predict_v1_8.py`, `test_v1_8.py`, `data_v1_8.py`, `get_follow.py` | Version 1.8 experiment: forecast winds along a follow-the-wind path |
 | `get_forecast.py` | Downloads the archived forecasts |
 | `get_nhc.py` | Downloads NHC forecasts for the comparison |
 | `train_ni.py` | North Indian Ocean training and test |
