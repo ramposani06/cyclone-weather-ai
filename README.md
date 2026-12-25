@@ -61,6 +61,34 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
+## Version 1.7: forecast winds (experimental, not for live use)
+
+Adds archived ECMWF forecasts (2016-2022) from runs at least 6 hours old. Version 1.6 is unchanged. Each test year is trained on earlier years only. The method was chosen on 2019-2020 and checked on 2021-2022.
+
+Track error, km (same storms and times):
+
+| Ahead | 2019-2020: 1.6 | 1.7 | 2021-2022: 1.6 | 1.7 | Cases / storms (2021-2022) |
+|---|---|---|---|---|---|
+| 12 h | 53 | 49 | 59 | 55 | 811 / 35 |
+| 24 h | 141 | 118 | 154 | 128 | 811 / 35 |
+| 48 h | 393 | 303 | 408 | 327 | 672 / 31 |
+| 72 h | 681 | 540 | 650 | 527 | 553 / 28 |
+
+On the 2021-2022 NHC cases only:
+
+| Ahead | 1.6 | 1.7 | NHC official |
+|---|---|---|---|
+| 12 h | 46 | 44 | 42 |
+| 24 h | 113 | 91 | 61 |
+| 48 h | 280 | 213 | 96 |
+| 72 h | 458 | 329 | 142 |
+
+**NHC is still clearly better.** These years had been looked at before, so a real test needs new storms. Only track was tested, and there is no live forecast feed yet.
+
+Run `python train_v1_7.py` (about 20 minutes on 2 CPU cores), then `python predict_v1_7.py IDA "2021-08-27 12:00"`.
+
+Forecast data: based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), obtained through WeatherBench 2 and reduced to averages around each storm.
+
 ## Compared with NHC (2019-2025, same storms and times)
 
 Track error in km, tropical and subtropical cases:
@@ -155,6 +183,8 @@ The answer is written by plain code. A local language model (Llama 3.2 3B) was t
 | `wind_factors.csv.gz` | Mid-level shear, rising air and vorticity (Version 1.3) |
 | `get_wind.py` | Downloads those factors |
 | `train_v1_6.py`, `steering.py` | Version 1.6 track model and its new factors |
+| `train_v1_7.py`, `predict_v1_7.py`, `data_v1_7.py`, `forecast.py` | Version 1.7 experiment with forecast winds |
+| `get_forecast.py` | Downloads the archived forecasts |
 | `get_nhc.py` | Downloads NHC forecasts for the comparison |
 | `train_ni.py` | North Indian Ocean training and test |
 | `get_region.py` | Downloads weather factors for another ocean |

@@ -1,0 +1,15 @@
+Track error, km (same storms and times; each year trained on earlier years only)
+
+2019-2020, used to choose the method
+  ahead  cases  storms    1.6    1.7
+   12 h   1026      49   52.9   49.0
+   24 h   1026      49  140.8  118.4
+   48 h    841      44  392.9  303.0
+   72 h    670      39  680.9  540.4
+
+2021-2022, check
+  ahead  cases  storms    1.6    1.7
+   12 h    811      35   59.2   55.3
+   24 h    811      35  153.6  127.7
+   48 h    672      31  408.0  327.4
+   72 h    553      28  650.3  527.4

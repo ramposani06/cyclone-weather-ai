@@ -254,3 +254,10 @@ Experiment only; no released model changed. Data: archived ECMWF HRES forecasts 
 
 - On 2021-2022 the gain is clear by storm resampling at all four ranges.
 - **Limits:** 2019-2022 had already been looked at in earlier diagnostics; only 35 storms in the 24 h check (28 at 72 h); only track was tested; a final test needs new storms. Live use would need current forecasts, not yet built. The comparison script is not yet in this repository.
+
+## Step 22: Version 1.7, forecast winds (experimental, Dec 25)
+- New files only: `forecast.py`, `data_v1_7.py`, `train_v1_7.py`, `predict_v1_7.py`, `forecast_features.csv.gz`, `results_v1_7.txt`. Version 1.6 files are unchanged.
+- Same recipe as 1.6 with forecast columns added. A full run on the development copy reproduced the Step 21 table (see `results_v1_7.txt`).
+- The saved model is trained on 1980-2020, so replays of 2021-2022 are out of sample.
+- Replay example, IDA 2021-08-27 12:00: error 46, 114, 204, 274 km at 12, 24, 48, 72 h. One storm, shown as an example only.
+- Not yet run on the laptop. Next milestone: a test on new storms, which needs a source of current forecasts.
