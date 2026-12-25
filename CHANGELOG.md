@@ -192,3 +192,10 @@ No change to the model. Atlantic 2019-2025, north of 40N, 366 cases, 44 storms.
 
 - NHC is still clearly better, and this model had an easier job (see Step 13).
 - **Not helped by the new factors:** wind, rapid intensification and weakening (tested, no clear change).
+
+## Research rules from Version 1.6 on
+- **Fairness:** this model uses corrected storm records and weather data made after the event. NHC only had what was known at forecast time, so this is not a live, like-for-like comparison.
+- **One result does not carry over:** better track does not mean better wind or rapid intensification.
+- **Same benchmark:** compare versions on the same storms, forecast start times and scoring method.
+- **Reproducibility:** keep each model file with its code commit, settings and scikit-learn version.
+- **Status:** 1.6 is tested on the development copy only. It is still to be run on the laptop before the next experiment.
