@@ -1,0 +1,43 @@
+VERSION 1.9 - EXPERIMENTAL. Not a validated improvement. Version 1.8 stays the stable baseline.
+
+Use: 12 and 24 h = Version 1.8.  48 and 72 h = Version 1.9 (experimental).
+
+How it was built
+- 7 models tried: trees, ridge, neural net, bigger neural net, small trees, absolute-error trees, extra-trees forest.
+- Also 3 "correction" models: they learn only how far the storm ends up from the follow-the-wind position.
+- The mix was chosen on Atlantic 2019-2020: trees 2, ridge 1, net 2, correction trees 2, correction net 4 (out of 11).
+
+"better/worse" counts storms whose average error went down or up. "simple" = keeps moving as before.
+
+ATLANTIC
+
+2019-2020, used to choose the mix
+  ahead cases storms simple    1.6    1.7    1.8    1.9 | 1.9 - 1.8, 95% range | storms better/worse
+   48 h   841     44  617.0  392.9  303.0  247.9  231.0 |  -26.1 to   -7.3   | 29/15
+   72 h   670     39 1040.3  680.9  540.4  412.3  391.0 |  -35.0 to   -6.8   | 23/16
+
+2021-2022, check
+  ahead cases storms simple    1.6    1.7    1.8    1.9 | 1.9 - 1.8, 95% range | storms better/worse
+   48 h   672     31  635.8  408.0  327.4  250.8  233.3 |  -27.4 to   -6.6   | 23/8
+   72 h   553     28 1032.3  650.3  527.4  434.2  394.3 |  -56.0 to  -23.5   | 22/6
+
+On tropical cases where NHC also forecast (saved model, 2021-2022, test_v1_9.py):
+  48 h: 1.9 164 km, NHC 96 km (376 cases)
+  72 h: 1.9 272 km, NHC 142 km (286 cases)
+
+EAST PACIFIC 2019-2022 (trained on Atlantic only; not used to choose the mix)
+  ahead cases storms simple    1.6    1.7    1.8    1.9 | 1.9 - 1.8, 95% range | storms better/worse
+   24 h  1445     75  136.5  112.2  100.6   98.3  105.5 |    3.5 to   11.2   | 29/46
+   48 h  1153     68  321.2  300.4  253.1  229.3  216.9 |  -21.2 to   -3.4   | 43/25
+   72 h   891     60  525.0  494.8  395.1  354.0  324.2 |  -49.4 to  -11.0   | 33/27
+
+24 h is worse here, so 24 h stays with 1.8. That choice was made after seeing the results.
+
+Restrictions
+- Keep Version 1.8 reproducible and untouched.
+- Do not call 1.9 a validated improvement yet.
+- Do not tune 1.9 using the East Pacific results.
+- Next test: storms 2023-2025, with no change to any setting.
+
+Limits: 2021-2022 had been looked at before. 12 h not tested. East Pacific numbers come from a separate
+development run whose script and data are not all in this repository. Not yet run on the laptop.

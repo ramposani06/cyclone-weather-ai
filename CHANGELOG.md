@@ -362,3 +362,11 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - East Pacific 2019-2022 (not used for choosing): 48 h 229.3 to 216.9, 72 h 354.0 to 324.2 km (clear). 24 h got worse, 98.3 to 105.5 km (clear).
 - East Pacific 72 h: better on 33 of 60 storms, so the gain is not spread as widely as the average suggests.
 - Limits: 2021-2022 had been looked at before; 12 h not tested; test scripts not yet in this repository; not compared with NHC.
+
+## Step 35: Version 1.9 added (experimental, Dec 25)
+- New files only: `train_v1_9.py`, `test_v1_9.py`, `predict_v1_9.py`, `results_v1_9.txt`. Version 1.8 is not changed.
+- Used for 48 and 72 h only; 12 and 24 h stay with 1.8.
+- A full run of the new training script on the development copy reproduced the Step 34 numbers.
+- Storms better/worse against 1.8, 72 h: Atlantic 2021-2022 22/6, East Pacific 33/27.
+- Not a validated improvement. No tuning on the East Pacific results. Next: 2023-2025 with nothing changed.
+- Not yet run on the laptop.
