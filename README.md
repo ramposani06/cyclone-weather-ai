@@ -1,12 +1,35 @@
-# Cyclone Weather AI (Version 1.5)
+# Cyclone Weather AI
 
-Predicts, 24 hours ahead, for North Atlantic storms:
+Machine-learning forecasts of where North Atlantic cyclones will move, and how strong they will get.
 
-1. **Track:** where the storm will be
-2. **Strength:** how its wind speed will change
-3. **Rapid intensification:** the chance that wind rises by 30 knots or more
+**This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
 
-**This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms yet. Built on the North Atlantic; a first North Indian Ocean version is below. See [CHANGELOG.md](CHANGELOG.md) for every update in order.
+## Main result: a test on 2024-2025 storms
+
+Version 1.8 follows the ECMWF forecast winds along the storm's likely path. It was trained on 1980-2020, and nothing was changed for this test (31 storms or fewer).
+
+| Track error, km (lower is better) | 24 h | 48 h | 72 h |
+|---|---|---|---|
+| Simple guess (keeps moving the same way) | 241 | 596 | 1029 |
+| Version 1.6 (no forecast winds) | 130 | 381 | 638 |
+| **Version 1.8** | **98** | **225** | **381** |
+
+- At 72 hours, 1.8 has about 40% less error than the version without forecast winds.
+- **The official US forecasts (NHC) are still much better.** On the same cases: NHC 55, 90 and 136 km; Version 1.8 79, 160 and 276 km.
+- A newer model mix (1.9) scored a little lower, but did not pass the rule written down before the test, so it stays experimental.
+
+Full table: [`results_new_2024_2025.txt`](results_new_2024_2025.txt). Every step, including what did not work: [CHANGELOG.md](CHANGELOG.md).
+
+## What the project does
+
+- **Track** 12 to 72 hours ahead, **wind strength**, and alerts for **rapid strengthening and weakening**.
+- Data: NOAA storm records, ERA5 past weather, archived ECMWF forecasts.
+- Models: gradient boosting, linear models and small neural networks (scikit-learn).
+- Checks: tests on later years than training, and resampling whole storms to see if a gain could be chance.
+
+## Earlier results and details
+
+The sections below follow the project's history.
 
 ## Results on 2019-2025 (3,120 cases, 135 storms)
 
@@ -61,11 +84,6 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
-## Test on new storms, 2024-2025 (Atlantic)
-
-Saved models, nothing changed. Track km: 24 h 1.6 130, 1.7 107, 1.8 98. 72 h 1.6 638, 1.7 496, 1.8 381, 1.9 366.
-1.8 holds up. 1.9's gain over 1.8 is not clear, so it stays experimental. NHC is still much better. See `results_new_2024_2025.txt`.
-
 ## Version 1.9: new model mix for 48 and 72 hours (experimental; 1.8 stays the stable baseline)
 
 Not a validated improvement yet. 12 and 24 hours stay with Version 1.8. Full tables and storm counts: `results_v1_9.txt`.
@@ -75,7 +93,7 @@ Not a validated improvement yet. 12 and 24 hours stay with Version 1.8. Full tab
 | 48 h | 251 to 233 | 229 to 217 |
 | 72 h | 434 to 394 | 354 to 324 |
 
-Two of its five parts learn only the correction to the follow-the-wind position. It is still far behind NHC (72 h, Atlantic tropical cases: 272 against 142 km). Next: a test on 2023-2025 with nothing changed.
+Two of its five parts learn only the correction to the follow-the-wind position. It is still far behind NHC (72 h, Atlantic tropical cases: 272 against 142 km). The 2024-2025 test is at the top of this page.
 
 Files: `train_v1_9.py` (saves the model and `results_v1_9_atlantic.txt`), `test_v1_9.py`, `predict_v1_9.py`.
 
