@@ -46,6 +46,8 @@ Does reading forecast winds along a path that follows them improve track forecas
 
 **1.9 against 1.8:** 10 km lower at 48 h (range -20 to 0) and 15 km lower at 72 h (-34 to +6). The gain is not clear, and it was absent at 48 h in 2025.
 
+**Repeated on a laptop** (models retrained there): 1.8 gave 45, 98, 226 and 384 km at 12, 24, 48 and 72 h, within 3 km of the table. 1.9 gave 216 and 366 km. Its gain over 1.8 was 10 km at 48 h (range -20 to -1) and 18 km at 72 h (-36 to +2), so it is still not clear at 72 h.
+
 **Against NHC, same cases:**
 
 | Ahead | Cases | NHC | 1.8 |
@@ -75,7 +77,7 @@ These findings do not claim new meteorology. Steering winds are a known cause of
 - The forecast source differs between 2016-2022 and 2024-2025.
 - The model relies on ECMWF forecast winds.
 - It does not run on live storms.
-- This test has not yet been repeated on a second computer.
+- The test was repeated on a second computer (below) by the same people, not by an independent group.
 
 ## Future work
 - Test on more independent storms, including 2023.

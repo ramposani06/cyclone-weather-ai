@@ -20,4 +20,4 @@ Same tropical cases as NHC:
 
 Verdict: 1.9 does not pass. 1.8 holds up on new storms and stays the stable version.
 Forecast source: ECMWF IFS control from dynamical.org (at the start time it differs from real weather by 0.46 m/s,
-the same as the 2016-2022 source). Data: new_straight.csv.gz, new_follow.csv.gz. Not yet run on the laptop.
+the same as the 2016-2022 source). Data: new_straight.csv.gz, new_follow.csv.gz. Repeated on the laptop on Dec 26 (see CHANGELOG Step 42).

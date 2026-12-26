@@ -407,3 +407,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Atlantic: no clear change. 72 h 419 to 417 km (422 km for 1.8).
 - Version 1.8 is unchanged. No new model was released. Full table: results_ep_forecasts_2016_2018.txt.
 - Limits: these test years have been used many times; date-line storms are not scored; NHC was not compared for the East Pacific.
+
+## Step 42: 2024-2025 test repeated on the laptop
+- Models 1.7, 1.8 and 1.9 retrained there, then test_new.py.
+- 1.8: 45, 98, 226, 384 km at 12, 24, 48, 72 h (first run: 45, 98, 225, 381).
+- 1.9 against 1.8: 48 h -10 km (range -20.1 to -0.7), 72 h -18 km (-36.1 to +2.1). At 48 h the range now just excludes zero (before: +0.3); at 72 h it still includes zero. 1.9 stays experimental.
