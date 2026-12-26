@@ -387,3 +387,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - get_ep_old.py and storms_EP_2016_2018.csv.gz, chosen by the same rule as the 2019-2022 list.
 - Gap: that rule keeps only western longitudes written as negative numbers. In 2019-2022 it left out 565 of 2,543 points, from storms stored with 0-360 longitudes (they cross the date line).
 - So the East Pacific results (Steps 30, 31, 33, 34) do not include those storms. Atlantic results are not affected.
+
+## Step 39: East Pacific 1980-2018 added as training data (rules of Step 32)
+- East Pacific, 2019-2022: clear improvement. 48 h 229 to 188 km, 72 h 354 to 307 km (ranges exclude zero).
+- Atlantic, 2019-2022: no clear change. 48 h 249 to 247 km, 72 h 422 to 419 km.
+- Version 1.8 is unchanged. The Atlantic model does not use this data.
+- Limits: date-line storms are not scored (Step 38). About 27% of the added rows have no weather values (storm positions west of the date line, outside the download area). These test years had been looked at before.
+- Full table: results_ep_1980_2018.txt.
