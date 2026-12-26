@@ -18,7 +18,7 @@ Version 1.8 follows the ECMWF forecast winds along the storm's likely path. It w
 - **The official US forecasts (NHC) are still much better.** On the same cases: NHC 55, 90 and 136 km; Version 1.8 79, 160 and 276 km.
 - A newer model mix (1.9) scored a little lower, but did not pass the rule written down before the test, so it stays experimental.
 
-Full table: [`results_new_2024_2025.txt`](results_new_2024_2025.txt). Every step, including what did not work: [CHANGELOG.md](CHANGELOG.md).
+Full report: [REPORT.md](REPORT.md). Every step, including what did not work: [CHANGELOG.md](CHANGELOG.md).
 
 ## What the project does
 
