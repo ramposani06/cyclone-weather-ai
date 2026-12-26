@@ -1,0 +1,23 @@
+Test on 2024-2025 Atlantic storms (never used by the forecast versions). Run Dec 25, rules set before (CHANGELOG Step 36).
+Saved 1.7, 1.8 and 1.9 models trained on 1980-2020; nothing changed. 1.6 refitted on 1980-2020.
+Track error, km. Lower is better.
+
+  ahead cases storms simple   1.6   1.7   1.8   1.9
+   12 h   646     31     93    49    45    45     -
+   24 h   646     31    241   130   107    98     -
+   48 h   529     27    596   381   278   225   215
+   72 h   423     26   1029   638   496   381   366
+
+1.8 - 1.7, 95% range from resampling storms: 24 h -13.7 to -4.1, 48 h -72 to -34, 72 h -167 to -63 (clear)
+1.9 - 1.8: 48 h -20.3 to +0.3, 72 h -34 to +6 (NOT clear). Storms better/worse: 48 h 17/10, 72 h 16/10.
+By year 1.9 - 1.8: 2024 48 h clear (215 to 198), 2025 no difference (236 to 235).
+
+Same tropical cases as NHC:
+  ahead cases   NHC   1.8   1.9
+   24 h   448    55    79     -
+   48 h   347    90   160   149
+   72 h   255   136   276   258
+
+Verdict: 1.9 does not pass. 1.8 holds up on new storms and stays the stable version.
+Forecast source: ECMWF IFS control from dynamical.org (at the start time it differs from real weather by 0.46 m/s,
+the same as the 2016-2022 source). Data: new_straight.csv.gz, new_follow.csv.gz. Not yet run on the laptop.

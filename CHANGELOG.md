@@ -376,3 +376,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Models: the saved 1.7, 1.8 and 1.9 models trained on 1980-2020. No setting, weight or factor changes.
 - 1.9 passes if its 48 h and 72 h errors are lower than 1.8 and the range from resampling whole storms excludes zero. Each range is reported either way.
 - 2023 is also available (ECMWF open data on Amazon, 0.4 degree, from 18 Jan 2023) but needs a separate download script.
+
+## Step 37: 2024-2025 result (Dec 25)
+- 1.8 holds up on storms it never saw: better than 1.7 at 24, 48 and 72 h (clear).
+- 1.9 does not pass the rule set in Step 36: 48 h 225 to 215 and 72 h 381 to 366, but both ranges include zero. It stays experimental.
+- NHC is still much better (72 h, same cases: 136 km against 276 for 1.8).
+- Full table: results_new_2024_2025.txt.

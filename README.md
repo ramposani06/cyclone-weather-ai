@@ -61,6 +61,11 @@ At the same 205 false alarms, rapid cases caught were: without weather 64, Versi
 
 Adds how the steering winds changed over the last 6, 12 and 24 hours. Only past values are used. Run `train_v1_6.py`; version 1.5 stays unchanged. Chosen on 2001-2018, where the 24 h track error fell from 157.9 to 140.5 km.
 
+## Test on new storms, 2024-2025 (Atlantic)
+
+Saved models, nothing changed. Track km: 24 h 1.6 130, 1.7 107, 1.8 98. 72 h 1.6 638, 1.7 496, 1.8 381, 1.9 366.
+1.8 holds up. 1.9's gain over 1.8 is not clear, so it stays experimental. NHC is still much better. See `results_new_2024_2025.txt`.
+
 ## Version 1.9: new model mix for 48 and 72 hours (experimental; 1.8 stays the stable baseline)
 
 Not a validated improvement yet. 12 and 24 hours stay with Version 1.8. Full tables and storm counts: `results_v1_9.txt`.
