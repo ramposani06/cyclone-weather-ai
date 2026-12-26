@@ -382,3 +382,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 1.9 does not pass the rule set in Step 36: 48 h 225 to 215 and 72 h 381 to 366, but both ranges include zero. It stays experimental.
 - NHC is still much better (72 h, same cases: 136 km against 276 for 1.8).
 - Full table: results_new_2024_2025.txt.
+
+## Step 38: East Pacific 2016-2018 forecast download prepared, and a gap found
+- get_ep_old.py and storms_EP_2016_2018.csv.gz, chosen by the same rule as the 2019-2022 list.
+- Gap: that rule keeps only western longitudes written as negative numbers. In 2019-2022 it left out 565 of 2,543 points, from storms stored with 0-360 longitudes (they cross the date line).
+- So the East Pacific results (Steps 30, 31, 33, 34) do not include those storms. Atlantic results are not affected.
