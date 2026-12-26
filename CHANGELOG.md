@@ -394,3 +394,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Version 1.8 is unchanged. The Atlantic model does not use this data.
 - Limits: date-line storms are not scored (Step 38). About 27% of the added rows have no weather values (storm positions west of the date line, outside the download area). These test years had been looked at before.
 - Full table: results_ep_1980_2018.txt.
+
+## Step 40: rules for adding East Pacific 2016-2018 forecasts, written before running
+- New training set: Atlantic + East Pacific 1980-2018, now with forecast winds for East Pacific 2016-2018 (get_ep_old.py).
+- Same factors and fitting as 1.8. Same test years, 2019-2022.
+- Compared with the Step 39 model (to see what the forecasts add) and with frozen 1.8.
+- An improvement needs lower error at 48 and 72 h, with the 95% storm-resampled range excluding zero. Each ocean is judged on its own.
+- These test years have now been used many times, so even a clear result here needs a new test before changing 1.8.
