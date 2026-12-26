@@ -1,13 +1,16 @@
-# Research report: North Atlantic cyclone track forecasts
+# Cyclone Track Forecasting Using Dynamically Guided Atmospheric Steering Winds
 
 Research only, on past storms. Not an official forecast or warning.
 
-## Question
-Does following ECMWF forecast winds along a storm's likely path improve machine-learning track forecasts, on storms not used to build the models?
+## Abstract
+Machine-learning models forecast North Atlantic cyclone movement 12 to 72 hours ahead. Version 1.8 reads ECMWF forecast winds along a path that follows those winds. On 2024-2025 storms its 72-hour error was 381 km, against 496 km for Version 1.7 (straight path), 23% lower (95% range of the gain: 63 to 167 km). The official NHC forecasts remain much more accurate (136 km against 276 km on the same cases).
+
+## Research question
+Does reading forecast winds along a path that follows them improve track forecasts, on storms not used to build the models?
 
 ## Status
 - **Version 1.8 is the main research model, frozen.**
-- Version 1.9 (a different model mix for 48 and 72 h) is experimental.
+- Version 1.9 (a different model mix for 48 and 72 h) is experimental. Its result is inconclusive.
 
 ## Data
 - Storm positions: NOAA IBTrACS.
@@ -16,11 +19,12 @@ Does following ECMWF forecast winds along a storm's likely path improve machine-
 - Forecast winds 2024-2025: ECMWF ensemble control from dynamical.org, 0.25 degree source (from April 2024).
 - Official forecasts for comparison: NHC archive files.
 
-## Method
-- Training: 1980-2020 storms. Version 1.8 is a blend of gradient boosting, ridge regression and a small neural network.
-- Test: 2024-2025 Atlantic storms. The pass rule for 1.9 was written before the test (CHANGELOG, Step 36). No model was changed.
-- Error: distance in km between forecast and real position.
-- Uncertainty: 95% range from resampling whole storms.
+## Experimental design
+- Models are blends of gradient boosting, ridge regression and a small neural network.
+- Version choices used Atlantic 2019-2022: each test year was trained on earlier years only.
+- Final test: saved models trained on 1980-2020 (1.6 was refitted on the same years), run on 2024-2025. No model was changed. The pass rule for 1.9 was written first (CHANGELOG, Step 36).
+- 1.7 and 1.8 share the training years, fitting method and test cases. They differ in the wind factors: straight path, or follow-the-wind path (including where that path ends).
+- Error: distance in km between forecast and real position. Ranges: 95%, from resampling whole storms.
 
 ## Results, 2024-2025
 
@@ -50,6 +54,21 @@ Does following ECMWF forecast winds along a storm's likely path improve machine-
 | 48 h | 347 | 90 | 160 |
 | 72 h | 255 | 136 | 276 |
 
+## Six findings
+
+| # | Finding | Evidence | Tested on | How sure |
+|---|---|---|---|---|
+| 1 | Forecast winds matter | 72 h: 638 km (1.6, none) to 496 km (1.7) | 2024-2025 | Clear: gain 85 to 202 km |
+| 2 | The wind path matters | 72 h: 496 km (1.7) to 381 km (1.8) | 2024-2025 | Clear: gain 63 to 167 km |
+| 3 | The path gain grows with time ahead | Gain 0, 9, 53, 115 km at 12, 24, 48, 72 h | 2024-2025 | Clear from 24 h; none at 12 h |
+| 4 | Sharp turns are harder | 72 h: 512 km turning, 411 km straight | 2021-2022 | Not tested for chance |
+| 5 | More data is not always better | East Pacific data added: Atlantic 72 h 426 to 428 km | 2020-2022 | No clear difference; only 1 to 3 added years |
+| 6 | A newer model mix is not clearly better | 1.9: 366 km, 1.8: 381 km at 72 h | 2024-2025 | Inconclusive |
+
+On finding 5: the same kind of added data did help East Pacific forecasts (2021-2022, 72 h: 349 to 283 km).
+
+These findings do not claim new meteorology. Steering winds are a known cause of cyclone movement. The work measures their effect in this forecasting system.
+
 ## Limitations
 - NHC is much more accurate.
 - Two seasons and at most 31 storms.
@@ -57,6 +76,12 @@ Does following ECMWF forecast winds along a storm's likely path improve machine-
 - The model relies on ECMWF forecast winds.
 - It does not run on live storms.
 - This test has not yet been repeated on a second computer.
+
+## Future work
+- Test on more independent storms, including 2023.
+- Repeat the 2024-2025 test on a second computer.
+- Study why turning storms and short forecasts (too little distance) happen.
+- Estimate how uncertain each forecast is.
 
 ## Repeat the test
 Run `train_v1_7.py`, `train_v1_8.py`, `train_v1_9.py`, then `test_new.py`. NHC columns need `get_nhc.py` first.
