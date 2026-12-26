@@ -401,3 +401,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Compared with the Step 39 model (to see what the forecasts add) and with frozen 1.8.
 - An improvement needs lower error at 48 and 72 h, with the 95% storm-resampled range excluding zero. Each ocean is judged on its own.
 - These test years have now been used many times, so even a clear result here needs a new test before changing 1.8.
+
+## Step 41: East Pacific 2016-2018 forecasts added (rules of Step 40)
+- East Pacific, 2019-2022: clear improvement on top of Step 39. 48 h 188 to 167 km, 72 h 307 to 257 km. Against frozen 1.8: 229 to 167 and 354 to 257 km.
+- Atlantic: no clear change. 72 h 419 to 417 km (422 km for 1.8).
+- Version 1.8 is unchanged. No new model was released. Full table: results_ep_forecasts_2016_2018.txt.
+- Limits: these test years have been used many times; date-line storms are not scored; NHC was not compared for the East Pacific.

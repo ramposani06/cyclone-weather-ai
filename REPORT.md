@@ -62,10 +62,10 @@ Does reading forecast winds along a path that follows them improve track forecas
 | 2 | The wind path matters | 72 h: 496 km (1.7) to 381 km (1.8) | 2024-2025 | Clear: gain 63 to 167 km |
 | 3 | The path gain grows with time ahead | Gain 0, 9, 53, 115 km at 12, 24, 48, 72 h | 2024-2025 | Clear from 24 h; none at 12 h |
 | 4 | Sharp turns are harder | 72 h: 512 km turning, 411 km straight | 2021-2022 | Not tested for chance |
-| 5 | More data helps mainly its own ocean | East Pacific 1980-2018 added: East Pacific 72 h 354 to 307 km; Atlantic 422 to 419 km | 2019-2022 | East Pacific clear; Atlantic no clear change |
+| 5 | More data helps mainly its own ocean | East Pacific history and 2016-2018 forecasts added: East Pacific 72 h 354 to 257 km; Atlantic 422 to 417 km | 2019-2022 | East Pacific clear; Atlantic no clear change |
 | 6 | A newer model mix is not clearly better | 1.9: 366 km, 1.8: 381 km at 72 h | 2024-2025 | Inconclusive |
 
-On finding 5: added data has no forecast winds. East Pacific storms that cross the date line are not scored (CHANGELOG, Step 39).
+On finding 5: East Pacific storms that cross the date line are not scored, and these test years have been used many times (CHANGELOG, Steps 39 to 41).
 
 These findings do not claim new meteorology. Steering winds are a known cause of cyclone movement. The work measures their effect in this forecasting system.
 
