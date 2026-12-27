@@ -52,6 +52,10 @@ wrap = lambda a: np.concatenate([a[..., left], a, a[..., right]], axis=-1)
 td = ds.prediction_timedelta.values
 HOURS = (td / np.timedelta64(1, "h") if np.issubdtype(td.dtype, np.timedelta64) else td.astype(float)).astype(int)
 
+have = np.isin(s.init.values.astype("datetime64[ns]"), ds.time.values.astype("datetime64[ns]"))
+print((~have).sum(), "storm points have no forecast run in the archive and are left out", flush=True)
+s = s[have].reset_index(drop=True)
+
 def follow(g, lead0, need, U, V, Z, sign):
     """g: storms of one hemisphere. U, V, Z are already mirrored for the south (sign = -1)."""
     R = np.full(U.shape, np.nan); blank = np.full((len(need), len(LATS), len(LONS)), np.nan)
