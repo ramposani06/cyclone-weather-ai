@@ -479,3 +479,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Jet (200 hPa winds): 72 h 422.2 to 443.9 km (+2.1 to +41.3). Worse.
 - Description only (turns.py, 2016-2022, matched by starting latitude): before westward storms turned east, height about 20 degrees to their north was about 28 m lower (weaker ridge). Many points were compared, so read single stars with care.
 - 1.8 is kept. Files: turns.py, results_turns.txt, results_wide_height.txt, results_wide_jet.txt, wide_maps.csv.gz.
+
+## Step 55: other models' storm paths, a separate combined version. Rules written before the data was downloaded
+- get_models.py: forecast tracks of other weather models from NHC's public a-decks, 2019-2022, only the early ("I") versions a forecaster has at the time. No NHC official or consensus forecasts.
+- No weights are tuned. "Models" = equal average of the outside models' movements. "Combined" = the same average with 1.8 added as one more member. At least 2 outside models per case.
+- 1.8 is used as in Step 48: from a model that did not train on that year, as a movement from the position NHC had then.
+- Pass: Combined beats Models at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero. This asks whether our model adds anything to the others.
+- Also report 1.8 alone, each outside model and NHC. 2023 stays aside.
