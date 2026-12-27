@@ -104,6 +104,11 @@ To run live, the ERA5 inputs need replacing with operational analysis or forecas
 ## GFS experiment
 Running 1.8 with US (GFS) winds as well and averaging the two positions did not help: 72 h error 381 to 379 km on 2024-2025 (range of the change -17 to +17). See CHANGELOG, Steps 46-47.
 
+## Later track experiments (CHANGELOG, Steps 48-56)
+None passed its pre-written rule, so 1.8 is unchanged: correcting NHC's forecast, a deeper steering path, a wide height map, jet-stream winds, and adding 1.8 to the average of other models' paths. That average alone is far better than 1.8 (206 against 402 km at 72 h, 2019-2022).
+
+Description only: before westward-moving storms turned east, the height field about 20 degrees to their north was about 28 m lower (a weaker ridge), comparing storms at similar latitudes.
+
 ## Future work
 - Test on more independent storms, including 2023.
 - Repeat the 2024-2025 test on a second computer.

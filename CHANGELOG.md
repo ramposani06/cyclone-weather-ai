@@ -486,3 +486,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 1.8 is used as in Step 48: from a model that did not train on that year, as a movement from the position NHC had then.
 - Pass: Combined beats Models at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero. This asks whether our model adds anything to the others.
 - Also report 1.8 alone, each outside model and NHC. 2023 stays aside.
+
+## Step 56: other models' storm paths result: not passed
+- Adding 1.8 to the average of the other models, 2019-2022: 48 h 129.1 to 128.8 km (-3.1 to +2.6), 72 h 205.6 to 207.9 km (-3.5 to +8.1). No gain at the hours in the pass rule.
+- The models' average alone is far better than 1.8 at 72 h (206 against 402 km) and close to NHC (same cases: 166 against 162 km).
+- 12 and 24 h (not in the rule): adding 1.8 helped by about 2 km. 1.8 uses the corrected storm record, which is not available live, so this is not evidence of a live gain and not evidence of beating NHC.
+- 2023 was not used.
+- Files: test_models.py, results_models.txt, results_models_cases.csv, model_tracks.csv.gz.

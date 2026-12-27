@@ -1,0 +1,29 @@
+Step 55: other models' storm paths, 2019-2022. Track km, lower is better. No tuned weights.
+  ahead cases storms models/case    1.8  Models Combined | Combined - Models, 95% range, storms better/worse
+   12 h  1603     84         7.0   46.7    41.5     39.2 |   -2.3 (-2.7 to -1.8) 73/11
+   24 h  1603     84         6.9  102.6    71.5     69.2 |   -2.3 (-3.3 to -1.2) 60/24
+   48 h  1356     75         6.9  231.3   129.1    128.8 |   -0.3 (-3.1 to +2.6) 40/35
+   72 h  1107     67         6.8  402.4   205.6    207.9 |   +2.4 (-3.5 to +8.1) 33/34
+
+By year, Combined - Models at 48 and 72 h
+  2019 48 h: 161 -> 158 |   -2.5 (-12.5 to +7.7) 7/8
+  2019 72 h: 275 -> 263 |  -11.2 (-31.4 to +4.0) 5/8
+  2020 48 h: 127 -> 126 |   -1.2 (-3.9 to +1.4) 16/13
+  2020 72 h: 215 -> 217 |   +1.9 (-3.6 to +6.4) 13/13
+  2021 48 h: 119 -> 119 |   +0.6 (-6.5 to +7.3) 9/8
+  2021 72 h: 170 -> 177 |   +6.4 (-6.6 to +19.8) 10/6
+  2022 48 h: 112 -> 115 |   +3.0 (-2.7 to +9.8) 8/6
+  2022 72 h: 163 -> 175 |  +12.2 (-0.4 to +24.7) 5/7
+
+Same cases as NHC
+  ahead cases    NHC    1.8  Models Combined | Combined - NHC, 95% range, storms better/worse
+   12 h  1290   37.4   42.6    37.5     35.6 |   -1.7 (-2.6 to -0.9) 50/31
+   24 h  1172   63.0   86.4    64.5     61.9 |   -1.1 (-2.9 to +0.7) 40/36
+   48 h   903  112.5  186.9   117.3    115.1 |   +2.6 (-2.0 to +7.2) 30/31
+   72 h   677  161.7  303.9   166.2    166.5 |   +4.8 (-4.0 to +13.5) 20/29
+
+Each model alone, on the cases it has (1.8 on those same cases in brackets)
+   12 h AEMI 46 (46, n=1555)  AVNI 46 (47, n=1596)  CMCI 49 (46, n=710)  CTCI 43 (45, n=1242)  EGRI 45 (46, n=676)  EMXI 41 (46, n=456)  HMNI 47 (45, n=1499)  HWFI 48 (45, n=1499)  NVGI 57 (44, n=1254)  UKXI 43 (45, n=759)
+   24 h AEMI 82 (101, n=1551)  AVNI 81 (103, n=1592)  CMCI 87 (96, n=705)  CTCI 74 (94, n=1217)  EGRI 76 (99, n=644)  EMXI 69 (98, n=453)  HMNI 81 (97, n=1484)  HWFI 86 (99, n=1499)  NVGI 104 (95, n=1240)  UKXI 75 (94, n=739)
+   48 h AEMI 149 (230, n=1305)  AVNI 147 (231, n=1345)  CMCI 162 (224, n=595)  CTCI 139 (214, n=1018)  EGRI 140 (234, n=548)  EMXI 130 (237, n=392)  HMNI 152 (217, n=1244)  HWFI 163 (223, n=1275)  NVGI 193 (214, n=1054)  UKXI 142 (210, n=616)
+   72 h AEMI 232 (403, n=1060)  AVNI 241 (402, n=1089)  CMCI 243 (387, n=484)  CTCI 218 (370, n=802)  EGRI 222 (398, n=425)  EMXI 198 (412, n=328)  HMNI 246 (374, n=979)  HWFI 263 (391, n=1045)  NVGI 304 (367, n=857)  UKXI 226 (362, n=494)
