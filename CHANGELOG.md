@@ -603,3 +603,4 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Then as in 2.0: a first model predicts the path, winds are read again along it, and a second model predicts.
 - Fair comparison: same recipe and inputs, trained on all oceans against trained on Atlantic only, each test year 2019-2022 trained on earlier years.
 - "Global data helps" for an ocean only if 48 and 72 h errors are lower with the 95% storm-resampled range excluding zero. Each ocean is judged alone. 2.0 is not changed.
+- Added before any download result: a third variant, all oceans plus basin and hemisphere inputs. Same rules. Atlantic-only is the reference.
