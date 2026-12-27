@@ -570,3 +570,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - The model still predicts the path itself; ECMWF's storm position is not used.
 - Limits: 2021-2022 have been used many times before. Not yet tested on 2024-2025 or against NHC. No new version released; 1.8 is unchanged.
 - Files: get_pass2.py, forecast_pass2.csv.gz, test_pass2.py, results_pass2.txt.
+
+## Step 70: 2024-2025 check of the second reading. Rules written before the data was downloaded
+- Frozen: the Step 69 model (old and new winds added), trained on 1980-2020 like saved 1.8 (freeze_pass2.py). No changes after results.
+- 2024-2025 winds are read along saved 1.8's predicted path (make_path_2024.py, get_pass2_2024.py).
+- Passes if it beats saved 1.8 at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero.
+- Also reported: NHC, ECMWF path alone and the Step 65 correction method on the same cases. All results are published.
+- Not a fresh set: 2024-2025 was used before. Like 1.8, it uses corrected storm records and ERA5, so it is not live. 2023 stays aside.
