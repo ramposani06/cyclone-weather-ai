@@ -9,7 +9,7 @@ Machine-learning models forecast North Atlantic cyclone movement 12 to 72 hours 
 Does reading forecast winds along a path that follows them improve track forecasts, on storms not used to build the models?
 
 ## Status
-- **Version 1.8 is the main research model, frozen.**
+- **Version 2.0 (second reading of the forecast winds) is the newest research model, frozen.** It uses Version 1.8 for its first path; see "Version 2.0" below. The results in the next sections are for Version 1.8.
 - Version 1.9 (a different model mix for 48 and 72 h) is experimental. Its result is inconclusive.
 
 ## Data
@@ -121,7 +121,7 @@ Finding the storm's low-pressure centre in ECMWF's forecasts, and correcting tha
 
 Same cases for all three. NHC is better at every hour. Most of the accuracy is ECMWF's; the learned correction helps a little at 12-24 h and not at 48-72 h. It is not yet a live system: there is no live forecast feed.
 
-## Reading the winds a second time (CHANGELOG, Steps 68-71)
+## Version 2.0: reading the winds a second time (CHANGELOG, Steps 68-72)
 1.8 predicts a path, the forecast winds are read again along it, and a model with both sets of winds predicts again. ECMWF's storm position is not used. Frozen, then checked on 2024-2025 against saved 1.8:
 
 | Ahead | 1.8 | Second reading |

@@ -583,3 +583,7 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - NHC is still much better from 24 h on (same cases, 72 h: 136 against 226 km). ECMWF path alone is better at 48 and 72 h (170 km at 72 h).
 - Not fresh years, and like 1.8 it uses corrected storm records and ERA5. No version number given yet (1.9 already names another experiment).
 - Files: new_pass2.csv.gz, results_pass2_2024.txt, results_pass2_2024_cases.csv.
+
+## Step 72: the second-reading model is named Version 2.0
+- It passed its written rules on 2021-2022 (Step 69) and on 2024-2025 (Step 71). Still experimental: not live, and behind NHC.
+- "1.9" already names the model-mix experiment. Version 1.8 is unchanged and makes 2.0's first path. 2023 is still unused.

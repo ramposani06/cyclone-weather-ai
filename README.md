@@ -4,7 +4,20 @@ Machine-learning forecasts of where North Atlantic cyclones will move, and how s
 
 **This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
 
-## Main result: a test on 2024-2025 storms
+## Version 2.0: read the winds a second time (experimental, not for live use)
+
+Version 1.8 predicts a path, the ECMWF forecast winds are read again along it, and a model with both sets of winds predicts again. ECMWF's storm position is not used. The model was frozen, then tested on 2024-2025:
+
+| Track error, km (lower is better) | 12 h | 24 h | 48 h | 72 h |
+|---|---|---|---|---|
+| Version 1.8 | 45 | 98 | 225 | 381 |
+| **Version 2.0** | **43** | **89** | **189** | **327** |
+
+On the NHC cases at 72 h: NHC 136 km, ECMWF path alone 170 km, Version 2.0 226 km, Version 1.8 276 km. **NHC is still much better.** 2024-2025 had been used before, and like 1.8 the model uses data that is not available live.
+
+Files: `frozen_pass2.joblib` (the model), `freeze_pass2.py`, `test_pass2_2024.py`, `get_pass2.py`, `results_pass2_2024.txt`. It needs Version 1.8 to make the first path.
+
+## Version 1.8: a test on 2024-2025 storms
 
 Version 1.8 follows the ECMWF forecast winds along the storm's likely path. It was trained on 1980-2020, and nothing was changed for this test (31 storms or fewer).
 
