@@ -527,3 +527,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 2019-2022, live-style against B: 24 h 80.4 to 81.6 km (-0.7 to +3.2), 48 h 150.3 to 148.8 (-6.3 to +2.9), 72 h 248.3 to 246.0 (-9.8 to +5.1). All inside the limit set in Step 61.
 - The 81 ERA5 inputs are not needed with the found path. Still not live: corrected storm records, and no live forecast feed yet.
 - Files: test_live.py, results_live.txt.
+
+## Step 63: test with real-time storm positions. Rules written before running
+- The Step 61 model, without the two pressure inputs (real-time pressure is not in our NHC file). Trained on earlier years as before.
+- At test time, position, movement and wind come from NHC's real-time values (CARQ) at T and before, not the corrected record. The forecast starts from the real-time position. 2019-2022.
+- Report: error with corrected and with real-time inputs; NHC and its CLIPER5-type baseline (OCD5) on the same cases.
+- "Holds up" if with real-time inputs it still beats 1.8 (given corrected inputs) at 48 and 72 h, storm-resampled 95% range excluding zero.
+- Still not real-time: forecast winds are read, and the storm search starts, at the corrected position.
