@@ -438,3 +438,11 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - GFS alone: 238 and 405 km at 48 and 72 h (the model was trained on ECMWF winds, so this is not a test of GFS itself).
 - When the two runs disagreed more, errors were a little larger at 72 h (342 km in the closest quarter, 423 km in the farthest). A weak link (correlation 0.18), not tested for luck.
 - Files: get_gfs.py, test_gfs.py, results_gfs.txt.
+
+## Step 48: can NHC's errors be predicted? Rules written before any result
+- Idea: keep NHC's official forecast and add a small predicted correction.
+- Choose the method using 2019-2022 only (leave one year out; for each case the 1.8 forecast comes from a model that did not train on that year). Methods: (A) move part of the way from NHC towards 1.8, (B) linear correction, (C) small boosted trees.
+- Then check the chosen method once on 2024-2025 (years already used before, so this is not a fresh test).
+- Pass: beats NHC at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero. 1.8 stays frozen.
+- So the model cannot fix NHC's starting position with the corrected record, 1.8 is used only as a movement (km east, north), compared with NHC's movement from the position NHC had then.
+- Also list where NHC and 1.8 have larger errors, on 2019-2022.
