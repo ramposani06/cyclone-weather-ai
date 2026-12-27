@@ -493,3 +493,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 12 and 24 h (not in the rule): adding 1.8 helped by about 2 km. 1.8 uses the corrected storm record, which is not available live, so this is not evidence of a live gain and not evidence of beating NHC.
 - 2023 was not used.
 - Files: test_models.py, results_models.txt, results_models_cases.csv, model_tracks.csv.gz.
+
+## Step 57: find the storm inside the forecast maps. Rules written before the data was downloaded
+- get_center.py: follow the low-pressure centre every 6 h in ECMWF's 0.25 degree sea-level pressure forecasts, starting at the observed position at T, using a run at least 6 h old. If no clear low is found, the storm is "lost" from then on.
+- Two designs only. A: add the found movement to 1.8's factors. B: predict the correction to the found path (trained from 2016); where lost, use 1.8.
+- Each year trained on earlier years only. Choose A or B on 2019-2020 (48 and 72 h), then check on 2021-2022.
+- Pass: the chosen one beats 1.8 at 48 and 72 h on 2021-2022, storm-resampled 95% range excluding zero. The found path alone is reported too.
