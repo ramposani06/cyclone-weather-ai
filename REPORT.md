@@ -121,6 +121,18 @@ Finding the storm's low-pressure centre in ECMWF's forecasts, and correcting tha
 
 Same cases for all three. NHC is better at every hour. Most of the accuracy is ECMWF's; the learned correction helps a little at 12-24 h and not at 48-72 h. It is not yet a live system: there is no live forecast feed.
 
+## Reading the winds a second time (CHANGELOG, Steps 68-71)
+1.8 predicts a path, the forecast winds are read again along it, and a model with both sets of winds predicts again. ECMWF's storm position is not used. Frozen, then checked on 2024-2025 against saved 1.8:
+
+| Ahead | 1.8 | Second reading |
+|---|---|---|
+| 12 h | 45 km | 43 km |
+| 24 h | 98 km | 89 km |
+| 48 h | 225 km | 189 km |
+| 72 h | 381 km | 327 km |
+
+On the NHC cases at 72 h: NHC 136, ECMWF path alone 170, second reading 226, 1.8 276 km. These years had been used before, and the model is not live.
+
 ## Future work
 - Test on more independent storms, including 2023.
 - Repeat the 2024-2025 test on a second computer.

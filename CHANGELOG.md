@@ -577,3 +577,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Passes if it beats saved 1.8 at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero.
 - Also reported: NHC, ECMWF path alone and the Step 65 correction method on the same cases. All results are published.
 - Not a fresh set: 2024-2025 was used before. Like 1.8, it uses corrected storm records and ERA5, so it is not live. 2023 stays aside.
+
+## Step 71: second reading on 2024-2025: PASSED
+- Frozen model (Step 70), nothing changed. Against saved 1.8, same cases: 12 h 45.1 to 43.3, 24 h 97.7 to 88.9, 48 h 224.9 to 189.2 km (-58.7 to -15.1), 72 h 380.5 to 326.8 km (-83.8 to -25.5).
+- NHC is still much better from 24 h on (same cases, 72 h: 136 against 226 km). ECMWF path alone is better at 48 and 72 h (170 km at 72 h).
+- Not fresh years, and like 1.8 it uses corrected storm records and ERA5. No version number given yet (1.9 already names another experiment).
+- Files: new_pass2.csv.gz, results_pass2_2024.txt, results_pass2_2024_cases.csv.
