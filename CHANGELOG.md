@@ -499,3 +499,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Two designs only. A: add the found movement to 1.8's factors. B: predict the correction to the found path (trained from 2016); where lost, use 1.8.
 - Each year trained on earlier years only. Choose A or B on 2019-2020 (48 and 72 h), then check on 2021-2022.
 - Pass: the chosen one beats 1.8 at 48 and 72 h on 2021-2022, storm-resampled 95% range excluding zero. The found path alone is reported too.
+
+## Step 58: storm found in the forecast maps: PASSED on 2021-2022
+- Chosen on 2019-2020: B (learn a correction to the found path; 1.8 where the storm is lost).
+- 2021-2022 check: 48 h 250.8 to 145.1 km (-136 to -72), 72 h 434.2 to 243.7 km (-258 to -121). First clear track gain since 1.8.
+- Most of the gain is ECMWF's own forecast: the found path alone is 124.5 and 194.7 km on the cases where the storm was found (93-96% of cases, so not the same cases as B). At 48 and 72 h the correction is not shown to improve on the found path.
+- Next: check on later years before naming a new version. 1.8 files are unchanged.
