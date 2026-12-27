@@ -604,3 +604,5 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Fair comparison: same recipe and inputs, trained on all oceans against trained on Atlantic only, each test year 2019-2022 trained on earlier years.
 - "Global data helps" for an ocean only if 48 and 72 h errors are lower with the 95% storm-resampled range excluding zero. Each ocean is judged alone. 2.0 is not changed.
 - Added before any download result: a third variant, all oceans plus basin and hemisphere inputs. Same rules. Atlantic-only is the reference.
+- Step 76: the three variants read winds along their own first path (Atlantic-only path for A, all-ocean path for B and C), from one download. Path for year Y comes from earlier years only; 2016 has none and follows the wind. Data check: 20,103 storm points, six basins, no missing wind values.
+- Step 76, first reading only (not the result), 2019-2022 at 72 h, Atlantic-only vs all-ocean training: Atlantic 383 -> 377 km; other oceans far lower with all-ocean training. get_global_pass2.py passed a dry run on made-up weather.
