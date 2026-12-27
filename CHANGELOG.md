@@ -432,3 +432,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Success: the combined forecast has lower error than ECMWF-only 1.8 at 48 and 72 h, on the same cases, with the storm-resampled 95% range excluding zero.
 - Also reported: GFS-only error, and whether cases where the two disagree more have larger errors.
 - 2024-2025 has been used before to check 1.8, so this is a second use of those years.
+
+## Step 47: GFS experiment result: not passed
+- ECMWF-only against the ECMWF + GFS average: 48 h 225 to 225 km (-4.7 to +6.7), 72 h 381 to 379 km (-17 to +17). No clear gain, so 1.8 stays as it is.
+- GFS alone: 238 and 405 km at 48 and 72 h (the model was trained on ECMWF winds, so this is not a test of GFS itself).
+- When the two runs disagreed more, errors were a little larger at 72 h (342 km in the closest quarter, 423 km in the farthest). A weak link (correlation 0.18), not tested for luck.
+- Files: get_gfs.py, test_gfs.py, results_gfs.txt.

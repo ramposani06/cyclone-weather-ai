@@ -101,6 +101,9 @@ To run live, the ERA5 inputs need replacing with operational analysis or forecas
 - It does not run on live storms.
 - The test was repeated on a second computer (below) by the same people, not by an independent group.
 
+## GFS experiment
+Running 1.8 with US (GFS) winds as well and averaging the two positions did not help: 72 h error 381 to 379 km on 2024-2025 (range of the change -17 to +17). See CHANGELOG, Steps 46-47.
+
 ## Future work
 - Test on more independent storms, including 2023.
 - Repeat the 2024-2025 test on a second computer.

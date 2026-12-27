@@ -1,0 +1,25 @@
+GFS experiment, 2024-2025 storms. Track km, lower is better. Frozen 1.8; 'both' = average of the two positions.
+  ahead cases storms  ECMWF    GFS   both | both - ECMWF, 95% range, storms better/worse
+   12 h   646     31   45.1   44.7   44.6 |   -0.5 (-0.8 to -0.1) 22/9
+   24 h   646     31   97.7   98.0   96.5 |   -1.2 (-2.7 to +0.3) 19/12
+   48 h   529     27  224.9  238.1  225.2 |   +0.3 (-4.7 to +6.7) 13/14
+   72 h   423     26  380.5  404.5  379.2 |   -1.3 (-16.6 to +17.2) 11/15
+
+By year, both - ECMWF
+  2024 48 h: 215 -> 214 |   -0.9 (-4.8 to +4.7) 9/7
+  2024 72 h: 342 -> 348 |   +6.1 (-8.5 to +24.6) 6/9
+  2025 48 h: 236 -> 238 |   +1.7 (-8.1 to +15.2) 4/7
+  2025 72 h: 424 -> 415 |   -9.7 (-35.0 to +28.1) 5/6
+
+When the two disagree more, is the error bigger? (error of 'both', quarter that agree most / disagree most)
+   12 h:    45 /    50 km   correlation 0.08
+   24 h:   100 /    99 km   correlation 0.06
+   48 h:   227 /   255 km   correlation 0.18
+   72 h:   342 /   423 km   correlation 0.18
+
+Same cases as NHC
+  ahead cases   NHC  ECMWF   both
+   12 h   483    35     39     39
+   24 h   448    55     79     77
+   48 h   347    90    160    157
+   72 h   255   136    276    272
