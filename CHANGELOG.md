@@ -592,3 +592,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Frozen 2.0 and saved 1.8, both trained on Atlantic only, on East Pacific storms 2019-2022. Nothing is retrained.
 - Passes if 2.0 beats 1.8 at 48 and 72 h, storm-resampled 95% range excluding zero.
 - Limits known now: date-line storms are left out (Step 38); 12 extra wind factors do not exist for this ocean and are blank for both models; not compared with NHC.
+
+## Step 74: Version 2.0 on the East Pacific: did NOT pass
+- 2019-2022, 1.8 to 2.0: 12 h 42.5 to 43.3 (+0.0 to +1.6, slightly worse), 24 h 100.6 to 96.4 (-6.8 to -1.4), 48 h 212.5 to 209.3 km (-11.7 to +5.0, not clear), 72 h 332.1 to 302.4 km (-44.2 to -15.9).
+- The rule needed a clear gain at both 48 and 72 h; 48 h is not clear. So 2.0's gain is shown on the Atlantic, not fully on the East Pacific.
+- Files: ep_pass2.csv.gz, results_pass2_ep.txt, results_pass2_ep_cases.csv.

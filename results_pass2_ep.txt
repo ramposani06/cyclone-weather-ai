@@ -1,0 +1,7 @@
+Step 73: East Pacific 2019-2022, models trained on Atlantic only. Track km, lower is better. Range: 2.0 minus 1.8, 95%, storms resampled.
+
+  ahead cases storms simple    1.8    2.0 | 2.0 - 1.8
+   12 h  1497     77   55.0   42.5   43.3 |    +0.8 (+0.0 to +1.6)
+   24 h  1497     77  135.7  100.6   96.4 |    -4.2 (-6.8 to -1.4)
+   48 h  1197     70  319.1  212.5  209.3 |    -3.2 (-11.7 to +5.0)
+   72 h   927     62  520.8  332.1  302.4 |   -29.7 (-44.2 to -15.9)

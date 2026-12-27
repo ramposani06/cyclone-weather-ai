@@ -15,6 +15,8 @@ Version 1.8 predicts a path, the ECMWF forecast winds are read again along it, a
 
 On the NHC cases at 72 h: NHC 136 km, ECMWF path alone 170 km, Version 2.0 226 km, Version 1.8 276 km. **NHC is still much better.** 2024-2025 had been used before, and like 1.8 the model uses data that is not available live.
 
+East Pacific 2019-2022 (trained on Atlantic only): 72 h 332 to 302 km, but no clear gain at 48 h (213 to 209), so it did not pass there.
+
 Files: `frozen_pass2.joblib` (the model), `freeze_pass2.py`, `test_pass2_2024.py`, `get_pass2.py`, `results_pass2_2024.txt`. It needs Version 1.8 to make the first path.
 
 ## Version 1.8: a test on 2024-2025 storms
