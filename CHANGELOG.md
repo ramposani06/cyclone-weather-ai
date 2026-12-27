@@ -541,3 +541,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - NHC is clearly better at every hour (72 h 161 against 196 km on the same cases). Far better than the CLIPER5-type baseline (548 km).
 - Limit: forecast winds and the storm search still use the corrected position.
 - Files: test_realtime.py, results_realtime.txt.
+
+## Step 65: 2024-2025 check of the frozen live-style model. Rules written before the download
+- Frozen now (freeze_live.py, frozen_live.joblib): the Step 63 model (storm records without pressure, ECMWF forecast, found path), trained on data up to 2022. Forecast-era training years: 2016-2022. No changes after results.
+- 2024-2025 inputs are real-time: NHC CARQ position, movement and wind; forecast winds sampled from the CARQ position; storm search started there.
+- Report 12, 24, 48, 72 h against NHC on the same cases with storm-resampled ranges; also found path alone, 1.8 (corrected inputs), OCD5 (CLIPER-type baseline) and persistence ("simple guess"). All results are published.
+- "Gain holds" if it beats 1.8 at 48 and 72 h, 95% range excluding zero.
+- Not a fresh set: 2024-2025 was used before for 1.8 and GFS. This method was not built on it. The forecast source differs (ECMWF ensemble control, not HRES). 2023 stays aside.
