@@ -459,3 +459,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Pass: better at 48 and 72 h over all cases, storm-resampled 95% range excluding zero. North of 30N and moving east are reported but do not decide.
 - The idea came from errors seen on 2019-2022, so a pass would still need a check on later years.
 - Files: get_deep.py, test_deep.py.
+
+## Step 51: plan for further track experiments, one at a time
+1. Deeper steering winds (Step 50). 2. Wider height map (ridges, troughs). 3. Upper winds far from the storm (jet stream). 4. Other models' forecast tracks, as a separate combined version.
+- Each gets its own written pass rule first. Development uses 2019-2022.
+- 2023 is kept aside as a final check: no forecast-based track version has been tested on it. It is used once, at the end.
