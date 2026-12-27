@@ -1,0 +1,30 @@
+Step 48: correcting NHC. Track km, lower is better.
+
+Choosing on 2019-2022 (leave one year out)
+  ahead cases    NHC    1.8 |      A      B      C
+   12 h  1293   42.7   42.6 |   40.0   39.5   40.6
+   24 h  1175   65.4   86.3 |   62.9   61.8   62.5
+   48 h   906  113.2  186.8 |  112.9  112.5  113.3
+   72 h   678  161.1  303.7 |  162.1  165.3  169.7
+Chosen: B
+
+Check on 2024-2025
+  ahead cases storms    NHC   fixed | change, 95% range, storms better/worse
+   12 h   483     29   35.3    34.4 |   -0.9 (-2.0 to +0.2) 16/13
+   24 h   448     27   55.1    54.7 |   -0.4 (-3.8 to +3.1) 11/16
+   48 h   347     24   89.7    89.0 |   -0.7 (-9.7 to +7.9) 16/8
+   72 h   255     21  136.3   132.8 |   -3.5 (-12.4 to +4.5) 12/9
+
+Where errors are larger, 2019-2022, 72 h (km)
+  group                      cases   NHC    1.8
+  all                           678   161    304
+  south of 20N                  368   163    272
+  20N to 30N                    236   159    332
+  north of 30N                   74   158    370
+  moving west                   565   157    285
+  moving east                   113   180    397
+  turns (path bends > 500 km)   473   161    327
+  slow now (< 150 km in 12 h)   146   151    287
+  fast now (>= 300 km in 12 h)   155   162    310
+
+NHC average miss direction at 72 h, 2019-2022: +6 km east, +2 km north

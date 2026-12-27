@@ -446,3 +446,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Pass: beats NHC at 48 and 72 h on the same cases, storm-resampled 95% range excluding zero. 1.8 stays frozen.
 - So the model cannot fix NHC's starting position with the corrected record, 1.8 is used only as a movement (km east, north), compared with NHC's movement from the position NHC had then.
 - Also list where NHC and 1.8 have larger errors, on 2019-2022.
+
+## Step 49: NHC correction result: not passed
+- Chosen on 2019-2022: linear correction (B). On 2024-2025: 48 h 89.7 to 89.0 km (-9.7 to +7.9), 72 h 136.3 to 132.8 km (-12.4 to +4.5). No clear gain.
+- 1.8's weak spots (72 h, 2019-2022): north of 30N 370 km (NHC 158), moving east 397 km (NHC 180), against 304 km (NHC 161) for all cases.
+- Idea to test, not yet shown: these storms may be steered by winds higher up (300-200 hPa) than our path winds (850-500 hPa).
+- Files: test_nhc_fix.py, results_nhc_fix.txt.
