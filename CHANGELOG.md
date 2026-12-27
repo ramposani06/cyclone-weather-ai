@@ -534,3 +534,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Report: error with corrected and with real-time inputs; NHC and its CLIPER5-type baseline (OCD5) on the same cases.
 - "Holds up" if with real-time inputs it still beats 1.8 (given corrected inputs) at 48 and 72 h, storm-resampled 95% range excluding zero.
 - Still not real-time: forecast winds are read, and the storm search starts, at the corrected position.
+
+## Step 64: real-time positions: holds up
+- 2019-2022, corrected to real-time inputs: 24 h 79.3 to 84.3 km, 48 h 148.2 to 152.8, 72 h 242.0 to 246.0. At 12 h 44.3 to 52.8.
+- Still beats 1.8 with corrected inputs at 48 and 72 h (-80.5 and -157.3 km). At 12 h it is worse than 1.8 with corrected inputs.
+- NHC is clearly better at every hour (72 h 161 against 196 km on the same cases). Far better than the CLIPER5-type baseline (548 km).
+- Limit: forecast winds and the storm search still use the corrected position.
+- Files: test_realtime.py, results_realtime.txt.

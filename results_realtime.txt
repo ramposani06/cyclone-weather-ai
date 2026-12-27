@@ -1,0 +1,13 @@
+Step 63: real-time storm positions, 2019-2022. Track km, lower is better.
+  ahead cases  corrected  real-time | 1.8 (corrected) | real-time - 1.8, 95% range, storms better/worse
+   12 h  1627      44.3       52.8 |   47.2 |   +5.6 (+2.7 to +8.9) 24/60
+   24 h  1627      79.3       84.3 |  104.7 |  -20.5 (-27.7 to -13.2) 62/22
+   48 h  1379     148.2      152.8 |  233.3 |  -80.5 (-99.4 to -60.0) 61/14
+   72 h  1128     242.0      246.0 |  403.3 | -157.3 (-201.7 to -113.8) 52/15
+
+Same cases as NHC
+  ahead cases    NHC  real-time  CLIPER5 type | real-time - NHC, 95% range, storms better/worse
+   12 h  1293   42.7       48.4          84.9 |   +5.7 (+3.3 to +8.3) 25/56
+   24 h  1175   65.4       75.9         181.4 |  +10.5 (+6.4 to +14.7) 23/53
+   48 h   906  113.2      128.9         381.9 |  +15.7 (+6.2 to +25.5) 21/40
+   72 h   678  161.1      195.6         548.5 |  +34.5 (+14.4 to +55.9) 16/33
