@@ -522,3 +522,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - ERA5 arrives about 5 days late, so it blocks live use. "Live-style" = the Step 57 design B with the 81 ERA5 inputs removed (storm records, ECMWF forecast and found path only). Same years and cases as design B with ERA5.
 - Pass: on 2019-2022 pooled, at 24, 48 and 72 h the upper end of the storm-resampled 95% range of (live-style minus B) is below 5% of B's error.
 - This does not make the model live: the storm records used are still the corrected ones.
+
+## Step 62: ERA5 inputs dropped: PASSED
+- 2019-2022, live-style against B: 24 h 80.4 to 81.6 km (-0.7 to +3.2), 48 h 150.3 to 148.8 (-6.3 to +2.9), 72 h 248.3 to 246.0 (-9.8 to +5.1). All inside the limit set in Step 61.
+- The 81 ERA5 inputs are not needed with the found path. Still not live: corrected storm records, and no live forecast feed yet.
+- Files: test_live.py, results_live.txt.
