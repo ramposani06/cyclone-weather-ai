@@ -425,3 +425,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 
 ## Step 45: real-time input audit of 1.8
 - 81 of the 251 inputs come from ERA5, which is not available at forecast time. Details in REPORT.md.
+
+## Step 46: GFS experiment, rules written before downloading
+- Frozen 1.8 models are run twice: with ECMWF winds (as now) and with GFS winds (get_gfs.py, 2024-2025). Nothing is retrained.
+- Combined forecast: the simple average of the two positions, equal weight, not tuned.
+- Success: the combined forecast has lower error than ECMWF-only 1.8 at 48 and 72 h, on the same cases, with the storm-resampled 95% range excluding zero.
+- Also reported: GFS-only error, and whether cases where the two disagree more have larger errors.
+- 2024-2025 has been used before to check 1.8, so this is a second use of those years.
