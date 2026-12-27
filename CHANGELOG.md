@@ -412,3 +412,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Models 1.7, 1.8 and 1.9 retrained there, then test_new.py.
 - 1.8: 45, 98, 226, 384 km at 12, 24, 48, 72 h (first run: 45, 98, 225, 381).
 - 1.9 against 1.8: 48 h -10 km (range -20.1 to -0.7), 72 h -18 km (-36.1 to +2.1). At 48 h the range now just excludes zero (before: +0.3); at 72 h it still includes zero. 1.9 stays experimental.
+
+## Step 43: rules for forecast ranges on 1.8, written before computing them
+- A circle around the forecast position meant to contain the real position 50%, 80% or 90% of the time.
+- One radius for each lead time (12, 24, 48, 72 h), taken from 1.8 errors on 2019-2022, each year predicted by a model trained on earlier years.
+- Check on 2024-2025 (not used to set the radius). Success: every share is within 5 points of its target at 24, 48 and 72 h. All shares are reported either way.
