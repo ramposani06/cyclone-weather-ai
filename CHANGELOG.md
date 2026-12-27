@@ -505,3 +505,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 2021-2022 check: 48 h 250.8 to 145.1 km (-136 to -72), 72 h 434.2 to 243.7 km (-258 to -121). First clear track gain since 1.8.
 - Most of the gain is ECMWF's own forecast: the found path alone is 124.5 and 194.7 km on the cases where the storm was found (93-96% of cases, so not the same cases as B). At 48 and 72 h the correction is not shown to improve on the found path.
 - Next: check on later years before naming a new version. 1.8 files are unchanged.
+
+## Step 59: found path averaged with other models. Rules written before running
+- No tuned weights. "Others" = equal average of the other models' movements, without ECMWF (EMXI), at least 2 per case. "Plus found" = the same average with the found ECMWF path (Step 57, no correction) added as one more member.
+- 2019-2022, same cases. Pass: Plus found beats Others at 48 and 72 h, storm-resampled 95% range excluding zero. NHC on the same cases is reported.
+- Also a description of where the found path misses most (no pass rule).
