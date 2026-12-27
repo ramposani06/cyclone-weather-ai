@@ -1,0 +1,25 @@
+Step 65: 2024-2025, frozen live-style model, real-time inputs. Track km, lower is better.
+
+All cases
+  ahead cases storms found  model  path alone  1.8 (corrected)  persistence | model - 1.8, 95% range, storms better/worse
+   12 h   579     31  100%   44.2        48.8             43.3         94.6 |   +1.0 (-2.6 to +4.6) 17/14
+   24 h   579     31  100%   71.5        73.4             93.0        233.9 |  -21.5 (-30.5 to -12.3) 26/5
+   48 h   486     27  100%  136.1       129.8            217.2        583.7 |  -81.1 (-110.9 to -52.9) 22/5
+   72 h   399     23   99%  220.6       201.7            373.8        997.5 | -153.2 (-193.6 to -109.3) 17/6
+
+Same cases as NHC
+  ahead cases storms    NHC  model  path alone  OCD5 (CLIPER type) | model - NHC, 95% range, storms better/worse
+   12 h   483     29   35.3   41.2        43.8                74.3 |   +5.9 (+3.1 to +9.0) 6/23
+   24 h   448     27   55.1   66.0        67.1               165.5 |  +10.9 (+5.2 to +16.9) 5/22
+   48 h   347     24   89.7  118.6       115.4               365.6 |  +28.9 (+11.9 to +49.2) 6/18
+   72 h   255     21  136.3  185.4       169.7               536.0 |  +49.1 (+18.2 to +88.5) 5/16
+
+By year, same cases as NHC (NHC / model)
+  2024  12 h: 35 / 40
+  2024  24 h: 52 / 61
+  2024  48 h: 84 / 112
+  2024  72 h: 124 / 173
+  2025  12 h: 36 / 43
+  2025  24 h: 60 / 73
+  2025  48 h: 99 / 129
+  2025  72 h: 154 / 203

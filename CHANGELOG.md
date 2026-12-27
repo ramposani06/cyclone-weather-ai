@@ -552,3 +552,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 ## Step 66: which factors the model relies on (description, 2021-2022)
 - Groups of inputs shuffled one at a time (importance.py, results_importance.txt).
 - 1.8 at 72 h: forecast low and middle winds matter most. New version: the found ECMWF path, by a wide margin.
+
+## Step 67: 2024-2025 result of the frozen live-style model (published as it came out)
+- Holds against 1.8: 48 h 217.2 to 136.1 km (-111 to -53), 72 h 373.8 to 220.6 km (-194 to -109). At 12 h no difference.
+- NHC is clearly better at every hour (same cases, 72 h: 136.3 against 185.4 km).
+- The found ECMWF path alone is better than the model at 48 and 72 h (NHC cases, 72 h: 169.7 against 185.4 km). The correction did not help at long range; not tested for luck.
+- 1.8 here used corrected storm records; the frozen model used real-time inputs. 2024-2025 had been used before for 1.8 and GFS. 2023 still unused.

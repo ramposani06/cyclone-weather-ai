@@ -109,6 +109,18 @@ None passed its pre-written rule, so 1.8 is unchanged: correcting NHC's forecast
 
 Description only: before westward-moving storms turned east, the height field about 20 degrees to their north was about 28 m lower (a weaker ridge), comparing storms at similar latitudes.
 
+## Following the storm in the forecast maps (CHANGELOG, Steps 57-67)
+Finding the storm's low-pressure centre in ECMWF's forecasts, and correcting that path, is far more accurate than version 1.8. A frozen version with real-time inputs, checked on 2024-2025:
+
+| Ahead | NHC | Frozen model | Found ECMWF path alone |
+|---|---|---|---|
+| 12 h | 35 km | 41 km | 44 km |
+| 24 h | 55 km | 66 km | 67 km |
+| 48 h | 90 km | 119 km | 115 km |
+| 72 h | 136 km | 185 km | 170 km |
+
+Same cases for all three. NHC is better at every hour. Most of the accuracy is ECMWF's; the learned correction helps a little at 12-24 h and not at 48-72 h. It is not yet a live system: there is no live forecast feed.
+
 ## Future work
 - Test on more independent storms, including 2023.
 - Repeat the 2024-2025 test on a second computer.
