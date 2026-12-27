@@ -558,3 +558,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - NHC is clearly better at every hour (same cases, 72 h: 136.3 against 185.4 km).
 - The found ECMWF path alone is better than the model at 48 and 72 h (NHC cases, 72 h: 169.7 against 185.4 km). The correction did not help at long range; not tested for luck.
 - 1.8 here used corrected storm records; the frozen model used real-time inputs. 2024-2025 had been used before for 1.8 and GFS. 2023 still unused.
+
+## Step 68: read the winds along 1.8's own path (rules written before any result)
+- Idea: 1.8 reads forecast winds along a rough wind-drift path. Read them again along 1.8's predicted path, then predict again. The path for each year comes from a model trained on earlier years only.
+- Two variants, same model recipe and storms as 1.8: new winds replace the old, or are added to them. Choose on 2019-2020, check on 2021-2022.
+- Passes only if 48 h and 72 h error are lower than 1.8 on 2021-2022 with storm-resampled 95% ranges excluding zero. 1.8 is not changed.
