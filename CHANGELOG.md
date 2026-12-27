@@ -597,3 +597,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 2019-2022, 1.8 to 2.0: 12 h 42.5 to 43.3 (+0.0 to +1.6, slightly worse), 24 h 100.6 to 96.4 (-6.8 to -1.4), 48 h 212.5 to 209.3 km (-11.7 to +5.0, not clear), 72 h 332.1 to 302.4 km (-44.2 to -15.9).
 - The rule needed a clear gain at both 48 and 72 h; 48 h is not clear. So 2.0's gain is shown on the Atlantic, not fully on the East Pacific.
 - Files: ep_pass2.csv.gz, results_pass2_ep.txt, results_pass2_ep_cases.csv.
+
+## Step 75: train on all oceans. Plan and rules written before any download
+- Data: 2016-2022 forecast winds for every ocean (get_global.py), south of the equator mirrored. No ERA5 (not downloaded for most oceans in all years).
+- Then as in 2.0: a first model predicts the path, winds are read again along it, and a second model predicts.
+- Fair comparison: same recipe and inputs, trained on all oceans against trained on Atlantic only, each test year 2019-2022 trained on earlier years.
+- "Global data helps" for an ocean only if 48 and 72 h errors are lower with the 95% storm-resampled range excluding zero. Each ocean is judged alone. 2.0 is not changed.
