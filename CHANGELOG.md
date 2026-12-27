@@ -548,3 +548,7 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Report 12, 24, 48, 72 h against NHC on the same cases with storm-resampled ranges; also found path alone, 1.8 (corrected inputs), OCD5 (CLIPER-type baseline) and persistence ("simple guess"). All results are published.
 - "Gain holds" if it beats 1.8 at 48 and 72 h, 95% range excluding zero.
 - Not a fresh set: 2024-2025 was used before for 1.8 and GFS. This method was not built on it. The forecast source differs (ECMWF ensemble control, not HRES). 2023 stays aside.
+
+## Step 66: which factors the model relies on (description, 2021-2022)
+- Groups of inputs shuffled one at a time (importance.py, results_importance.txt).
+- 1.8 at 72 h: forecast low and middle winds matter most. New version: the found ECMWF path, by a wide margin.
