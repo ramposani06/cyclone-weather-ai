@@ -563,3 +563,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Idea: 1.8 reads forecast winds along a rough wind-drift path. Read them again along 1.8's predicted path, then predict again. The path for each year comes from a model trained on earlier years only.
 - Two variants, same model recipe and storms as 1.8: new winds replace the old, or are added to them. Choose on 2019-2020, check on 2021-2022.
 - Passes only if 48 h and 72 h error are lower than 1.8 on 2021-2022 with storm-resampled 95% ranges excluding zero. 1.8 is not changed.
+
+## Step 69: second reading along 1.8's own path: PASSED on 2021-2022
+- Chosen on 2019-2020: add the new winds to the old ones (lower at every hour than replacing them).
+- 2021-2022 check, 1.8 to new: 12 h 53.1 to 51.3, 24 h 114.2 to 103.5, 48 h 250.8 to 216.6 km (-49.6 to -17.1), 72 h 434.2 to 373.1 km (-88.6 to -28.6).
+- The model still predicts the path itself; ECMWF's storm position is not used.
+- Limits: 2021-2022 have been used many times before. Not yet tested on 2024-2025 or against NHC. No new version released; 1.8 is unchanged.
+- Files: get_pass2.py, forecast_pass2.csv.gz, test_pass2.py, results_pass2.txt.
