@@ -452,3 +452,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - 1.8's weak spots (72 h, 2019-2022): north of 30N 370 km (NHC 158), moving east 397 km (NHC 180), against 304 km (NHC 161) for all cases.
 - Idea to test, not yet shown: deeper steering for northern storms. 1.8 already sees 200 hPa winds along its path, but the path itself follows only 850-500 hPa, and 400-300 hPa winds are not used.
 - Files: test_nhc_fix.py, results_nhc_fix.txt.
+
+## Step 50: deeper steering path. Rules written before the data was downloaded
+- Add to 1.8's factors: 400, 300 and 250 hPa forecast winds, and a second path that follows the average 850-300 hPa wind. One design only.
+- Test on 2019-2022, each year trained on earlier years only, against 1.8 on the same cases.
+- Pass: better at 48 and 72 h over all cases, storm-resampled 95% range excluding zero. North of 30N and moving east are reported but do not decide.
+- The idea came from errors seen on 2019-2022, so a pass would still need a check on later years.
+- Files: get_deep.py, test_deep.py.
