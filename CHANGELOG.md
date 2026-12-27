@@ -587,3 +587,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 ## Step 72: the second-reading model is named Version 2.0
 - It passed its written rules on 2021-2022 (Step 69) and on 2024-2025 (Step 71). Still experimental: not live, and behind NHC.
 - "1.9" already names the model-mix experiment. Version 1.8 is unchanged and makes 2.0's first path. 2023 is still unused.
+
+## Step 73: Version 2.0 on the East Pacific. Rules written before the data was downloaded
+- Frozen 2.0 and saved 1.8, both trained on Atlantic only, on East Pacific storms 2019-2022. Nothing is retrained.
+- Passes if 2.0 beats 1.8 at 48 and 72 h, storm-resampled 95% range excluding zero.
+- Limits known now: date-line storms are left out (Step 38); 12 extra wind factors do not exist for this ocean and are blank for both models; not compared with NHC.
