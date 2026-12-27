@@ -15,7 +15,7 @@ Version 1.8 follows the ECMWF forecast winds along the storm's likely path. It w
 | **Version 1.8** | **98** | **225** | **381** |
 
 - At 72 hours, 1.8 has about 40% less error than the version without forecast winds.
-- **The official US forecasts (NHC) are still much better.** On the same cases: NHC 55, 90 and 136 km; Version 1.8 79, 160 and 276 km.
+- **The official US forecasts (NHC) are still much better**, even though these tests gave this model corrected storm records and past weather data that are not available live. On the same cases: NHC 55, 90 and 136 km; Version 1.8 79, 160 and 276 km.
 - A newer model mix (1.9) scored a little lower, but did not pass the rule written down before the test, so it stays experimental.
 
 Full report: [REPORT.md](REPORT.md). Every step, including what did not work: [CHANGELOG.md](CHANGELOG.md).

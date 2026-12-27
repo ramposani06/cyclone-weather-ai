@@ -71,6 +71,28 @@ On finding 5: East Pacific storms that cross the date line are not scored, and t
 
 These findings do not claim new meteorology. Steering winds are a known cause of cyclone movement. The work measures their effect in this forecasting system.
 
+## Forecast ranges (1.8)
+Radius of a circle around the forecast position, set on 2019-2022 errors and checked on 2024-2025.
+
+| Ahead | 50% target: radius, share inside | 80% | 90% |
+|---|---|---|---|
+| 24 h | 88 km, 57% | 160 km, 87% | 222 km, 94% |
+| 48 h | 194 km, 54% | 356 km, 83% | 487 km, 92% |
+| 72 h | 321 km, 50% | 612 km, 85% | 861 km, 94% |
+
+The circles are close to their targets or slightly too big. The rule written beforehand (every share within 5 points) was missed at 24 h. One size per lead time: they do not say which forecast is harder.
+
+## Could it run in real time?
+Not as it is.
+
+| Inputs | Number | Available at forecast time? |
+|---|---|---|
+| ECMWF forecasts and values made from them | 154 | Yes; only runs at least 6 h old are used |
+| Storm position, movement, wind, pressure, date | 16 | Yes as early estimates; tests used the final, corrected records |
+| ERA5 past weather | 81 | No: ERA5 arrives about 5 days late |
+
+To run live, the ERA5 inputs need replacing with operational analysis or forecast values, followed by retraining and a new test. Because the tests used corrected storm records and ERA5, the errors here are probably lower than a live system would reach, and the comparison with NHC (which worked in real time) favours this model.
+
 ## Limitations
 - NHC is much more accurate.
 - Two seasons and at most 31 storms.

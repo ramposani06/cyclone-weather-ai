@@ -417,3 +417,11 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - A circle around the forecast position meant to contain the real position 50%, 80% or 90% of the time.
 - One radius for each lead time (12, 24, 48, 72 h), taken from 1.8 errors on 2019-2022, each year predicted by a model trained on earlier years.
 - Check on 2024-2025 (not used to set the radius). Success: every share is within 5 points of its target at 24, 48 and 72 h. All shares are reported either way.
+
+## Step 44: forecast ranges for 1.8, result
+- Did not fully meet the Step 43 rule. At 24 h the 50% and 80% circles held 57% and 87%, 7 points over target. All other shares at 24, 48 and 72 h were within 5 points.
+- The miss is on the safe side (circles slightly too big). Radii were not adjusted after seeing 2024-2025.
+- Table: results_ranges_v1_8.txt. Script: ranges_v1_8.py.
+
+## Step 45: real-time input audit of 1.8
+- 81 of the 251 inputs come from ERA5, which is not available at forecast time. Details in REPORT.md.
