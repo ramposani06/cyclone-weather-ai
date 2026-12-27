@@ -1,0 +1,17 @@
+cases: {False: 538, True: 395} storms: {False: 55, True: 53} | start latitude {False: 19.9, True: 24.4}
+
+turned minus kept-west, at time T. Height in m (relative to the storm), west-to-east wind at 200 hPa in m/s
+
+HEIGHT  (* = unlikely to be luck)
+north\east     -30     -20     -10       0      10      20      30
+       20      -4     -17     -29*    -28*    -16     -12      -5 
+       10     -10     -11     -12      -8       5      10      15 
+        0       2       2      -1        -      7       5       6 
+      -10       6       5       2       4       7       7      10 
+
+200 hPa WEST WIND  (* = unlikely to be luck)
+north\east     -30     -20     -10       0      10      20      30
+       20      -2      -1       1       4       4       3       5 
+       10       4       4       2       4*      3       1      -0 
+        0       1       0       1       0       0      -2      -0 
+      -10      -0      -1      -0      -0       0       2       2 

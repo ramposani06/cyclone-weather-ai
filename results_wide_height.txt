@@ -1,0 +1,14 @@
+Step 53: wide height map. Track km 2019-2022, lower is better. Each year trained on earlier years only.
+  group          ahead cases    1.8    new | change, 95% range, storms better/worse
+  all             12 h  1837   50.5   50.7 |   +0.2 (-0.5 to +1.0) 40/44
+  all             24 h  1837  112.0  110.7 |   -1.3 (-3.7 to +1.0) 47/37
+  all             48 h  1513  249.2  242.4 |   -6.8 (-14.3 to +0.5) 43/32
+  all             72 h  1223  422.2  417.1 |   -5.2 (-18.9 to +8.7) 38/29
+  north of 30N    12 h   738   62.1   63.0 |   +1.0 (-0.4 to +2.4) 23/32
+  north of 30N    24 h   738  145.6  142.9 |   -2.7 (-7.3 to +1.7) 31/24
+  north of 30N    48 h   539  343.0  339.8 |   -3.2 (-18.0 to +11.5) 21/19
+  north of 30N    72 h   389  604.2  619.6 |  +15.4 (-15.1 to +46.1) 11/21
+  moving east     12 h   767   59.2   60.1 |   +0.9 (-0.4 to +2.2) 27/35
+  moving east     24 h   767  138.4  136.3 |   -2.1 (-5.9 to +1.7) 35/27
+  moving east     48 h   570  326.6  315.6 |  -11.0 (-24.7 to +2.2) 32/18
+  moving east     72 h   417  599.1  606.8 |   +7.7 (-22.2 to +32.6) 15/24

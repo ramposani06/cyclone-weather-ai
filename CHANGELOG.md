@@ -473,3 +473,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - One download (get_wide.py): forecast 500 hPa height and 200 hPa wind at points 10 degrees apart around the storm's starting position (10 south to 20 north, 30 west to 30 east), at 0, 24, 48 and 72 h.
 - Two separate tests, each against 1.8: "height" (height minus the height at the storm), then "jet" (200 hPa winds).
 - Same pass rule as Step 50: better at both 48 and 72 h on 2019-2022, storm-resampled 95% range excluding zero. A pass still needs a later check.
+
+## Step 54: wide maps result: neither passed
+- Height map, 2019-2022: 48 h 249.2 to 242.4 km (-14.3 to +0.5), 72 h 422.2 to 417.1 km (-18.9 to +8.7). Small gain, could be luck.
+- Jet (200 hPa winds): 72 h 422.2 to 443.9 km (+2.1 to +41.3). Worse.
+- Description only (turns.py, 2016-2022, matched by starting latitude): before westward storms turned east, height about 20 degrees to their north was about 28 m lower (weaker ridge). Many points were compared, so read single stars with care.
+- 1.8 is kept. Files: turns.py, results_turns.txt, results_wide_height.txt, results_wide_jet.txt, wide_maps.csv.gz.

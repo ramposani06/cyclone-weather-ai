@@ -1,0 +1,14 @@
+Step 53: wide jet map. Track km 2019-2022, lower is better. Each year trained on earlier years only.
+  group          ahead cases    1.8    new | change, 95% range, storms better/worse
+  all             12 h  1837   50.5   52.5 |   +2.0 (+1.1 to +3.0) 25/59
+  all             24 h  1837  112.0  115.9 |   +3.9 (+1.4 to +6.4) 29/55
+  all             48 h  1513  249.2  255.8 |   +6.6 (-0.8 to +15.0) 30/45
+  all             72 h  1223  422.2  443.9 |  +21.7 (+2.1 to +41.3) 22/45
+  north of 30N    12 h   738   62.1   65.6 |   +3.5 (+2.0 to +5.3) 17/38
+  north of 30N    24 h   738  145.6  149.3 |   +3.8 (-0.9 to +8.8) 24/31
+  north of 30N    48 h   539  343.0  353.3 |  +10.3 (-5.5 to +28.1) 18/22
+  north of 30N    72 h   389  604.2  643.1 |  +38.9 (+3.1 to +77.9) 13/19
+  moving east     12 h   767   59.2   62.8 |   +3.6 (+2.1 to +5.3) 16/46
+  moving east     24 h   767  138.4  143.4 |   +5.0 (+0.6 to +9.9) 25/37
+  moving east     48 h   570  326.6  329.5 |   +2.9 (-11.4 to +18.2) 24/26
+  moving east     72 h   417  599.1  624.4 |  +25.4 (-15.7 to +66.5) 18/21
