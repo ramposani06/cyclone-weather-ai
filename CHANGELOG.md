@@ -517,3 +517,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - This is an equal average of weather-model paths; 1.8 is not in it. Needs a check on other years.
 - Large misses of the found path (72 h): worst tenth of cases gives 31% of all error; bigger when the forecast started 75 km or more off (263 against 205 km within 25 km).
 - Files: test_found_models.py, results_found_models.txt.
+
+## Step 61: can the ERA5 inputs be dropped? Rules written before running
+- ERA5 arrives about 5 days late, so it blocks live use. "Live-style" = the Step 57 design B with the 81 ERA5 inputs removed (storm records, ECMWF forecast and found path only). Same years and cases as design B with ERA5.
+- Pass: on 2019-2022 pooled, at 24, 48 and 72 h the upper end of the storm-resampled 95% range of (live-style minus B) is below 5% of B's error.
+- This does not make the model live: the storm records used are still the corrected ones.
