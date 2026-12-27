@@ -510,3 +510,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - No tuned weights. "Others" = equal average of the other models' movements, without ECMWF (EMXI), at least 2 per case. "Plus found" = the same average with the found ECMWF path (Step 57, no correction) added as one more member.
 - 2019-2022, same cases. Pass: Plus found beats Others at 48 and 72 h, storm-resampled 95% range excluding zero. NHC on the same cases is reported.
 - Also a description of where the found path misses most (no pass rule).
+
+## Step 60: found path with other models: PASSED
+- Adding the found ECMWF path to the other models' average: 48 h 131.4 to 126.6 km (-6.5 to -3.3), 72 h 207.4 to 197.9 km (-13.0 to -6.1).
+- Against NHC on the same cases: 72 h 161.0 against 162.1 km (-7.3 to +4.9). No clear difference; this is not beating NHC.
+- This is an equal average of weather-model paths; 1.8 is not in it. Needs a check on other years.
+- Large misses of the found path (72 h): worst tenth of cases gives 31% of all error; bigger when the forecast started 75 km or more off (263 against 205 km within 25 km).
+- Files: test_found_models.py, results_found_models.txt.

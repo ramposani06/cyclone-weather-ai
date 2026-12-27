@@ -1,0 +1,36 @@
+Step 59: found ECMWF path added to the other models' average, 2019-2022. Track km, lower is better.
+  ahead cases storms  found  Others  Plus | Plus - Others, 95% range, storms better/worse
+   12 h  1838     89   60.9   43.2   42.2 |   -1.0 (-1.5 to -0.4) 60/29
+   24 h  1709     87   86.4   72.5   69.7 |   -2.9 (-3.7 to -2.1) 73/14
+   48 h  1424     78  145.6  131.4  126.6 |   -4.8 (-6.5 to -3.3) 59/19
+   72 h  1131     68  223.5  207.4  197.9 |   -9.5 (-13.0 to -6.1) 51/17
+
+Same cases as NHC
+  ahead cases    NHC  Others   Plus | Plus - NHC, 95% range, storms better/worse
+   12 h  1383   38.3   38.6   37.6 |   -0.6 (-1.5 to +0.3) 49/38
+   24 h  1219   63.7   65.6   63.3 |   -0.3 (-2.0 to +1.4) 42/36
+   48 h   931  112.7  118.7  114.4 |   +1.7 (-2.4 to +5.7) 32/29
+   72 h   683  162.1  166.6  161.0 |   -1.1 (-7.3 to +4.9) 27/25
+
+Where the found path misses most, 72 h (1256 cases; worst tenth is 411 km or more, 31% of all error)
+  group                       cases  mean km  share in worst tenth
+  all                          1256      218           10%
+  weak now (< 40 kt)            397      222           12%
+  40 to 63 kt                   530      233           10%
+  hurricane now (64+ kt)        329      191            8%
+  south of 20N                  488      207            9%
+  north of 30N                  375      199            8%
+  forecast start off by 75+ km   171      263           16%
+  forecast start within 25 km   477      205            9%
+
+Ten largest storm averages at 72 h (storms with 4+ cases): km, cases
+  SEBASTIEN 2019: 845 km, 21
+  EDOUARD 2020: 477 km, 6
+  GAMMA 2020: 414 km, 7
+  MARCO 2020: 408 km, 8
+  KARL 2022: 376 km, 6
+  GONZALO 2020: 372 km, 9
+  IDA 2021: 371 km, 23
+  FAY 2020: 369 km, 4
+  LISA 2022: 359 km, 11
+  NICHOLAS 2021: 349 km, 7
