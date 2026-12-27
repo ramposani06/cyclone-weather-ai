@@ -464,3 +464,12 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 1. Deeper steering winds (Step 50). 2. Wider height map (ridges, troughs). 3. Upper winds far from the storm (jet stream). 4. Other models' forecast tracks, as a separate combined version.
 - Each gets its own written pass rule first. Development uses 2019-2022.
 - 2023 is kept aside as a final check: no forecast-based track version has been tested on it. It is used once, at the end.
+
+## Step 52: deeper steering path result: not passed
+- All cases, 2019-2022: 48 h 249.2 to 247.9 km (-10.2 to +7.3), 72 h 422.2 to 425.8 km (-14.3 to +22.4). No clear change, also north of 30N and moving east.
+- 1.8 is kept. Files: results_deep.txt, deep_follow.csv.gz.
+
+## Step 53: wider height map, then jet stream. Rules written before the data was downloaded
+- One download (get_wide.py): forecast 500 hPa height and 200 hPa wind at points 10 degrees apart around the storm's starting position (10 south to 20 north, 30 west to 30 east), at 0, 24, 48 and 72 h.
+- Two separate tests, each against 1.8: "height" (height minus the height at the storm), then "jet" (200 hPa winds).
+- Same pass rule as Step 50: better at both 48 and 72 h on 2019-2022, storm-resampled 95% range excluding zero. A pass still needs a later check.
