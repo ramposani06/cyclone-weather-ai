@@ -634,3 +634,5 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 
 ## Step 82: the all-ocean model is named Version 3.0
 - It passed its written rule on 2024-2025 (Step 81). Experimental: not live, behind NHC. 2.0 and 1.8 are unchanged.
+- Step 80 data arrived: 101,567 points, 3,470 storms, 1980-2015, no missing values.
+- Step 83, written before the results: a first-reading check (no new download) of old storms. 2019-2022, trained on 2016..Y-1 only against 1980..Y-1. It does not replace the Step 80 rule, which needs the second reading. The same run saves the paths for that second reading (1980-2015: three 12-year blocks, each predicted by a model trained on the other two).
