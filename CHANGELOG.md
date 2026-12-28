@@ -620,3 +620,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Frozen: first reading = all oceans (B), second reading = all oceans + ocean inputs (C, best Atlantic result on 2019-2022). Both trained on 2016-2022, nothing retrained afterwards.
 - Passes if it beats Version 2.0 on the same cases at 48 AND 72 h, storm-resampled 95% range excluding zero. NHC is shown beside it.
 - 2024-2025 is not fresh (2.0 was tested on it). 2023 stays unused. Like 2.0 it uses corrected storm records.
+
+## Step 80: add 1980-2015 storms (ERA5). Plan and rules written before any download
+- Data: all oceans, ERA5 winds in the same columns as the forecast data (get_global_old.py); run_age_h = 0 marks it. Then a second reading along predicted paths, as before.
+- Compare: all-ocean model trained on 2016+ only against the same model with 1980-2015 added. Test years 2019-2022 on forecast winds, each trained on earlier years.
+- "Older storms help" for an ocean only if 48 and 72 h errors are lower, storm-resampled 95% range excluding zero. 2023 stays unused.
