@@ -17,8 +17,9 @@ VARS = ["u_component_of_wind", "v_component_of_wind", "geopotential"]
 AHEAD = [0, 12, 24, 36, 48, 60, 72]
 KEEP = [f"{v}{p}" for p in gw.LEVELS for v in "uv"] + ["steer_u", "steer_v", "z500_gh", "z500_dx", "z500_dy"]
 OUT = "global_old_data"; os.makedirs(OUT, exist_ok=True)
-YEARS = list(range(1980, 2016))
-PARTS = [(a, a + 5) for a in range(1980, 2016, 6)]
+FIRST, LAST = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) == 3 else (1980, 2015)   # %run get_global_old.py 2004 2015
+YEARS = list(range(FIRST, LAST + 1))
+PARTS = [(a, a + 5) for a in range(1980, 2016, 6) if a >= FIRST and a + 5 <= LAST]
 
 print("Loading storm records for all oceans (a few minutes)...", flush=True)
 URL = ("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/"
@@ -95,7 +96,7 @@ def one_month(g):
     return pd.concat(parts)
 
 print("Quick check on a few storm times...", flush=True)
-test = one_month(s[s.ISO_TIME.dt.year == 2010].head(12))
+test = one_month(s[s.ISO_TIME.dt.year == YEARS[0]].head(12))
 if test["fc_steer_u_here0"].notna().mean() < 0.9 or not 4800 < test["fc_z500_gh_here0"].mean() < 6100:
     raise SystemExit("The check did not pass. Stop here and send me these lines.")
 print("Check passed. Starting the full download.", flush=True)
