@@ -606,3 +606,12 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Added before any download result: a third variant, all oceans plus basin and hemisphere inputs. Same rules. Atlantic-only is the reference.
 - Step 76: the three variants read winds along their own first path (Atlantic-only path for A, all-ocean path for B and C), from one download. Path for year Y comes from earlier years only; 2016 has none and follows the wind. Data check: 20,103 storm points, six basins, no missing wind values.
 - Step 76, first reading only (not the result), 2019-2022 at 72 h, Atlantic-only vs all-ocean training: Atlantic 383 -> 377 km; other oceans far lower with all-ocean training. get_global_pass2.py passed a dry run on made-up weather.
+- Step 77, written before the results: extra check added after the Step 75 rules: each ocean also trained on its own storms only (B-path winds). It does not replace the Step 75 rule.
+
+## Step 78: all-ocean training, results (2019-2022, each year trained on earlier years)
+- Step 75 rule, all-ocean (B) against Atlantic-only (A), track km at 72 h: East Pacific 350 to 215, West Pacific 583 to 344, North Indian 365 to 251, South Indian 450 to 242, South Pacific 744 to 311. All five pass (48 and 72 h both clear).
+- Atlantic: does NOT pass. 48 h 201 to 192 is clear; 72 h 338 to 335 is not (-18.0 to +12.2). Ocean inputs (C): 328, also not clear (-24.3 to +3.7).
+- Extra check (Step 77), against each ocean's own storms only: WP, NI, SI, SP clearly better with all oceans at 48 and 72 h; East Pacific only at 72 h.
+- Seen, not a planned pass/fail rule: on the same Atlantic cases, these forecast-era models beat Version 2.0 (72 h: 2.0 378, A 338, B 335, C 328). A beats it too, so this is not only the global data; training on 2016+ forecast-era data with a few more storm inputs is a likely reason, not tested.
+- 2.0 is not changed. 2019-2022 has been used many times, so a new version needs a frozen test on 2024-2025 first.
+- Files: global_pass2_A.csv.gz, global_pass2_B.csv.gz, test_global.py, results_global.txt, results_global_cases.csv.gz.
