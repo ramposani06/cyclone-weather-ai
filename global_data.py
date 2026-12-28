@@ -21,26 +21,29 @@ def shifted(x, hours, cols):
     s = T[["SID","ISO_TIME"] + cols].copy(); s["ISO_TIME"] -= pd.Timedelta(hours=hours)
     return x[["SID","ISO_TIME"]].merge(s, on=["SID","ISO_TIME"], how="left")
 
-F = read("global_follow.csv.gz")
-x = F.merge(T[["SID","ISO_TIME","LAT","LON","USA_WIND","USA_PRES","DIST2LAND"]], on=["SID","ISO_TIME"], how="left")
-sign = np.where(x.south == 1, -1.0, 1.0)
-x["true_lat"] = x.LAT; x["LAT"] = sign*x.LAT
-for n in (6, 12):
-    p = shifted(x, -n, ["LAT","LON"])
-    x[f"e{n}"], x[f"n{n}"] = move(sign*p.LAT.values, p.LON.values, x.LAT, x.LON)
-for n in (6, 12, 18, 24):
-    p = shifted(x, -n, ["USA_WIND","USA_PRES"])
-    x[f"wind_change{n}"] = x.USA_WIND - p.USA_WIND.values
-    x[f"pres_change{n}"] = x.USA_PRES - p.USA_PRES.values
-day = x.ISO_TIME.dt.dayofyear + np.where(x.south == 1, 182, 0)          # same season in both hemispheres
-x["sin_day"], x["cos_day"] = np.sin(2*np.pi*day/365), np.cos(2*np.pi*day/365)
-x = x[x.e12.notna()].reset_index(drop=True)
+BASINS = ["NA","EP","WP","NI","SI","SP"]
+def build(F):
+    """Storm-record inputs for each forecast-wind row."""
+    x = F.merge(T[["SID","ISO_TIME","LAT","LON","USA_WIND","USA_PRES","DIST2LAND"]], on=["SID","ISO_TIME"], how="left")
+    sign = np.where(x.south == 1, -1.0, 1.0)
+    x["true_lat"] = x.LAT; x["LAT"] = sign*x.LAT
+    for n in (6, 12):
+        p = shifted(x, -n, ["LAT","LON"])
+        x[f"e{n}"], x[f"n{n}"] = move(sign*p.LAT.values, p.LON.values, x.LAT, x.LON)
+    for n in (6, 12, 18, 24):
+        p = shifted(x, -n, ["USA_WIND","USA_PRES"])
+        x[f"wind_change{n}"] = x.USA_WIND - p.USA_WIND.values
+        x[f"pres_change{n}"] = x.USA_PRES - p.USA_PRES.values
+    day = x.ISO_TIME.dt.dayofyear + np.where(x.south == 1, 182, 0)          # same season in both hemispheres
+    x["sin_day"], x["cos_day"] = np.sin(2*np.pi*day/365), np.cos(2*np.pi*day/365)
+    x = x[x.e12.notna()].reset_index(drop=True)
+    for b in BASINS:
+        x[f"basin_{b}"] = (x.BASIN == b).astype(int)
+    return x
+x = build(read("global_follow.csv.gz"))
 
 STORM = (["LAT","LON","e12","n12","e6","n6","USA_WIND","USA_PRES","DIST2LAND","sin_day","cos_day","run_age_h"]
          + [f"wind_change{n}" for n in (6,12,18,24)] + [f"pres_change{n}" for n in (6,12,18,24)])
-BASINS = ["NA","EP","WP","NI","SI","SP"]
-for b in BASINS:
-    x[f"basin_{b}"] = (x.BASIN == b).astype(int)
 BASIN_COLS = [f"basin_{b}" for b in BASINS] + ["south"]
 
 def lead(c): return int(c.split("follow")[-1]) if "follow" in c else 0

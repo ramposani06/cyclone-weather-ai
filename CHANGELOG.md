@@ -615,3 +615,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Seen, not a planned pass/fail rule: on the same Atlantic cases, these forecast-era models beat Version 2.0 (72 h: 2.0 378, A 338, B 335, C 328). A beats it too, so this is not only the global data; training on 2016+ forecast-era data with a few more storm inputs is a likely reason, not tested.
 - 2.0 is not changed. 2019-2022 has been used many times, so a new version needs a frozen test on 2024-2025 first.
 - Files: global_pass2_A.csv.gz, global_pass2_B.csv.gz, test_global.py, results_global.txt, results_global_cases.csv.gz.
+
+## Step 79: frozen all-ocean model on 2024-2025 Atlantic. Rules written before the run
+- Frozen: first reading = all oceans (B), second reading = all oceans + ocean inputs (C, best Atlantic result on 2019-2022). Both trained on 2016-2022, nothing retrained afterwards.
+- Passes if it beats Version 2.0 on the same cases at 48 AND 72 h, storm-resampled 95% range excluding zero. NHC is shown beside it.
+- 2024-2025 is not fresh (2.0 was tested on it). 2023 stays unused. Like 2.0 it uses corrected storm records.
