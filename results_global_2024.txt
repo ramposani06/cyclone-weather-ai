@@ -1,0 +1,15 @@
+Step 79: frozen all-ocean model, 2024-2025 Atlantic. Track km, lower is better. 95% ranges, storms resampled.
+
+All cases
+  ahead cases storms    1.8    2.0    new | new - 2.0
+   12 h   646     31   45.1   43.3   43.3 |    +0.0 (-1.6 to +1.8)
+   24 h   646     31   97.7   88.9   87.6 |    -1.4 (-6.6 to +3.9)
+   48 h   529     27  224.9  189.2  169.0 |   -20.1 (-35.9 to -2.9)
+   72 h   423     26  380.5  326.8  261.3 |   -65.5 (-114.9 to -9.9)
+
+Same cases as NHC
+  ahead cases storms    NHC    2.0    new | new - NHC
+   12 h   483     29   35.3   37.6   37.7 |    +2.4 (+0.5 to +4.4)
+   24 h   448     27   55.1   73.0   74.5 |   +19.4 (+12.7 to +26.6)
+   48 h   347     24   89.7  138.3  136.3 |   +46.6 (+28.7 to +67.9)
+   72 h   255     21  136.3  225.5  194.3 |   +58.0 (+21.9 to +98.2)

@@ -625,3 +625,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Data: all oceans, ERA5 winds in the same columns as the forecast data (get_global_old.py); run_age_h = 0 marks it. Then a second reading along predicted paths, as before.
 - Compare: all-ocean model trained on 2016+ only against the same model with 1980-2015 added. Test years 2019-2022 on forecast winds, each trained on earlier years.
 - "Older storms help" for an ocean only if 48 and 72 h errors are lower, storm-resampled 95% range excluding zero. 2023 stays unused.
+
+## Step 81: frozen all-ocean model on 2024-2025 Atlantic: PASSED
+- Against Version 2.0, same cases: 12 h 43.3 to 43.3, 24 h 88.9 to 87.6, 48 h 189.2 to 169.0 km (-35.9 to -2.9), 72 h 326.8 to 261.3 km (-114.9 to -9.9). 26 storms at 72 h, so the ranges are wide.
+- NHC is still better at every lead (72 h, same cases: 136 against 194 km). The ECMWF path alone is also still better on common cases (72 h: 170 against 194 km).
+- 2024-2025 was not fresh (2.0 was tested on it). 2023 is still unused. Not live.
+- Files: new_global_pass2.csv.gz, results_global_2024.txt, results_global_2024_cases.csv.
