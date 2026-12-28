@@ -631,3 +631,6 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - NHC is still better at every lead (72 h, same cases: 136 against 194 km). The ECMWF path alone is also still better on common cases (72 h: 170 against 194 km).
 - 2024-2025 was not fresh (2.0 was tested on it). 2023 is still unused. Not live.
 - Files: new_global_pass2.csv.gz, results_global_2024.txt, results_global_2024_cases.csv.
+
+## Step 82: the all-ocean model is named Version 3.0
+- It passed its written rule on 2024-2025 (Step 81). Experimental: not live, behind NHC. 2.0 and 1.8 are unchanged.

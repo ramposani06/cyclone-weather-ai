@@ -4,6 +4,23 @@ Machine-learning forecasts of where North Atlantic cyclones will move, and how s
 
 **This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
 
+## Version 3.0: trained on all oceans (experimental, not for live use)
+
+The newest model learns from 708 cyclones in six ocean areas (2016-2022), then reads the ECMWF forecast winds twice like 2.0. It does not use ERA5 or Version 1.8. The model was frozen and the pass rule written, then it was tested on 2024-2025 Atlantic storms:
+
+| Track error, km (lower is better) | 12 h | 24 h | 48 h | 72 h |
+|---|---|---|---|---|
+| Version 2.0 | 43 | 89 | 189 | 327 |
+| **Version 3.0** | **43** | **88** | **169** | **261** |
+
+- It passed: the gains at 48 and 72 h are clear. There is no clear change at 12 and 24 h.
+- At 72 h there are only 26 storms, so the size of the gain is uncertain (10 to 115 km, 95% range).
+- **NHC is still better.** On the NHC cases at 72 h: NHC 136 km, ECMWF path alone 170 km, Version 3.0 194 km, Version 2.0 226 km.
+- 2024-2025 had been used before, and the model uses corrected storm records that are not available live.
+- 2019-2022, all-ocean against Atlantic-only training, 72 h: West Pacific 583 to 344 km, South Indian 450 to 242, South Pacific 744 to 311, North Indian 365 to 251, East Pacific 350 to 215. No clear change in the Atlantic.
+
+Files: `frozen_global.joblib` (the model), `freeze_global.py`, `test_global_2024.py`, `get_global_pass2_2024.py`, `results_global_2024.txt`.
+
 ## Version 2.0: read the winds a second time (experimental, not for live use)
 
 Version 1.8 predicts a path, the ECMWF forecast winds are read again along it, and a model with both sets of winds predicts again. ECMWF's storm position is not used. The model was frozen, then tested on 2024-2025:

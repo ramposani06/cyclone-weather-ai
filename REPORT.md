@@ -9,7 +9,7 @@ Machine-learning models forecast North Atlantic cyclone movement 12 to 72 hours 
 Does reading forecast winds along a path that follows them improve track forecasts, on storms not used to build the models?
 
 ## Status
-- **Version 2.0 (second reading of the forecast winds) is the newest research model, frozen.** It uses Version 1.8 for its first path; see "Version 2.0" below. The results in the next sections are for Version 1.8.
+- **Version 3.0 (trained on all oceans) is the newest research model, frozen**; see "Version 3.0" below. It passed on 2024-2025 against Version 2.0 (72 h: 327 to 261 km) and is still behind NHC. The results in the next sections are for Version 1.8.
 - Version 1.9 (a different model mix for 48 and 72 h) is experimental. Its result is inconclusive.
 
 ## Data
@@ -132,6 +132,9 @@ Same cases for all three. NHC is better at every hour. Most of the accuracy is E
 | 72 h | 381 km | 327 km |
 
 On the NHC cases at 72 h: NHC 136, ECMWF path alone 170, second reading 226, 1.8 276 km. These years had been used before, and the model is not live.
+
+## Version 3.0: training on all oceans (CHANGELOG, Steps 75-81)
+Storm points from six ocean areas, 2016-2022, with southern hemisphere storms mirrored north-south. Inputs are the storm records and ECMWF forecast winds, read twice. On 2019-2022, each year trained on earlier years, training on all oceans clearly beat Atlantic-only training in the five other ocean areas, but not in the Atlantic at 72 h. The frozen model then passed on 2024-2025 Atlantic storms against Version 2.0: 48 h 189 to 169 km, 72 h 327 to 261 km (26 storms at 72 h). NHC (136 km at 72 h on its cases, against 194) and the ECMWF path alone (170 km) are still better. Why it beats 2.0 is not fully tested: an Atlantic-only model on the newer data also did better than 2.0 on 2019-2022.
 
 ## Future work
 - Test on more independent storms, including 2023.
