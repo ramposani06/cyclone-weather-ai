@@ -643,3 +643,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - An idea goes forward only if both 48 and 72 h errors are lower, storm-resampled 95% range excluding zero. A winner is then checked on 2019-2022 before any use.
 - Step 85 result (2016-2018): correcting the follow-the-wind end point passed (48 h 192.4 -> 188.3, 72 h 296.2 -> 287.8 km); larger trees passed by a little. Other ideas did not.
 - Check on 2019-2022, both together: all oceans 48 h 196.7 -> 190.6, 72 h 312.8 -> 301.7 km; every ocean's 48 and 72 h range excludes zero. First reading only.
+
+## Step 86: balance the oceans in training. Rules written before the run
+- First reading with the Step 85 recipe (correct the wind path, larger trees). Train 1980-2015, test 2016-2018, 48 and 72 h.
+- Variants: ordinary; half balance (rows repeated in proportion to 1/sqrt(ocean share)); full balance (1/share).
+- Keep a variant only if the all-storm errors or the average of the six oceans' errors drop at both hours with 95% range excluding zero, and no ocean gets clearly worse.
+- Step 86 result: not passed. All storms 72 h 286.3 (ordinary), 289.1 (half balance), 290.4 (full): slightly worse. No ocean clearly better. Ordinary training is kept.

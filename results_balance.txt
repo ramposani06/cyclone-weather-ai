@@ -1,0 +1,17 @@
+Step 86: balancing oceans, first reading, tested 2016-2018. Track km. Range: variant minus ordinary, 95%.
+ALL  48 h  6272  ordinary  187.6 | half  188.6 (+0.0 to +2.1) | full  188.8 (+0.1 to +2.4)
+ALL  72 h  5313  ordinary  286.3 | half  289.1 (+1.1 to +4.5) | full  290.4 (+1.9 to +6.4)
+NA   48 h  1274  ordinary  202.5 | half  203.1 (-2.1 to +4.1) | full  201.5 (-3.5 to +1.8)
+NA   72 h  1101  ordinary  326.2 | half  330.1 (-0.5 to +9.2) | full  329.8 (-1.9 to +9.2)
+EP   48 h  1362  ordinary  159.2 | half  161.1 (+0.2 to +3.4) | full  161.3 (-0.1 to +3.9)
+EP   72 h  1137  ordinary  225.0 | half  225.5 (-2.7 to +3.5) | full  227.5 (-0.5 to +5.6)
+WP   48 h  1860  ordinary  210.1 | half  211.4 (-0.4 to +3.0) | full  213.2 (+0.7 to +5.7)
+WP   72 h  1556  ordinary  325.3 | half  330.9 (+1.8 to +9.4) | full  334.3 (+4.0 to +14.1)
+NI   48 h   208  ordinary  135.8 | half  133.3 (-6.1 to +0.9) | full  131.4 (-9.5 to +1.1)
+NI   72 h   155  ordinary  190.6 | half  190.2 (-3.1 to +3.6) | full  191.9 (-5.6 to +9.4)
+SI   48 h   929  ordinary  159.7 | half  161.2 (-1.0 to +4.3) | full  160.6 (-1.5 to +3.5)
+SI   72 h   804  ordinary  226.2 | half  227.7 (-1.0 to +3.9) | full  227.3 (-2.9 to +5.5)
+SP   48 h   639  ordinary  210.2 | half  209.8 (-3.3 to +2.5) | full  211.1 (-2.6 to +3.9)
+SP   72 h   560  ordinary  336.8 | half  337.0 (-5.2 to +4.4) | full  337.0 (-7.9 to +7.1)
+average of the six oceans 48 h: ordinary 179.6, half 180.0, full 179.9
+average of the six oceans 72 h: ordinary 271.7, half 273.6, full 274.6
