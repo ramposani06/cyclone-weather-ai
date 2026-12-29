@@ -669,3 +669,4 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Frozen: path = ordinary first reading; second reading = old+fix (Step 88). Both trained on 1980-2022, all oceans, nothing retrained afterwards.
 - Passes if it beats Version 3.0 on the same cases at 48 AND 72 h, storm-resampled 95% range excluding zero. NHC is shown beside it.
 - 2024-2025 is not fresh (2.0 and 3.0 were tested on it). 2023 stays unused. It uses corrected storm records.
+- Step 89 result: NOT PASSED. Against 3.0: 12 h 43.3 -> 42.9, 24 h 87.6 -> 85.6, 48 h 169.0 -> 164.5 (-12.7 to +4.0), 72 h 261.3 -> 246.5 km (-43.5 to +14.2). Lower at every lead but the ranges include zero (26 storms at 72 h). NHC is still clearly better from 24 h (72 h, same cases: 136.3 against 198.9; 3.0 was 194.3). Version 3.0 stays. 2023 still unused.
