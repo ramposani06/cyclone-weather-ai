@@ -649,3 +649,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Variants: ordinary; half balance (rows repeated in proportion to 1/sqrt(ocean share)); full balance (1/share).
 - Keep a variant only if the all-storm errors or the average of the six oceans' errors drop at both hours with 95% range excluding zero, and no ocean gets clearly worse.
 - Step 86 result: not passed. All storms 72 h 286.3 (ordinary), 289.1 (half balance), 290.4 (full): slightly worse. No ocean clearly better. Ordinary training is kept.
+
+## Step 87: second reading along the older-storm paths (forecast winds only). Rules written before the run
+- Second-reading data for 2016-2022 arrived (global_pass2_all.csv.gz), read along paths from the first reading trained with 1980+ storms.
+- Test 2019-2022, each year trained on 2016..Y-1, all oceans, ocean inputs included. Old-storm second reading is not in this test.
+- base = 3.0 recipe (winds along 3.0-era paths). path = same recipe, winds along the new paths. path+fix = new paths, predict the correction to the second-reading wind end point, larger trees.
+- A variant is better only if 48 and 72 h errors are both lower than base, storm-resampled 95% range excluding zero.
+- Step 87 result: both variants passed on all oceans together. path: 48 h 180.5 -> 176.7, 72 h 291.0 -> 279.0 km. path+fix: 176.4 and 280.1, no clear gain over path alone, so the simpler path variant goes forward. Atlantic 72 h 327.8 -> 315.0; Atlantic 48 h not better (189.6 -> 190.9). 3.0 is unchanged. Files: results_newpath.txt, results_newpath_cases.csv.gz.
