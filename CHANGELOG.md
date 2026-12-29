@@ -656,3 +656,11 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - base = 3.0 recipe (winds along 3.0-era paths). path = same recipe, winds along the new paths. path+fix = new paths, predict the correction to the second-reading wind end point, larger trees.
 - A variant is better only if 48 and 72 h errors are both lower than base, storm-resampled 95% range excluding zero.
 - Step 87 result: both variants passed on all oceans together. path: 48 h 180.5 -> 176.7, 72 h 291.0 -> 279.0 km. path+fix: 176.4 and 280.1, no clear gain over path alone, so the simpler path variant goes forward. Atlantic 72 h 327.8 -> 315.0; Atlantic 48 h not better (189.6 -> 190.9). 3.0 is unchanged. Files: results_newpath.txt, results_newpath_cases.csv.gz.
+
+## Step 88: the Step 80 test with both readings. Rules written before the run
+- 1980-2015 second reading arrived (91,499 rows, complete). Test 2019-2022, all oceans, ocean inputs, each year trained on earlier years.
+- path = Step 87 (2016+ only, already run). old = same recipe with 1980-2015 added. old+fix = old, plus the wind end point correction and larger trees.
+- "Older storms help" (Step 80) for an ocean only if old beats path at 48 and 72 h, storm-resampled 95% range excluding zero.
+- Candidate to freeze: old, if it beats base (3.0 recipe) at 48 and 72 h on all oceans. old+fix replaces it only if it beats old at both hours with range excluding zero. 2023 stays unused.
+- Step 88 result: older storms help on all oceans together: 48 h 176.7 -> 171.5, 72 h 279.0 -> 270.2 km. By ocean (48 and 72 h both): WP, NI, SI yes; NA, EP, SP not clear at one or both hours.
+- old+fix beat old at 48 and 72 h (all oceans 166.2 and 266.5 km; base 180.5 and 291.0), so old+fix is the candidate to freeze. Not yet tested on 2024-2025. Files: results_oldpass2.txt, results_oldpass2_cases.csv.gz.
