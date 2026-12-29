@@ -670,3 +670,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Passes if it beats Version 3.0 on the same cases at 48 AND 72 h, storm-resampled 95% range excluding zero. NHC is shown beside it.
 - 2024-2025 is not fresh (2.0 and 3.0 were tested on it). 2023 stays unused. It uses corrected storm records.
 - Step 89 result: NOT PASSED. Against 3.0: 12 h 43.3 -> 42.9, 24 h 87.6 -> 85.6, 48 h 169.0 -> 164.5 (-12.7 to +4.0), 72 h 261.3 -> 246.5 km (-43.5 to +14.2). Lower at every lead but the ranges include zero (26 storms at 72 h). NHC is still clearly better from 24 h (72 h, same cases: 136.3 against 198.9; 3.0 was 194.3). Version 3.0 stays. 2023 still unused.
+
+## Step 90: both frozen models on 2024-2025 storms in the other five oceans. Rules written before any download
+- Storms: EP, WP, NI, SI, SP, 2024-2025 (forecasts exist from April 2024). Neither model was trained or tested on them. Nothing is retrained.
+- Forecast source: ECMWF IFS ENS control (dynamical.org) averaged to 1.5 degrees, the same source as the Atlantic 2024-2025 tests. Training used HRES.
+- Compare: 1980-2022 model (Step 89) against Version 3.0, same cases, five oceans pooled.
+- Passes if errors are lower at 48 AND 72 h, storm-resampled 95% range excluding zero. Each ocean is also shown.
+- It becomes a new version only if it passes (its Atlantic 2024-2025 errors were not higher than 3.0). 2023 stays unused; late-2023 records are used only as a storm's past movement.
