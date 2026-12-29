@@ -664,3 +664,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Candidate to freeze: old, if it beats base (3.0 recipe) at 48 and 72 h on all oceans. old+fix replaces it only if it beats old at both hours with range excluding zero. 2023 stays unused.
 - Step 88 result: older storms help on all oceans together: 48 h 176.7 -> 171.5, 72 h 279.0 -> 270.2 km. By ocean (48 and 72 h both): WP, NI, SI yes; NA, EP, SP not clear at one or both hours.
 - old+fix beat old at 48 and 72 h (all oceans 166.2 and 266.5 km; base 180.5 and 291.0), so old+fix is the candidate to freeze. Not yet tested on 2024-2025. Files: results_oldpass2.txt, results_oldpass2_cases.csv.gz.
+
+## Step 89: frozen old-storm model on 2024-2025 Atlantic. Rules written before the run
+- Frozen: path = ordinary first reading; second reading = old+fix (Step 88). Both trained on 1980-2022, all oceans, nothing retrained afterwards.
+- Passes if it beats Version 3.0 on the same cases at 48 AND 72 h, storm-resampled 95% range excluding zero. NHC is shown beside it.
+- 2024-2025 is not fresh (2.0 and 3.0 were tested on it). 2023 stays unused. It uses corrected storm records.
