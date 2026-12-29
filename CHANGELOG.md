@@ -636,3 +636,10 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - It passed its written rule on 2024-2025 (Step 81). Experimental: not live, behind NHC. 2.0 and 1.8 are unchanged.
 - Step 80 data arrived: 101,567 points, 3,470 storms, 1980-2015, no missing values.
 - Step 83, written before the results: a first-reading check (no new download) of old storms. 2019-2022, trained on 2016..Y-1 only against 1980..Y-1. It does not replace the Step 80 rule, which needs the second reading. The same run saves the paths for that second reading (1980-2015: three 12-year blocks, each predicted by a model trained on the other two).
+
+## Step 85: model ideas, first reading only. Rules written before the run
+- Train 1980-2015, test 2016-2018 (forecast winds), 48 and 72 h. Base is the present recipe.
+- Ideas: other blend weights; predict the correction to the follow-the-wind end point; longer movement history; motion minus wind; absolute-error trees; larger trees.
+- An idea goes forward only if both 48 and 72 h errors are lower, storm-resampled 95% range excluding zero. A winner is then checked on 2019-2022 before any use.
+- Step 85 result (2016-2018): correcting the follow-the-wind end point passed (48 h 192.4 -> 188.3, 72 h 296.2 -> 287.8 km); larger trees passed by a little. Other ideas did not.
+- Check on 2019-2022, both together: all oceans 48 h 196.7 -> 190.6, 72 h 312.8 -> 301.7 km; every ocean's 48 and 72 h range excludes zero. First reading only.
