@@ -701,3 +701,6 @@ Result (results_sides.txt): PASSED. base to sides, all oceans: 12 h 50.2 to 47.6
 - Test 2019-2022, each year trained on 2016..Y-1, all oceans, 48 and 72 h. base = Step 92 "sides" recipe. 2024-2025, 2023 and frozen models are not touched.
 - Variants: fix = predict the correction to the wind end point (63 leaves); extra = 75% base + 25% Extra Trees; bignet = base with a larger neural net (128, 64); half = average of base and fix.
 - A variant goes forward only if 48 AND 72 h errors are lower than base, storm-resampled 95% range excluding zero. With four variants, a small single win may be luck.
+
+Result (results_mixes.txt): only "half" passed. base to half: 48 h 159.5 to 157.0 (-3.4 to -1.6), 72 h 257.4 to 253.7 (-5.1 to -2.4). Extra Trees was worse; fix and bignet were not clear.
+- Added now, before the Step 93 files arrive: Step 93 will also show "half" (average of the plain and old+fix second readings, both with side winds), judged by the same pass rule against the Step 93 base.
