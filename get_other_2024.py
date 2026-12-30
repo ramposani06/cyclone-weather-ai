@@ -2,6 +2,7 @@
   !pip install -q "dynamical-catalog>=1.0.0" "zarr>=3.2" "icechunk>=2.0" "gribberish>=1.7"
   !wget -q -O get_other_2024.py https://raw.githubusercontent.com/ramposani06/cyclone-weather-ai/main/get_other_2024.py
   !python -u get_other_2024.py 1      first reading  -> other_storms.csv.gz, other_follow.csv.gz
+  !python -u get_other_2024.py 1 back the same, newest month first (a second computer)
   !python -u get_other_2024.py 2      second reading -> other_pass2_30.csv.gz, other_pass2_next.csv.gz (later)
 Safe to stop and run again: finished months are skipped."""
 import os, sys, time, types, urllib.request, warnings
@@ -173,7 +174,8 @@ if STEP == "2":
 print(f"{len(s)} storm points, {s.SID.nunique()} storms, {s.init.nunique()} forecast runs", flush=True)
 
 months = sorted(s.ISO_TIME.dt.strftime("%Y-%m").unique())
-plan = {mo: list(s[s.ISO_TIME.dt.strftime("%Y-%m") == mo].groupby("init")) for mo in months
+order = months[::-1] if "back" in sys.argv[2:] else months      # back: newest month first, to share the work
+plan = {mo: list(s[s.ISO_TIME.dt.strftime("%Y-%m") == mo].groupby("init")) for mo in order
         if not os.path.exists(f"{OUT}/step{STEP}_{mo}.csv.gz")}
 total, done, failed, T0 = sum(map(len, plan.values())), 0, 0, time.time()
 for mo, groups in plan.items():
