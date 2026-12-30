@@ -683,3 +683,8 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - base = old+fix recipe. weight = forecast-wind years (2016-2018) counted 3 times. hint = the first reading's predicted movement added as inputs. gap = difference between the first and second readings' wind end points added as inputs.
 - An idea goes forward only if 48 and 72 h errors are both lower, storm-resampled 95% range excluding zero. A winner would be for a later model; Step 90 is unchanged.
 - Step 91 result: none passed. 48 h base 167.5, weight 167.1, hint 166.6, gap 166.2; 72 h base 269.5, weight 267.5, hint 271.1, gap 268.5 km. weight was clear only at 72 h; hint and gap only at 48 h. No change.
+
+## Step 92: side winds, small trial. Rules written before any download
+- Winds (500/700/850 mean and 200 hPa) and 500 hPa height averaged north, south, east and west of the path (300-900 km), at the start and every 12 h along the same paths as global_pass2_all. Forecast years 2016-2022 only.
+- Test 2019-2022, each year trained on 2016..Y-1, all oceans. base = Step 87 "path" recipe. sides = base plus the side values and north-south, east-west differences.
+- Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. Only then are 1980-2015 side winds downloaded. Step 90 and frozen models are unchanged; 2023 unused.
