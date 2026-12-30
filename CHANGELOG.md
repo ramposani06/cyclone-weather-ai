@@ -696,3 +696,8 @@ Result (results_sides.txt): PASSED. base to sides, all oceans: 12 h 50.2 to 47.6
 ## Step 93: side winds for 1980-2015 (download: get_sides_old.py, ERA5 along path_old). Rule written before the download
 - Test 2019-2022, each year trained on 1980..Y-1, all oceans. base = Step 88 "old+fix" recipe. sides = the same plus side values and north-south, east-west differences.
 - Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. 2023 unused; frozen models unchanged.
+
+## Step 94: other model mixes with side winds, existing data only. Rules written before the run
+- Test 2019-2022, each year trained on 2016..Y-1, all oceans, 48 and 72 h. base = Step 92 "sides" recipe. 2024-2025, 2023 and frozen models are not touched.
+- Variants: fix = predict the correction to the wind end point (63 leaves); extra = 75% base + 25% Extra Trees; bignet = base with a larger neural net (128, 64); half = average of base and fix.
+- A variant goes forward only if 48 AND 72 h errors are lower than base, storm-resampled 95% range excluding zero. With four variants, a small single win may be luck.
