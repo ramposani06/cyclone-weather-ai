@@ -688,3 +688,5 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Winds (500/700/850 mean and 200 hPa) and 500 hPa height averaged north, south, east and west of the path (300-900 km), at the start and every 12 h along the same paths as global_pass2_all. Forecast years 2016-2022 only.
 - Test 2019-2022, each year trained on 2016..Y-1, all oceans. base = Step 87 "path" recipe. sides = base plus the side values and north-south, east-west differences.
 - Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. Only then are 1980-2015 side winds downloaded. Step 90 and frozen models are unchanged; 2023 unused.
+
+Result (results_sides.txt): PASSED. base to sides, all oceans: 12 h 50.2 to 47.6, 24 h 92.3 to 84.8, 48 h 176.7 to 159.5 (-19.6 to -14.9), 72 h 279.0 to 257.4 (-26.2 to -17.1). Every ocean better at every lead time. Next: download 1980-2015 side winds.
