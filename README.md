@@ -4,9 +4,29 @@ Machine-learning forecasts of where North Atlantic cyclones will move, and how s
 
 **This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
 
+## Version 3.1: older storms added (experimental, not for live use)
+
+Same all-ocean idea as 3.0, but trained on 1980-2022: ERA5 past winds for 1980-2015 and ECMWF forecast winds for 2016-2022. The second wind reading predicts a correction to the wind-following position. The model was frozen and the pass rule written before each test.
+
+Track error on 2024-2025, km (lower is better):
+
+| Storms | Version | 12 h | 24 h | 48 h | 72 h |
+|---|---|---|---|---|---|
+| Other five oceans | 3.0 | 50.0 | 90.4 | 169.0 | 270.3 |
+| Other five oceans | **3.1** | **48.9** | **87.2** | **158.7** | **248.8** |
+| Atlantic | 3.0 | 43.3 | 87.6 | 169.0 | 261.3 |
+| Atlantic | **3.1** | **42.9** | **85.6** | **164.5** | **246.5** |
+
+- **Other five oceans: passed.** Neither model had trained on these storms, and the gains at 48 and 72 h are clear. North Indian is about unchanged.
+- **Atlantic: not a clear gain.** The errors are lower, but the 95% ranges include zero, so it did not pass on the Atlantic alone.
+- **NHC is still better.** On the Atlantic NHC cases at 72 h: NHC 136 km, Version 3.0 194 km, Version 3.1 199 km.
+- It uses corrected storm records that are not available live.
+
+Files: `frozen_next_first.joblib`, `frozen_next_second.joblib` (the model), `freeze_next.py`, `test_next_2024.py`, `test_other.py`, `results_next_2024.txt`, `results_other.txt`.
+
 ## Version 3.0: trained on all oceans (experimental, not for live use)
 
-The newest model learns from 708 cyclones in six ocean areas (2016-2022), then reads the ECMWF forecast winds twice like 2.0. It does not use ERA5 or Version 1.8. The model was frozen and the pass rule written, then it was tested on 2024-2025 Atlantic storms:
+This model learns from 708 cyclones in six ocean areas (2016-2022), then reads the ECMWF forecast winds twice like 2.0. It does not use ERA5 or Version 1.8. The model was frozen and the pass rule written, then it was tested on 2024-2025 Atlantic storms:
 
 | Track error, km (lower is better) | 12 h | 24 h | 48 h | 72 h |
 |---|---|---|---|---|
