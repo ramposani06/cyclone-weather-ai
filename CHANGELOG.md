@@ -677,3 +677,9 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Compare: 1980-2022 model (Step 89) against Version 3.0, same cases, five oceans pooled.
 - Passes if errors are lower at 48 AND 72 h, storm-resampled 95% range excluding zero. Each ocean is also shown.
 - It becomes a new version only if it passes (its Atlantic 2024-2025 errors were not higher than 3.0). 2023 stays unused; late-2023 records are used only as a storm's past movement.
+
+## Step 91: three ideas on the old-storm model. Rules written before the run
+- Development data only: train 1980-2018, test 2019-2022, 48 and 72 h, all oceans. 2024-2025 and the frozen models are not touched.
+- base = old+fix recipe. weight = forecast-wind years (2016-2018) counted 3 times. hint = the first reading's predicted movement added as inputs. gap = difference between the first and second readings' wind end points added as inputs.
+- An idea goes forward only if 48 and 72 h errors are both lower, storm-resampled 95% range excluding zero. A winner would be for a later model; Step 90 is unchanged.
+- Step 91 result: none passed. 48 h base 167.5, weight 167.1, hint 166.6, gap 166.2; 72 h base 269.5, weight 267.5, hint 271.1, gap 268.5 km. weight was clear only at 72 h; hint and gap only at 48 h. No change.

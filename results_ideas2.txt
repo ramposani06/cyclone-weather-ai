@@ -1,0 +1,3 @@
+Step 91: train 1980-2018, test 2019-2022, track km, lower is better. Range: idea minus base, 95%, storms resampled.
+ 48 h  8257  base  167.5 | weight  167.1 (-1.1 to +0.2) | hint  166.6 (-1.5 to -0.4) | gap  166.2 (-2.0 to -0.6)
+ 72 h  6895  base  269.5 | weight  267.5 (-3.8 to -0.1) | hint  271.1 (-0.0 to +3.3) | gap  268.5 (-2.1 to +0.3)
