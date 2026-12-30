@@ -690,3 +690,7 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. Only then are 1980-2015 side winds downloaded. Step 90 and frozen models are unchanged; 2023 unused.
 
 Result (results_sides.txt): PASSED. base to sides, all oceans: 12 h 50.2 to 47.6, 24 h 92.3 to 84.8, 48 h 176.7 to 159.5 (-19.6 to -14.9), 72 h 279.0 to 257.4 (-26.2 to -17.1). Every ocean better at every lead time. Next: download 1980-2015 side winds.
+
+## Step 93: side winds for 1980-2015 (download: get_sides_old.py, ERA5 along path_old). Rule written before the download
+- Test 2019-2022, each year trained on 1980..Y-1, all oceans. base = Step 88 "old+fix" recipe. sides = the same plus side values and north-south, east-west differences.
+- Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. 2023 unused; frozen models unchanged.
