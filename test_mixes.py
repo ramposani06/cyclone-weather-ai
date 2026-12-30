@@ -8,7 +8,7 @@ exec(open("test_sides.py").read().split("T0, out, done")[0])       # same side-w
 T0, out, done = time.time(), [], 0
 for h in (72, 48):
     n, cn, sn = S2.add(h, N)
-    m = n[sn].merge(D.drop(columns="BASIN"), on=["SID","ISO_TIME"], how="left", validate="1:1").reset_index(drop=True)
+    m = n[sn].merge(D.drop(columns="BASIN"), on=["SID","ISO_TIME"], how="left", validate="1:1", suffixes=("", "_sd")).reset_index(drop=True)
     m, extra = add_sides(m, h)
     cols = cn + G.BASIN_COLS + extra
     for year in (2019, 2020, 2021, 2022):
