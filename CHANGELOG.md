@@ -677,6 +677,7 @@ Experiment only; no released model changed. 1.8 factors, each test year trained 
 - Compare: 1980-2022 model (Step 89) against Version 3.0, same cases, five oceans pooled.
 - Passes if errors are lower at 48 AND 72 h, storm-resampled 95% range excluding zero. Each ocean is also shown.
 - It becomes a new version only if it passes (its Atlantic 2024-2025 errors were not higher than 3.0). 2023 stays unused; late-2023 records are used only as a storm's past movement.
+- Result (results_other.txt): PASSED. 3.0 to 1980-2022 model, five oceans, 2024-2025: 12 h 50.0 to 48.9, 24 h 90.4 to 87.2, 48 h 169.0 to 158.7 (-13.8 to -6.8), 72 h 270.3 to 248.8 (-31.6 to -12.8). NI is about unchanged; SP ranges include zero (few storms). Its Atlantic 2024-2025 errors (Step 89) were also not higher than 3.0, though that difference was not clear.
 
 ## Step 91: three ideas on the old-storm model. Rules written before the run
 - Development data only: train 1980-2018, test 2019-2022, 48 and 72 h, all oceans. 2024-2025 and the frozen models are not touched.
