@@ -716,3 +716,8 @@ Result (results_mixes.txt): only "half" passed. base to half: 48 h 159.5 to 157.
 
 ### Step 95 result: PASSED (run once, 2026-12-31)
 All oceans, 3.1 -> sides: 12 h 48.4 -> 45.9, 24 h 87.0 -> 80.1, 48 h 159.6 -> 143.3 (-20.4 to -12.3), 72 h 248.5 -> 228.4 (-27.1 to -13.4). The 48 and 72 h ranges exclude zero. Atlantic: 48 h 164.5 -> 146.0, 72 h 246.5 -> 225.7, still well behind NHC on the same cases. Version 3.1's numbers match the earlier tests. (The Atlantic 12 h row has 708 cases, a few more than Step 89.) Full table: results_sides_2024.txt. 2023 stays unused. Named **Version 3.2** (2026-12-31).
+
+## Step 96: side winds on top of ECMWF's own found storm (idea 2). Rules written before the run
+- Atlantic only, existing data: storm_centers.csv.gz (Step 57) and global_sides.csv.gz (Step 92). Test 2019-2022, each year trained on earlier years only.
+- base = Step 58 design B (learn the correction to the found ECMWF path; 1.8 where the storm is lost). sides = the same plus side values and north-south, east-west differences.
+- Passes if sides is lower than base at 48 AND 72 h, storm-resampled 95% range excluding zero. The found path alone is shown beside both, on the cases where the storm was found. 2023 unused, 2024-2025 not touched.
