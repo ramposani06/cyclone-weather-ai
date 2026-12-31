@@ -713,3 +713,6 @@ Result (results_mixes.txt): only "half" passed. base to half: 48 h 159.5 to 157.
 - Model: Version 3.1's first reading (unchanged) and its second reading retrained with side winds ("sides", old+fix), on 1980-2022 only. "sides" is chosen over "half" now, before any 2024-2025 side wind exists (better at 12-48 h, simpler).
 - Compare with Version 3.1 on the same 2024-2025 cases, all six oceans pooled. Passes if errors are lower at 48 AND 72 h, storm-resampled 95% range excluding zero. Atlantic and the other five oceans are also shown.
 - 2024-2025 has been used before. 2023 stays unused. Source of 2024-2025 forecasts: ECMWF IFS ENS control (dynamical.org), as before.
+
+### Step 95 result: PASSED (run once, 2026-12-31)
+All oceans, 3.1 -> sides: 12 h 48.4 -> 45.9, 24 h 87.0 -> 80.1, 48 h 159.6 -> 143.3 (-20.4 to -12.3), 72 h 248.5 -> 228.4 (-27.1 to -13.4). The 48 and 72 h ranges exclude zero. Atlantic: 48 h 164.5 -> 146.0, 72 h 246.5 -> 225.7, still well behind NHC on the same cases. Version 3.1's numbers match the earlier tests. (The Atlantic 12 h row has 708 cases, a few more than Step 89.) Full table: results_sides_2024.txt. 2023 stays unused.
