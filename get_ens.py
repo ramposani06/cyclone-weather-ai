@@ -3,7 +3,7 @@
   !wget -q -O get_ens.py https://raw.githubusercontent.com/ramposani06/cyclone-weather-ai/main/get_ens.py
   !python -u get_ens.py
 Makes ens_2018.csv.gz ... ens_2022.csv.gz, one after each year. Stops by itself after 11 hours and keeps the finished years."""
-import os, sys, time, warnings
+import os, sys, time, resource, warnings
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, xarray as xr
 warnings.filterwarnings("ignore")
@@ -97,7 +97,15 @@ def one_run(item):
             err = e; time.sleep(5*(attempt+1))
     print("  failed:", init, str(err)[:200], flush=True); return None
 
+def free_gb():
+    try:
+        return int(next(l for l in open("/proc/meminfo") if l.startswith("MemAvailable")).split()[1])/1e6
+    except (OSError, StopIteration):
+        return 16.0
+peak_gb = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6
+print("How the archive is stored:", ds["u_component_of_wind"].encoding.get("chunks"), ds["u_component_of_wind"].dims, flush=True)
 print("Quick check on 3 runs...", flush=True)
+free, before = free_gb(), peak_gb()
 some = list(s.groupby("init"))
 some = [some[0], some[len(some)//2], some[-1]]
 t0 = time.time()
@@ -115,19 +123,22 @@ print(f"{len(c)} points, {int(c.members.iloc[0])} members: 24 h ensemble mean is
 if not (gap < 200 and spread > 1):
     raise SystemExit("The check did not pass. Stop here and send me these lines.")
 runs = s.init.nunique()
-print(f"Check passed. One run takes {secs:.0f} s on its own; {runs} runs, 6 at a time: at most about {runs*secs/6/3600:.1f} hours.", flush=True)
+need = max(peak_gb() - before, 1.0)                       # memory one run needed
+WORKERS = int(np.clip(free*0.6/need, 1, 4))              # read only as many at once as fit
+print(f"Memory: {free:.0f} GB free, one run used {need:.1f} GB, so {WORKERS} at a time.", flush=True)
+print(f"Check passed. One run takes {secs:.0f} s on its own; {runs} runs: at most about {runs*secs/WORKERS/3600:.1f} hours.", flush=True)
 
 T0, done, total, failed = time.time(), 0, runs, []
 for year in YEARS:
     items = list(s[s.ISO_TIME.dt.year == year].groupby("init"))
-    if not items: continue
+    if not items or os.path.exists(f"ens_{year}.csv.gz"): continue
     got = []
-    with ThreadPoolExecutor(6) as pool:
-        for a in range(0, len(items), 30):
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for a in range(0, len(items), 4*WORKERS):
             if time.time() - START > 11*3600:
                 print(f"11 hours used. Stopping before {year} is finished; finished years are saved. Send me those files.", flush=True)
                 sys.exit(0)
-            part = list(pool.map(one_run, items[a:a+30]))
+            part = list(pool.map(one_run, items[a:a+4*WORKERS]))
             got += [r for p in part if p for r in p]
             failed += [items[a+i][0] for i, p in enumerate(part) if p is None]
             done += len(part)
