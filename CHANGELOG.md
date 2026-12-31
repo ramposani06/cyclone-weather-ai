@@ -708,3 +708,8 @@ Result (results_mixes.txt): only "half" passed. base to half: 48 h 159.5 to 157.
 ## Step 93 result (results_sidesold.txt)
 - PASSED, both "sides" and "half". 2019-2022, all oceans: 48 h base 166.2, sides 150.1 (-18.5 to -13.7), half 151.4; 72 h base 266.5, sides 242.0 (-29.0 to -20.2), half 240.5 (-30.4 to -21.9).
 - "half" is not clearly different from "sides" here: it is a little better at 72 h and a little worse at 12-48 h.
+
+## Step 95: frozen side-wind model on 2024-2025. Rules written before freezing and before any download
+- Model: Version 3.1's first reading (unchanged) and its second reading retrained with side winds ("sides", old+fix), on 1980-2022 only. "sides" is chosen over "half" now, before any 2024-2025 side wind exists (better at 12-48 h, simpler).
+- Compare with Version 3.1 on the same 2024-2025 cases, all six oceans pooled. Passes if errors are lower at 48 AND 72 h, storm-resampled 95% range excluding zero. Atlantic and the other five oceans are also shown.
+- 2024-2025 has been used before. 2023 stays unused. Source of 2024-2025 forecasts: ECMWF IFS ENS control (dynamical.org), as before.
