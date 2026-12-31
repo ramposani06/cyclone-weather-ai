@@ -1,0 +1,9 @@
+Step 96: side winds on top of the found ECMWF path. Atlantic 2019-2022, track km, lower is better. 95% ranges, storms resampled.
+
+  ahead cases storms   base  sides | sides - base           | found cases: path alone, sides | sides - path
+   12 h  1837     84   45.9   46.1 |   +0.2 (-0.6 to +1.0)  |   56.0   45.6 |  -10.4 (-13.2 to -7.8)
+   24 h  1837     84   80.4   80.6 |   +0.3 (-1.5 to +2.0)  |   81.9   77.6 |   -4.3 (-7.6 to -1.0)
+   48 h  1513     75  150.3  150.0 |   -0.2 (-3.9 to +3.4)  |  139.0  139.0 |   -0.1 (-7.9 to +7.8)
+   72 h  1223     67  248.3  248.4 |   +0.1 (-8.5 to +8.2)  |  213.3  224.1 |  +10.9 (-2.1 to +23.3)
+
+Rule (48 and 72 h): NOT passed
