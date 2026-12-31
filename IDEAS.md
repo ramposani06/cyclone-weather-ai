@@ -4,10 +4,10 @@ Rules: write the pass rule in CHANGELOG.md before the run. Test on the same stor
 
 | # | Idea | Why | Status |
 |---|---|---|---|
-| 1 | Side winds (north, south, east, west of the path) | The model sees only an average around the storm | Downloading (Step 92) |
+| 1 | Side winds (north, south, east, west of the path) | The model sees only an average around the storm | PASSED on 2016-2022 and 1980-2022 data (Steps 92-93). Next: 2024-2025 check |
 | 2 | Use ECMWF's own storm track as an input | Its track was more accurate than ours; a mix (1.9) helped on 2021-2022 | Not tried with the new model; check which storms and years have tracks |
 | 3 | Forecast ensemble (average and spread of many forecasts) | New information | Check which years the archive covers |
-| 4 | Different sampling distances | Only if idea 1 helps | Waiting on 1 |
+| 4 | Different sampling distances | Only if idea 1 helps | Can be tried now |
 | 5 | Third wind reading along the newest path | The second reading helped; a smaller gain is expected | Not tried |
 
 ## Already tried without a clear gain (do not repeat without a new reason)

@@ -704,3 +704,7 @@ Result (results_sides.txt): PASSED. base to sides, all oceans: 12 h 50.2 to 47.6
 
 Result (results_mixes.txt): only "half" passed. base to half: 48 h 159.5 to 157.0 (-3.4 to -1.6), 72 h 257.4 to 253.7 (-5.1 to -2.4). Extra Trees was worse; fix and bignet were not clear.
 - Added now, before the Step 93 files arrive: Step 93 will also show "half" (average of the plain and old+fix second readings, both with side winds), judged by the same pass rule against the Step 93 base.
+
+## Step 93 result (results_sidesold.txt)
+- PASSED, both "sides" and "half". 2019-2022, all oceans: 48 h base 166.2, sides 150.1 (-18.5 to -13.7), half 151.4; 72 h base 266.5, sides 242.0 (-29.0 to -20.2), half 240.5 (-30.4 to -21.9).
+- "half" is not clearly different from "sides" here: it is a little better at 72 h and a little worse at 12-48 h.
