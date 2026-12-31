@@ -724,3 +724,8 @@ All oceans, 3.1 -> sides: 12 h 48.4 -> 45.9, 24 h 87.0 -> 80.1, 48 h 159.6 -> 14
 
 Result (results_center_sides.txt): NOT passed. base -> sides, Atlantic 2019-2022: 12 h 45.9 -> 46.1, 24 h 80.4 -> 80.6, 48 h 150.3 -> 150.0 (-3.9 to +3.4), 72 h 248.3 -> 248.4 (-8.5 to +8.2). Side winds add nothing once ECMWF's found storm path is known. At 72 h the found path alone (213.3 km, found cases) is as good or better than our correction of it (224.1). Run here with the repo's storm list in place of the NOAA download; base matches the earlier Step 58 numbers.
 
+
+## Step 97: ECMWF ensemble (idea 3). Plan and rules written before any download
+- get_ens.py: for every 2018-2022 storm point, follow the wind (same recipe as before: 500/700/850 hPa, 500 km disc, 12 h steps) in each of the 50 ensemble members (WeatherBench 2 IFS ENS, 1.5 degrees, same run time as global_follow). Saved: mean and spread of the 50 end points.
+- Test 2019-2022, each year trained on 2018..Y-1, all oceans. base = Step 92 "sides" recipe on the same training rows. ens = base plus the ensemble mean movement and spread.
+- Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. Also shown (no rule): the ensemble-mean path alone, and whether a larger spread goes with a larger error. 2023 and 2024-2025 are not touched.
