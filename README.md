@@ -4,6 +4,26 @@ Machine-learning forecasts of where North Atlantic cyclones will move, and how s
 
 **This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
 
+## Version 3.2: side winds (experimental, not for live use)
+
+Version 3.1 plus forecast winds and 500 hPa height averaged on each side of the storm's likely path (north, south, east and west, 300-900 km away). The first wind reading is 3.1's; only the second was retrained, on 1980-2022. The model was frozen and the pass rule written before the 2024-2025 side winds were downloaded.
+
+Track error on 2024-2025, km (lower is better):
+
+| Storms | Version | 12 h | 24 h | 48 h | 72 h |
+|---|---|---|---|---|---|
+| All oceans | 3.1 | 48.4 | 87.0 | 159.6 | 248.5 |
+| All oceans | **3.2** | **45.9** | **80.1** | **143.3** | **228.4** |
+| Atlantic | 3.1 | 45.5 | 85.6 | 164.5 | 246.5 |
+| Atlantic | **3.2** | **42.7** | **79.0** | **146.0** | **225.7** |
+
+- **Passed:** the gains at 48 h (12 to 20 km) and 72 h (13 to 27 km), all oceans, are clear (95% ranges).
+- Lower on average in every ocean. The South Pacific has too few storms to be sure at 48 and 72 h.
+- **NHC is still better.** On the Atlantic NHC cases at 72 h: NHC 136 km, Version 3.1 199 km, Version 3.2 185 km. At 12 h they are about even (35 and 37 km).
+- 2024-2025 had been used before, and the model uses corrected storm records that are not available live.
+
+Files: `frozen_next_first.joblib`, `frozen_sides_second.joblib` (the model), `freeze_sides.py`, `get_sides_2024.py`, `test_sides_2024.py`, `results_sides_2024.txt`.
+
 ## Version 3.1: older storms added (experimental, not for live use)
 
 Same all-ocean idea as 3.0, but trained on 1980-2022: ERA5 past winds for 1980-2015 and ECMWF forecast winds for 2016-2022. The second wind reading predicts a correction to the wind-following position. The model was frozen and the pass rule written before each test.

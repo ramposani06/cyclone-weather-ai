@@ -9,7 +9,7 @@ Machine-learning models forecast North Atlantic cyclone movement 12 to 72 hours 
 Does reading forecast winds along a path that follows them improve track forecasts, on storms not used to build the models?
 
 ## Status
-- **Version 3.1 (1980-2022, all oceans) is the newest research model, frozen**; see the README. Against 3.0 on 2024-2025 it passed on the other five oceans (72 h: 270 to 249 km). On the Atlantic it was lower (261 to 247 km) but not clearly. NHC is still better.
+- **Version 3.2 (3.1 plus side winds, all oceans) is the newest research model, frozen**; see the README. Against 3.1 on 2024-2025 it passed (all oceans, 72 h: 249 to 228 km). NHC is still better.
 - **Version 3.0 (trained on all oceans) is frozen**; see "Version 3.0" below. It passed on 2024-2025 against Version 2.0 (72 h: 327 to 261 km) and is still behind NHC. The results in the next sections are for Version 1.8.
 - Version 1.9 (a different model mix for 48 and 72 h) is experimental. Its result is inconclusive.
 
