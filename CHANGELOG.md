@@ -732,3 +732,10 @@ Result (results_center_sides.txt): NOT passed. base -> sides, Atlantic 2019-2022
 
 ### Step 97 result: PASSED, but the gain is small (results_ens.txt)
 All oceans 2019-2022, base -> ens: 12 h 48.9 -> 48.9, 24 h 88.2 -> 88.1, 48 h 167.8 -> 166.6 (-2.1 to -0.3), 72 h 271.5 -> 268.4 (-5.2 to -1.1). That is about 1% at 48-72 h. The East Pacific is the only ocean where both ranges exclude zero; the Atlantic does not change clearly. Following the wind with the ensemble mean alone is much worse (72 h 535.9 km). Member spread did not tell which forecasts would have large errors (rank correlation -0.06 to 0.03). No new version: 3.2 stays. 2023 and 2024-2025 not used.
+
+## Step 98: other ways to use the ensemble. Rules written before the run
+- Same test as Step 97, 48 and 72 h only. Variants: diff = ens plus (ensemble mean movement minus the single control path); all = diff plus ensemble median and covariance; trees = half the ens model, half Extra Trees; trees_base = the same without ensemble inputs (to see how much is the trees alone).
+- A variant counts if it beats "ens" at 48 AND 72 h, storm-resampled 95% range excluding zero. Several tries on the same years, so a winner is only an idea to check later, not a new version.
+
+### Step 98 result: none passed (results_ens2.txt)
+48 / 72 h: ens 166.6 / 268.4; diff 166.5 / 269.0; all 166.5 / 268.6; trees 174.3 / 276.9; trees without ensemble 175.1 / 278.7. More ensemble columns add nothing, and mixing in Extra Trees is clearly worse than the current model recipe. Version 3.2 stays.

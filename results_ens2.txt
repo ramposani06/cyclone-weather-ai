@@ -1,0 +1,12 @@
+Step 98: other ways to use the ensemble, 2019-2022, all oceans, track km, lower is better. Ranges: 95%, storms resampled.
+48 h (8257 cases): base 167.8 | ens 166.6
+   diff         166.5  minus ens  -0.1 (-0.9 to +0.7)
+   all          166.5  minus ens  -0.1 (-1.0 to +0.9)
+   trees        174.3  minus ens  +7.7 (+5.8 to +9.7)
+   trees_base   175.1  minus ens  +8.4 (+6.5 to +10.4)
+72 h (6895 cases): base 271.5 | ens 268.4
+   diff         269.0  minus ens  +0.6 (-1.2 to +2.5)
+   all          268.6  minus ens  +0.3 (-1.4 to +2.0)
+   trees        276.9  minus ens  +8.5 (+5.0 to +12.0)
+   trees_base   278.7  minus ens +10.4 (+6.7 to +14.0)
+Passed: none
