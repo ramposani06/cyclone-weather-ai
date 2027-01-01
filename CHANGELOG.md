@@ -757,3 +757,6 @@ Frozen 3.2, all oceans, 2024-2025 (error_parts.py, results_error_parts.txt). At 
 ## Step 102: forecast error or model error? Plan written before the download
 - get_truth.py reads the real winds (ERA5) for the 2019-2022 storm points, the same way as the forecast winds (same points and paths for the second reading and side winds).
 - One model, the 3.2 recipe trained up to 2018, is then run twice on 2019-2022: with forecast winds and with real winds. The gap at 48 and 72 h, with storm-resampled ranges, shows how much error comes from the weather forecast. It is a diagnosis only: real future winds are never available when forecasting. No new version from it.
+
+### Step 102 result (results_truth.txt)
+Same model (3.2 recipe trained to 2018), 2019-2022, all oceans, forecast winds -> real winds: 12 h 46.2 -> 44.1, 24 h 81.8 -> 70.6 (-14%), 48 h 151.5 -> 108.0 (-29%), 72 h 243.1 -> 171.7 km (-29%). Big turns at 72 h: 290 -> 222; nearly straight: 223 -> 150. Read as an upper estimate of what a perfect weather forecast would give this model: ERA5 winds contain the storm itself at its true place, and the model learned mostly from ERA5 (1980-2015), which both can favour the real-wind run. Most of the error remains with real winds. No new version.

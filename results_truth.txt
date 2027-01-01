@@ -1,0 +1,49 @@
+Step 102: same model, forecast winds or real winds (ERA5), 2019-2022, track km.
+
+12 h
+  all              10291  forecast   46.2 | real   44.1 (-5%, -2.3 to -1.8) | wind path alone: 94 -> 91
+  straight (<20)    6760  forecast   41.7 | real   39.6 (-5%, -2.4 to -1.8) | wind path alone: 87 -> 84
+  big turn (45+)     811  forecast   70.1 | real   68.5 (-2%, -2.3 to -1.1) | wind path alone: 127 -> 126
+  ocean NA          1979  forecast   45.8 | real   43.9 (-4%, -2.3 to -1.5) | wind path alone: 95 -> 94
+  ocean EP          1684  forecast   34.9 | real   33.6 (-4%, -1.7 to -1.0) | wind path alone: 72 -> 68
+  ocean WP          2867  forecast   51.2 | real   48.9 (-5%, -2.7 to -1.9) | wind path alone: 108 -> 103
+  ocean NI           568  forecast   46.4 | real   44.4 (-4%, -2.7 to -1.4) | wind path alone: 101 -> 98
+  ocean SI          2336  forecast   46.5 | real   44.2 (-5%, -2.8 to -1.7) | wind path alone: 89 -> 88
+  ocean SP           857  forecast   51.9 | real   49.3 (-5%, -3.8 to -1.7) | wind path alone: 98 -> 93
+  worst tenth with forecast winds: 120 km, same cases with real winds 115 km (picked on forecast error, so some drop is expected)
+
+24 h
+  all               9630  forecast   81.8 | real   70.6 (-14%, -12.3 to -10.3) | wind path alone: 188 -> 178
+  straight (<20)    5524  forecast   75.1 | real   63.7 (-15%, -12.7 to -10.2) | wind path alone: 174 -> 163
+  big turn (45+)    1121  forecast  105.1 | real   94.7 (-10%, -12.5 to -8.3) | wind path alone: 232 -> 223
+  ocean NA          1806  forecast   83.2 | real   72.1 (-13%, -13.1 to -9.2) | wind path alone: 194 -> 189
+  ocean EP          1528  forecast   69.0 | real   62.2 (-10%, -8.3 to -5.3) | wind path alone: 134 -> 125
+  ocean WP          2735  forecast   88.9 | real   76.6 (-14%, -14.1 to -10.4) | wind path alone: 220 -> 206
+  ocean NI           517  forecast   74.7 | real   64.8 (-13%, -12.4 to -7.3) | wind path alone: 203 -> 191
+  ocean SI          2235  forecast   80.8 | real   68.7 (-15%, -14.5 to -9.9) | wind path alone: 175 -> 167
+  ocean SP           809  forecast   86.7 | real   71.4 (-18%, -20.6 to -10.5) | wind path alone: 194 -> 177
+  worst tenth with forecast winds: 211 km, same cases with real winds 181 km (picked on forecast error, so some drop is expected)
+
+48 h
+  all               8257  forecast  151.5 | real  108.0 (-29%, -47.0 to -40.1) | wind path alone: 386 -> 356
+  straight (<20)    3945  forecast  137.1 | real   93.0 (-32%, -48.3 to -40.2) | wind path alone: 359 -> 328
+  big turn (45+)    1545  forecast  181.6 | real  142.9 (-21%, -45.0 to -32.4) | wind path alone: 442 -> 413
+  ocean NA          1486  forecast  154.9 | real  115.7 (-25%, -47.0 to -32.2) | wind path alone: 412 -> 398
+  ocean EP          1228  forecast  126.0 | real   98.1 (-22%, -33.5 to -22.9) | wind path alone: 249 -> 218
+  ocean WP          2419  forecast  168.1 | real  120.6 (-28%, -54.0 to -41.3) | wind path alone: 455 -> 420
+  ocean NI           417  forecast  128.5 | real   90.2 (-30%, -50.7 to -25.5) | wind path alone: 403 -> 374
+  ocean SI          2011  forecast  146.3 | real   99.6 (-32%, -54.4 to -39.3) | wind path alone: 351 -> 324
+  ocean SP           696  forecast  160.3 | real   99.9 (-38%, -76.8 to -43.6) | wind path alone: 419 -> 366
+  worst tenth with forecast winds: 414 km, same cases with real winds 302 km (picked on forecast error, so some drop is expected)
+
+72 h
+  all               6895  forecast  243.1 | real  171.7 (-29%, -77.7 to -65.3) | wind path alone: 577 -> 531
+  straight (<20)    2896  forecast  222.7 | real  149.8 (-33%, -80.9 to -65.3) | wind path alone: 531 -> 481
+  big turn (45+)    1718  forecast  290.0 | real  221.9 (-23%, -79.3 to -57.1) | wind path alone: 653 -> 606
+  ocean NA          1200  forecast  261.2 | real  199.6 (-24%, -72.6 to -50.9) | wind path alone: 631 -> 602
+  ocean EP           958  forecast  178.4 | real  130.8 (-27%, -58.7 to -37.3) | wind path alone: 362 -> 304
+  ocean WP          2073  forecast  291.7 | real  210.6 (-28%, -92.8 to -69.2) | wind path alone: 691 -> 641
+  ocean NI           320  forecast  198.6 | real  133.0 (-33%, -89.8 to -43.0) | wind path alone: 545 -> 492
+  ocean SI          1766  forecast  213.0 | real  141.7 (-33%, -84.5 to -58.0) | wind path alone: 500 -> 471
+  ocean SP           578  forecast  255.3 | real  155.0 (-39%, -131.1 to -70.2) | wind path alone: 661 -> 566
+  worst tenth with forecast winds: 730 km, same cases with real winds 555 km (picked on forecast error, so some drop is expected)
