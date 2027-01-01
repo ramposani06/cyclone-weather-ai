@@ -767,3 +767,10 @@ Four models on the same storms, 2019-2022: 3.2, 3.2 + high features, 3.2 + troug
 A version passes only if the error at 48 h or 72 h goes down with the whole 95% range (storms resampled) below zero, neither gets clearly worse, and straight-moving storms get no clearly worse.
 Big-turn storms are reported separately (that group is only known afterwards). 2023 stays unused.
 If none passes, 3.2 stays and this line of work stops.
+
+### Step 103 result (results_ridge.txt)
+- 12 h: all              10291  base   47.1 | high   47.3 (+0.0 to +0.4) | trough   47.3 (-0.0 to +0.3) | both   47.6 (+0.2 to +0.7)
+- 24 h: all               9630  base   84.7 | high   84.9 (-0.3 to +0.8) | trough   84.9 (-0.4 to +0.7) | both   85.5 (+0.3 to +1.4)
+- 48 h: all               8257  base  158.3 | high  159.5 (+0.1 to +2.3) | trough  158.8 (-0.7 to +1.5) | both  159.0 (-0.6 to +1.9)
+- 72 h: all               6895  base  255.5 | high  255.7 (-1.9 to +2.4) | trough  257.4 (-0.3 to +3.9) | both  256.3 (-1.5 to +3.1)
+None passed. 3.2 stays and this line of work stops, as written before the run.

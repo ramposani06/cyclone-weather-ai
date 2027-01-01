@@ -1,0 +1,47 @@
+Step 103: forecast changes in the high and the troughs, 2019-2022, track km, lower is better. Range: variant minus base, 95%, storms resampled.
+
+12 h
+  all              10291  base   47.1 | high   47.3 (+0.0 to +0.4) | trough   47.3 (-0.0 to +0.3) | both   47.6 (+0.2 to +0.7)
+  straight (<20)    6760  base   43.0 | high   43.2 (+0.1 to +0.5) | trough   43.2 (+0.0 to +0.4) | both   43.4 (+0.2 to +0.6)
+  big turn (45+)     811  base   68.1 | high   68.3 (-0.4 to +0.8) | trough   68.1 (-0.6 to +0.5) | both   69.0 (+0.1 to +1.6)
+  ocean NA          1979  base   46.9 | high   47.1 (-0.4 to +0.6) | trough   47.2 (-0.2 to +0.8) | both   47.8 (+0.2 to +1.5)
+  ocean EP          1684  base   36.0 | high   36.2 (-0.1 to +0.5) | trough   36.2 (-0.1 to +0.6) | both   36.2 (-0.1 to +0.6)
+  ocean WP          2867  base   52.3 | high   52.6 (-0.1 to +0.6) | trough   52.3 (-0.4 to +0.3) | both   52.5 (-0.2 to +0.6)
+  ocean NI           568  base   46.7 | high   46.6 (-0.6 to +0.3) | trough   47.2 (-0.2 to +1.2) | both   47.1 (-0.3 to +1.1)
+  ocean SI          2336  base   46.8 | high   47.1 (-0.0 to +0.7) | trough   47.0 (-0.1 to +0.6) | both   47.4 (+0.3 to +1.1)
+  ocean SP           857  base   53.2 | high   53.3 (-0.4 to +0.7) | trough   52.9 (-0.9 to +0.3) | both   53.5 (-0.2 to +0.9)
+
+24 h
+  all               9630  base   84.7 | high   84.9 (-0.3 to +0.8) | trough   84.9 (-0.4 to +0.7) | both   85.5 (+0.3 to +1.4)
+  straight (<20)    5524  base   77.5 | high   77.7 (-0.4 to +0.7) | trough   77.6 (-0.6 to +0.7) | both   78.1 (-0.1 to +1.2)
+  big turn (45+)    1121  base  111.2 | high  111.5 (-1.1 to +1.7) | trough  111.3 (-1.3 to +1.6) | both  113.1 (+0.3 to +3.4)
+  ocean NA          1806  base   86.6 | high   86.2 (-1.7 to +1.0) | trough   86.4 (-1.5 to +1.0) | both   86.8 (-1.2 to +1.6)
+  ocean EP          1528  base   71.6 | high   72.1 (-0.4 to +1.6) | trough   72.1 (-0.5 to +1.6) | both   72.8 (+0.2 to +2.3)
+  ocean WP          2735  base   92.0 | high   92.9 (-0.2 to +2.0) | trough   92.8 (-0.2 to +1.8) | both   93.4 (+0.2 to +2.5)
+  ocean NI           517  base   76.2 | high   76.8 (-1.4 to +2.7) | trough   76.1 (-2.5 to +2.6) | both   75.8 (-2.4 to +1.7)
+  ocean SI          2235  base   82.7 | high   82.7 (-1.0 to +1.1) | trough   82.9 (-1.0 to +1.5) | both   83.4 (-0.5 to +2.0)
+  ocean SP           809  base   91.4 | high   90.6 (-2.7 to +0.8) | trough   89.7 (-4.3 to +0.4) | both   92.1 (-1.1 to +2.3)
+
+48 h
+  all               8257  base  158.3 | high  159.5 (+0.1 to +2.3) | trough  158.8 (-0.7 to +1.5) | both  159.0 (-0.6 to +1.9)
+  straight (<20)    3945  base  141.5 | high  142.1 (-0.8 to +2.0) | trough  141.1 (-1.7 to +0.9) | both  141.5 (-1.4 to +1.3)
+  big turn (45+)    1545  base  194.6 | high  197.7 (+0.6 to +5.7) | trough  195.9 (-1.3 to +3.8) | both  195.9 (-1.8 to +4.6)
+  ocean NA          1486  base  167.2 | high  168.9 (-1.1 to +4.5) | trough  169.0 (-1.2 to +4.7) | both  169.5 (-0.9 to +5.8)
+  ocean EP          1228  base  130.6 | high  132.1 (-1.2 to +4.2) | trough  132.0 (-1.0 to +3.9) | both  130.7 (-2.6 to +2.9)
+  ocean WP          2419  base  176.7 | high  177.8 (-1.0 to +3.3) | trough  177.6 (-1.1 to +2.8) | both  176.2 (-2.7 to +1.7)
+  ocean NI           417  base  136.3 | high  137.3 (-4.0 to +5.4) | trough  135.0 (-5.7 to +3.1) | both  136.5 (-3.8 to +3.7)
+  ocean SI          2011  base  149.4 | high  150.7 (-0.8 to +3.5) | trough  147.6 (-4.1 to +0.3) | both  150.1 (-1.7 to +3.3)
+  ocean SP           696  base  163.3 | high  163.0 (-4.1 to +3.4) | trough  164.9 (-2.3 to +5.9) | both  165.9 (-1.9 to +7.5)
+
+72 h
+  all               6895  base  255.5 | high  255.7 (-1.9 to +2.4) | trough  257.4 (-0.3 to +3.9) | both  256.3 (-1.5 to +3.1)
+  straight (<20)    2896  base  230.6 | high  232.8 (-0.4 to +5.0) | trough  234.1 (+0.7 to +6.2) | both  232.7 (-0.7 to +4.9)
+  big turn (45+)    1718  base  310.0 | high  309.0 (-4.7 to +2.6) | trough  309.1 (-4.8 to +3.0) | both  310.0 (-4.1 to +4.0)
+  ocean NA          1200  base  282.4 | high  283.2 (-4.9 to +7.3) | trough  283.9 (-2.9 to +5.9) | both  284.5 (-3.5 to +8.2)
+  ocean EP           958  base  188.2 | high  189.5 (-3.3 to +6.0) | trough  188.8 (-3.8 to +5.0) | both  193.4 (-0.2 to +10.4)
+  ocean WP          2073  base  303.2 | high  302.9 (-4.2 to +3.8) | trough  303.7 (-3.4 to +4.6) | both  301.2 (-6.5 to +2.6)
+  ocean NI           320  base  209.7 | high  209.9 (-5.4 to +6.4) | trough  207.3 (-11.7 to +7.3) | both  210.1 (-11.7 to +13.2)
+  ocean SI          1766  base  222.5 | high  224.4 (-2.2 to +6.1) | trough  227.4 (+0.5 to +9.1) | both  223.6 (-3.1 to +5.2)
+  ocean SP           578  base  266.4 | high  259.7 (-16.8 to +2.2) | trough  269.0 (-6.9 to +11.4) | both  266.0 (-10.6 to +8.8)
+
+Passed: none
