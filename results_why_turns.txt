@@ -1,0 +1,27 @@
+Step 101: why storms turn, 2019-2022, all oceans. Southern storms mirrored, so north means toward the pole.
+
+48 h: 7719 cases, 1545 big turns (45 deg or more)
+  Following the forecast wind: turns the same way by at least half as much in 75% of big turns; turns the other way or not at all in 10%
+  Storms heading west now: 5018, of which 10% end up east of the start. How well one sign alone tells them apart (0.50 = coin toss, 1.00 = perfect):
+    0.94  wind-following path ends up eastward (48 h):  turners   155.34 | others  -631.98
+    0.94  forecast steering wind blowing east at 48 h:  turners     6.11 | others    -3.06
+    0.79  steering wind here blowing east:  turners    -1.25 | others    -3.55
+    0.77  latitude (closer to the pole):  turners    22.00 | others    16.00
+    0.76  weak high pressure on the pole side:  turners    -3.62 | others   -16.42
+    0.74  already moving poleward:  turners     0.75 | others     0.32
+    0.71  high winds (200 hPa) to the north blowing east:  turners     9.15 | others     2.49
+    0.63  low pressure to the west (approaching trough):  turners    13.33 | others     7.30
+    0.57  slow movement now:  turners  -188.03 | others  -210.28
+
+72 h: 6429 cases, 1718 big turns (45 deg or more)
+  Following the forecast wind: turns the same way by at least half as much in 79% of big turns; turns the other way or not at all in 10%
+  Storms heading west now: 4266, of which 14% end up east of the start. How well one sign alone tells them apart (0.50 = coin toss, 1.00 = perfect):
+    0.95  wind-following path ends up eastward (72 h):  turners   343.79 | others  -989.68
+    0.90  forecast steering wind blowing east at 72 h:  turners     6.31 | others    -2.16
+    0.76  steering wind here blowing east:  turners    -1.56 | others    -3.62
+    0.76  latitude (closer to the pole):  turners    21.70 | others    15.60
+    0.73  already moving poleward:  turners     0.70 | others     0.31
+    0.71  weak high pressure on the pole side:  turners    -7.19 | others   -16.76
+    0.68  high winds (200 hPa) to the north blowing east:  turners     7.08 | others     2.01
+    0.64  low pressure to the west (approaching trough):  turners    13.24 | others     6.92
+    0.57  slow movement now:  turners  -188.84 | others  -211.57
