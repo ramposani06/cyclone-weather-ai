@@ -753,3 +753,7 @@ Frozen 3.2, all oceans, 2024-2025 (error_parts.py, results_error_parts.txt). At 
 
 ## Step 101: why storms turn (description only)
 2019-2022, all oceans (why_turns.py, results_why_turns.txt). Following the forecast wind turns the same way (at least half as much) in 75% (48 h) and 79% (72 h) of big turns, and misses the direction in 10%. Among storms heading west, the ones that end up east are best told apart by the forecast steering wind turning eastward (0.94-0.95 for the wind-following path), then by current steering wind, latitude, and weaker high pressure on the pole side (0.71-0.79). These are associations, not proof of cause. No model change; 3.2 already reads these.
+
+## Step 102: forecast error or model error? Plan written before the download
+- get_truth.py reads the real winds (ERA5) for the 2019-2022 storm points, the same way as the forecast winds (same points and paths for the second reading and side winds).
+- One model, the 3.2 recipe trained up to 2018, is then run twice on 2019-2022: with forecast winds and with real winds. The gap at 48 and 72 h, with storm-resampled ranges, shows how much error comes from the weather forecast. It is a diagnosis only: real future winds are never available when forecasting. No new version from it.
