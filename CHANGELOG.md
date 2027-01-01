@@ -739,3 +739,11 @@ All oceans 2019-2022, base -> ens: 12 h 48.9 -> 48.9, 24 h 88.2 -> 88.1, 48 h 16
 
 ### Step 98 result: none passed (results_ens2.txt)
 48 / 72 h: ens 166.6 / 268.4; diff 166.5 / 269.0; all 166.5 / 268.6; trees 174.3 / 276.9; trees without ensemble 175.1 / 278.7. More ensemble columns add nothing, and mixing in Extra Trees is clearly worse than the current model recipe. Version 3.2 stays.
+
+## Step 99: forecast ranges for Version 3.2. Rules written before the run
+- Radius set only from 2019-2022 errors of the 3.2 recipe (results_sidesold_cases, "sides"), checked on the frozen 3.2 errors for 2024-2025 (results_sides_2024_cases). 50%, 80% and 90% circles for 12/24/48/72 h. No retraining of 3.2.
+- fixed = one radius per lead. sized = radius that grows or shrinks with things known at forecast time (ocean, position, speed, wind, gap between the two wind readings).
+- A range is reliable if the share inside is within 5 points of the target at every lead. sized replaces fixed only if it is reliable and its 80% quantile loss is lower at 48 AND 72 h, storm-resampled 95% range excluding zero.
+
+### Step 99 result (results_ranges_v3_2.txt)
+Both kinds of range are reliable on 2024-2025 (every share within 3 points of target). "sized" passed the rule (80% quantile loss lower at 48 and 72 h) and is the one to use. The gain over one fixed radius is small. 80% radius, average: 12 h 64, 24 h 114, 48 h 212, 72 h 347 km. Research use only: the inputs include corrected storm records that are not available live, and 2024-2025 had already been used to check 3.2.

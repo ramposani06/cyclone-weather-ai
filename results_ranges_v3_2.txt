@@ -1,0 +1,45 @@
+Step 99: Version 3.2 forecast ranges. Circle radius (km) set from 2019-2022, share of 2024-2025 cases inside.
+
+12 h (4306 cases)
+   50% fixed: radius    38 km (average) | inside 49% (47% to 52%)
+   50% sized: radius    39 km (average) | inside 48% (46% to 50%)
+   80% fixed: radius    66 km (average) | inside 80% (78% to 82%)
+   80% sized: radius    64 km (average) | inside 79% (77% to 81%)
+   80% loss, sized minus fixed: -0.91 (-1.14 to -0.68)
+   90% fixed: radius    87 km (average) | inside 91% (89% to 92%)
+   90% sized: radius    81 km (average) | inside 90% (88% to 91%)
+
+24 h (4037 cases)
+   50% fixed: radius    68 km (average) | inside 50% (47% to 53%)
+   50% sized: radius    69 km (average) | inside 48% (46% to 51%)
+   80% fixed: radius   117 km (average) | inside 81% (79% to 84%)
+   80% sized: radius   114 km (average) | inside 80% (78% to 82%)
+   80% loss, sized minus fixed: -1.37 (-1.82 to -0.90)
+   90% fixed: radius   153 km (average) | inside 91% (90% to 93%)
+   90% sized: radius   145 km (average) | inside 91% (89% to 92%)
+
+48 h (3433 cases)
+   50% fixed: radius   123 km (average) | inside 53% (49% to 56%)
+   50% sized: radius   125 km (average) | inside 52% (48% to 56%)
+   80% fixed: radius   210 km (average) | inside 82% (79% to 85%)
+   80% sized: radius   212 km (average) | inside 82% (80% to 85%)
+   80% loss, sized minus fixed: -2.20 (-3.56 to -0.90)
+   90% fixed: radius   279 km (average) | inside 91% (89% to 93%)
+   90% sized: radius   275 km (average) | inside 91% (89% to 93%)
+
+72 h (2810 cases)
+   50% fixed: radius   187 km (average) | inside 52% (47% to 56%)
+   50% sized: radius   198 km (average) | inside 53% (49% to 57%)
+   80% fixed: radius   335 km (average) | inside 82% (78% to 85%)
+   80% sized: radius   347 km (average) | inside 81% (78% to 84%)
+   80% loss, sized minus fixed: -4.46 (-7.86 to -1.33)
+   90% fixed: radius   449 km (average) | inside 90% (87% to 93%)
+   90% sized: radius   461 km (average) | inside 92% (90% to 94%)
+
+Reliable: fixed yes, sized yes
+Use: sized
+Sized 80% radius, easiest to hardest tenth of cases (km):
+  12 h: 48 to 79
+  24 h: 84 to 145
+  48 h: 153 to 276
+  72 h: 243 to 492

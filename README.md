@@ -24,6 +24,8 @@ Track error on 2024-2025, km (lower is better):
 
 Files: `frozen_next_first.joblib`, `frozen_sides_second.joblib` (the model), `freeze_sides.py`, `get_sides_2024.py`, `test_sides_2024.py`, `results_sides_2024.txt`.
 
+**Forecast ranges (Step 99):** circles that should hold the real storm position 8 times in 10. On 2024-2025 they held it 79% to 82% of the time. Average radius: 12 h 64 km, 24 h 114 km, 48 h 212 km, 72 h 347 km. Run `python ranges_v3_2.py`.
+
 ## Version 3.1: older storms added (experimental, not for live use)
 
 Same all-ocean idea as 3.0, but trained on 1980-2022: ERA5 past winds for 1980-2015 and ECMWF forecast winds for 2016-2022. The second wind reading predicts a correction to the wind-following position. The model was frozen and the pass rule written before each test.
