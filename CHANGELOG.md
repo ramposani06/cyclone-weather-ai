@@ -747,3 +747,6 @@ All oceans 2019-2022, base -> ens: 12 h 48.9 -> 48.9, 24 h 88.2 -> 88.1, 48 h 16
 
 ### Step 99 result (results_ranges_v3_2.txt)
 Both kinds of range are reliable on 2024-2025 (every share within 3 points of target). "sized" passed the rule (80% quantile loss lower at 48 and 72 h) and is the one to use. The gain over one fixed radius is small. 80% radius, average: 12 h 64, 24 h 114, 48 h 212, 72 h 347 km. Research use only: the inputs include corrected storm records that are not available live, and 2024-2025 had already been used to check 3.2.
+
+## Step 100: what kind of error is left in 3.2 (description only, no model change)
+Frozen 3.2, all oceans, 2024-2025 (error_parts.py, results_error_parts.txt). At 72 h (228 km): ahead/behind 155, sideways 135; the forecast is on average 62 km behind, 107 km behind for big turns (45 deg or more) and 130 km for storms that went from west to east. Typical direction error is 5 deg. Big turns are 22% of the moving 72 h cases and 29% of their error. Turn groups are known only afterwards, which by itself tends to make fast or sharp cases look under-forecast. Turn timing inside the period and forecast-wind error against model error were not measured. Any fix must be chosen on 2019-2022, not on these years.

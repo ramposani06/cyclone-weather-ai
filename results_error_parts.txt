@@ -1,0 +1,53 @@
+Step 100: error parts, frozen Version 3.2, all oceans, 2024-2025. Description only.
+
+12 h
+  all                4306  error    46 km | ahead/behind   31 (bias  -12) | sideways   27 | direction   6 deg | speed  -3%
+  straight (<20)     2789  error    42 km | ahead/behind   29 (bias  -10) | sideways   24 | direction   5 deg | speed  -2% | share of error 63%
+  turn (20-45)        931  error    52 km | ahead/behind   34 (bias  -15) | sideways   33 | direction   9 deg | speed  -5% | share of error 26% | got less than half the turn 25%
+  big turn (45+)      284  error    66 km | ahead/behind   44 (bias  -33) | sideways   40 | direction  19 deg | speed -14% | share of error 10% | got less than half the turn 30%
+  west-then-east      178  error    57 km | ahead/behind   41 (bias  -25) | sideways   33 | direction  10 deg | speed  -9%
+  ocean NA            708  error    43 km | ahead/behind   28 (bias   -9) | sideways   26 | direction   5 deg | speed  -1%
+  ocean EP            703  error    38 km | ahead/behind   25 (bias   -9) | sideways   23 | direction   5 deg | speed  -2%
+  ocean WP           1469  error    50 km | ahead/behind   34 (bias  -15) | sideways   30 | direction   6 deg | speed  -4%
+  ocean NI            195  error    37 km | ahead/behind   25 (bias   -8) | sideways   22 | direction   8 deg | speed  -5%
+  ocean SI           1009  error    48 km | ahead/behind   34 (bias  -17) | sideways   27 | direction   7 deg | speed  -6%
+  ocean SP            222  error    53 km | ahead/behind   36 (bias   -5) | sideways   32 | direction   8 deg | speed  +2%
+
+24 h
+  all                4037  error    80 km | ahead/behind   55 (bias  -22) | sideways   47 | direction   5 deg | speed  -3%
+  straight (<20)     2305  error    72 km | ahead/behind   48 (bias  -18) | sideways   43 | direction   4 deg | speed  -3% | share of error 56%
+  turn (20-45)       1026  error    87 km | ahead/behind   60 (bias  -23) | sideways   51 | direction   6 deg | speed  -3% | share of error 30% | got less than half the turn 14%
+  big turn (45+)      420  error   104 km | ahead/behind   77 (bias  -47) | sideways   54 | direction  11 deg | speed -10% | share of error 15% | got less than half the turn 14%
+  west-then-east      233  error    97 km | ahead/behind   74 (bias  -43) | sideways   49 | direction   7 deg | speed  -7%
+  ocean NA            646  error    79 km | ahead/behind   52 (bias  -15) | sideways   48 | direction   4 deg | speed  -2%
+  ocean EP            633  error    70 km | ahead/behind   49 (bias  -19) | sideways   41 | direction   5 deg | speed  -2%
+  ocean WP           1403  error    83 km | ahead/behind   56 (bias  -25) | sideways   50 | direction   5 deg | speed  -4%
+  ocean NI            180  error    67 km | ahead/behind   46 (bias  -21) | sideways   39 | direction   8 deg | speed  -8%
+  ocean SI            971  error    81 km | ahead/behind   58 (bias  -29) | sideways   46 | direction   6 deg | speed  -5%
+  ocean SP            204  error    98 km | ahead/behind   71 (bias   +4) | sideways   52 | direction   6 deg | speed  +5%
+
+48 h
+  all                3433  error   143 km | ahead/behind   97 (bias  -39) | sideways   85 | direction   5 deg | speed  -3%
+  straight (<20)     1659  error   127 km | ahead/behind   83 (bias  -32) | sideways   79 | direction   4 deg | speed  -2% | share of error 46%
+  turn (20-45)        945  error   150 km | ahead/behind   99 (bias  -39) | sideways   91 | direction   5 deg | speed  -3% | share of error 31% | got less than half the turn 9%
+  big turn (45+)      589  error   175 km | ahead/behind  131 (bias  -59) | sideways   90 | direction   6 deg | speed  -4% | share of error 23% | got less than half the turn 6%
+  west-then-east      323  error   177 km | ahead/behind  140 (bias  -69) | sideways   83 | direction   5 deg | speed  -6%
+  ocean NA            529  error   146 km | ahead/behind  100 (bias  -29) | sideways   84 | direction   4 deg | speed  -2%
+  ocean EP            493  error   122 km | ahead/behind   80 (bias  -29) | sideways   77 | direction   5 deg | speed  -1%
+  ocean WP           1229  error   158 km | ahead/behind  106 (bias  -48) | sideways   94 | direction   4 deg | speed  -3%
+  ocean NI            148  error   114 km | ahead/behind   80 (bias  -44) | sideways   63 | direction   8 deg | speed  -4%
+  ocean SI            871  error   135 km | ahead/behind   93 (bias  -41) | sideways   79 | direction   5 deg | speed  -4%
+  ocean SP            163  error   159 km | ahead/behind  106 (bias   -8) | sideways   97 | direction   7 deg | speed  -2%
+
+72 h
+  all                2810  error   228 km | ahead/behind  155 (bias  -62) | sideways  135 | direction   5 deg | speed  -3%
+  straight (<20)     1255  error   204 km | ahead/behind  133 (bias  -50) | sideways  128 | direction   4 deg | speed  -2% | share of error 43%
+  turn (20-45)        737  error   229 km | ahead/behind  149 (bias  -52) | sideways  140 | direction   5 deg | speed  -2% | share of error 28% | got less than half the turn 7%
+  big turn (45+)      628  error   277 km | ahead/behind  209 (bias -107) | sideways  141 | direction   7 deg | speed  -5% | share of error 29% | got less than half the turn 4%
+  west-then-east      327  error   301 km | ahead/behind  241 (bias -130) | sideways  138 | direction   6 deg | speed  -6%
+  ocean NA            423  error   226 km | ahead/behind  156 (bias  -15) | sideways  133 | direction   4 deg | speed  -2%
+  ocean EP            366  error   185 km | ahead/behind  120 (bias  -21) | sideways  122 | direction   4 deg | speed  +1%
+  ocean WP           1033  error   265 km | ahead/behind  179 (bias  -92) | sideways  155 | direction   5 deg | speed  -4%
+  ocean NI            119  error   191 km | ahead/behind  141 (bias  -80) | sideways  104 | direction  11 deg | speed  -2%
+  ocean SI            745  error   208 km | ahead/behind  144 (bias  -74) | sideways  122 | direction   5 deg | speed  -4%
+  ocean SP            124  error   215 km | ahead/behind  144 (bias  -15) | sideways  126 | direction   6 deg | speed  +1%
