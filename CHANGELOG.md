@@ -760,3 +760,10 @@ Frozen 3.2, all oceans, 2024-2025 (error_parts.py, results_error_parts.txt). At 
 
 ### Step 102 result (results_truth.txt)
 Same model (3.2 recipe trained to 2018), 2019-2022, all oceans, forecast winds -> real winds: 12 h 46.2 -> 44.1, 24 h 81.8 -> 70.6 (-14%), 48 h 151.5 -> 108.0 (-29%), 72 h 243.1 -> 171.7 km (-29%). Big turns at 72 h: 290 -> 222; nearly straight: 223 -> 150. Read as an upper estimate of what a perfect weather forecast would give this model: ERA5 winds contain the storm itself at its true place, and the model learned mostly from ERA5 (1980-2015), which both can favour the real-wind run. Most of the error remains with real winds. No new version.
+
+## Step 103: how the high and the troughs change in the forecast (rules written before the run)
+Data: get_ridge.py reads ECMWF forecasts only (500 hPa height, 200 hPa west-east wind) at 0, 24, 48 and 72 h, in windows fixed at the storm's starting place. No ERA5.
+Four models on the same storms, 2019-2022: 3.2, 3.2 + high features, 3.2 + trough features, 3.2 + both.
+A version passes only if the error at 48 h or 72 h goes down with the whole 95% range (storms resampled) below zero, neither gets clearly worse, and straight-moving storms get no clearly worse.
+Big-turn storms are reported separately (that group is only known afterwards). 2023 stays unused.
+If none passes, 3.2 stays and this line of work stops.
