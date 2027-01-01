@@ -1,0 +1,36 @@
+Step 97: ECMWF ensemble wind-following, 2019-2022, track km, lower is better. Range: ens minus base, 95%, storms resampled.
+ALL  12 h 10291  base   48.9 | ens   48.9 (-0.1 to +0.2) | ensemble-mean path alone   91.8
+ALL  24 h  9630  base   88.2 | ens   88.1 (-0.5 to +0.2) | ensemble-mean path alone  183.1
+ALL  48 h  8257  base  167.8 | ens  166.6 (-2.1 to -0.3) | ensemble-mean path alone  372.4
+ALL  72 h  6895  base  271.5 | ens  268.4 (-5.2 to -1.1) | ensemble-mean path alone  535.9
+NA   12 h  1979  base   49.3 | ens   49.6 (-0.1 to +0.6) | ensemble-mean path alone   95.1
+NA   24 h  1806  base   91.6 | ens   91.7 (-0.8 to +1.1) | ensemble-mean path alone  193.5
+NA   48 h  1486  base  185.3 | ens  183.2 (-4.7 to +0.5) | ensemble-mean path alone  408.5
+NA   72 h  1200  base  305.0 | ens  304.9 (-5.8 to +5.5) | ensemble-mean path alone  609.7
+EP   12 h  1684  base   38.3 | ens   38.3 (-0.4 to +0.3) | ensemble-mean path alone   70.0
+EP   24 h  1528  base   76.0 | ens   75.4 (-1.4 to +0.2) | ensemble-mean path alone  132.5
+EP   48 h  1228  base  137.2 | ens  135.1 (-3.8 to -0.4) | ensemble-mean path alone  242.9
+EP   72 h   958  base  203.9 | ens  198.1 (-9.3 to -2.3) | ensemble-mean path alone  344.8
+WP   12 h  2867  base   54.3 | ens   54.2 (-0.4 to +0.2) | ensemble-mean path alone  101.6
+WP   24 h  2735  base   96.5 | ens   96.5 (-0.6 to +0.7) | ensemble-mean path alone  206.7
+WP   48 h  2419  base  187.9 | ens  186.5 (-3.0 to +0.2) | ensemble-mean path alone  428.0
+WP   72 h  2073  base  320.4 | ens  317.5 (-7.2 to +1.4) | ensemble-mean path alone  621.5
+NI   12 h   568  base   49.6 | ens   49.4 (-0.7 to +0.3) | ensemble-mean path alone  101.6
+NI   24 h   517  base   81.1 | ens   80.4 (-2.5 to +0.9) | ensemble-mean path alone  201.0
+NI   48 h   417  base  145.6 | ens  141.2 (-9.2 to +0.6) | ensemble-mean path alone  387.9
+NI   72 h   320  base  244.1 | ens  231.8 (-26.3 to +0.9) | ensemble-mean path alone  507.7
+SI   12 h  2336  base   47.4 | ens   47.5 (-0.2 to +0.3) | ensemble-mean path alone   88.7
+SI   24 h  2235  base   83.7 | ens   83.5 (-0.9 to +0.4) | ensemble-mean path alone  173.3
+SI   48 h  2011  base  153.4 | ens  153.7 (-1.4 to +1.8) | ensemble-mean path alone  342.8
+SI   72 h  1766  base  230.0 | ens  227.3 (-5.7 to +0.4) | ensemble-mean path alone  471.4
+SP   12 h   857  base   53.8 | ens   53.8 (-0.5 to +0.4) | ensemble-mean path alone   96.1
+SP   24 h   809  base   92.9 | ens   92.7 (-1.6 to +1.3) | ensemble-mean path alone  191.1
+SP   48 h   696  base  169.4 | ens  170.1 (-2.0 to +3.6) | ensemble-mean path alone  406.8
+SP   72 h   578  base  281.1 | ens  278.3 (-8.9 to +3.1) | ensemble-mean path alone  605.4
+PASSED
+
+Spread and error (all oceans, error of the ens model by spread third, km):
+   12 h  small   50.1 | middle   46.8 | large   49.8 | rank correlation -0.01
+   24 h  small   92.0 | middle   88.2 | large   83.9 | rank correlation -0.05
+   48 h  small  172.1 | middle  172.9 | large  154.8 | rank correlation -0.06
+   72 h  small  255.6 | middle  266.2 | large  283.3 | rank correlation 0.03

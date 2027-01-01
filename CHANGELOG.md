@@ -729,3 +729,6 @@ Result (results_center_sides.txt): NOT passed. base -> sides, Atlantic 2019-2022
 - get_ens.py: for every 2018-2022 storm point, follow the wind (same recipe as before: 500/700/850 hPa, 500 km disc, 12 h steps) in each of the 50 ensemble members (WeatherBench 2 IFS ENS, 1.5 degrees, same run time as global_follow). Saved: mean and spread of the 50 end points.
 - Test 2019-2022, each year trained on 2018..Y-1, all oceans. base = Step 92 "sides" recipe on the same training rows. ens = base plus the ensemble mean movement and spread.
 - Passes if 48 AND 72 h errors are lower, storm-resampled 95% range excluding zero. Also shown (no rule): the ensemble-mean path alone, and whether a larger spread goes with a larger error. 2023 and 2024-2025 are not touched.
+
+### Step 97 result: PASSED, but the gain is small (results_ens.txt)
+All oceans 2019-2022, base -> ens: 12 h 48.9 -> 48.9, 24 h 88.2 -> 88.1, 48 h 167.8 -> 166.6 (-2.1 to -0.3), 72 h 271.5 -> 268.4 (-5.2 to -1.1). That is about 1% at 48-72 h. The East Pacific is the only ocean where both ranges exclude zero; the Atlantic does not change clearly. Following the wind with the ensemble mean alone is much worse (72 h 535.9 km). Member spread did not tell which forecasts would have large errors (rank correlation -0.06 to 0.03). No new version: 3.2 stays. 2023 and 2024-2025 not used.
