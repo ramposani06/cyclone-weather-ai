@@ -1,8 +1,16 @@
 # Cyclone Weather AI
 
-Machine-learning forecasts of where North Atlantic cyclones will move, and how strong they will get.
+Machine-learning forecasts of where tropical cyclones will move over the next 12 to 72 hours, across the world's oceans.
 
 **This is a research project on past storms. It is not an official forecast or warning.** It does not run on live storms.
+
+**Idea:** a cyclone is carried by the winds around it. The model follows ECMWF forecast winds to estimate a path, reads the winds again along and around that path, then corrects its forecast.
+
+**Latest version (3.2), 2024-2025 storms, all oceans, average track error:** 80 km at 24 h, 143 km at 48 h, 228 km at 72 h. The official US forecast (NHC) is still more accurate from 24 h onward.
+
+Related project: [Cyclone Formation Map](https://github.com/ramposani06/cyclone-formation-map), which estimates where new cyclones may form.
+
+Earlier versions, including North Atlantic strength forecasts, are described further down.
 
 ## Version 3.2: side winds (experimental, not for live use)
 
